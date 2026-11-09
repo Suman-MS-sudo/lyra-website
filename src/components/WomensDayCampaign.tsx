@@ -52,7 +52,7 @@ function CountUnit({ value, label }: { value: number; label: string }) {
         {/* Flip line */}
         <div className="absolute inset-x-0 top-1/2 h-px bg-black/20 pointer-events-none" />
       </div>
-      <span className="text-white/60 text-[10px] font-bold uppercase tracking-widest mt-2">{label}</span>
+      <span className="text-white/60 text-[11px] font-bold uppercase tracking-widest mt-2">{label}</span>
     </div>
   );
 }

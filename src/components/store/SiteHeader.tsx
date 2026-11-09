@@ -107,14 +107,14 @@ export default function SiteHeader() {
   return (
     <>
       {/* One-line announcement (scrolls away) */}
-      <div className="bg-night">
+      <div className="bg-night max-md:hidden">
         <Link
           href={RENTAL_PATH}
           className="lyra-container group flex h-9 items-center justify-center gap-2 text-[12.5px] text-white/70 transition-colors hover:text-white"
         >
-          <span className="rounded-full bg-primary-600 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">New</span>
+          <span className="rounded-full bg-primary-600 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white">New</span>
           <span className="truncate">
-            All-inclusive machine rental from <strong className="font-semibold text-white">₹999/month</strong>
+            All-inclusive <span className="hidden sm:inline">machine </span>rental from <strong className="font-semibold text-white">₹999/month</strong>
             <span className="hidden sm:inline"> · we install, service &amp; monitor, you just refill</span>
           </span>
           <IconArrowRight className="h-3.5 w-3.5 flex-none transition-transform group-hover:translate-x-0.5" />
@@ -133,16 +133,20 @@ export default function SiteHeader() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-subtle lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-subtle max-md:order-last max-md:bg-subtle lg:hidden"
           >
             <IconMenu />
           </button>
 
-          <Link href="/" className="flex flex-none items-center gap-2.5" aria-label="Lyra Enterprises home">
+          <Link href="/" className="flex min-h-[40px] min-w-[40px] flex-none items-center gap-2.5" aria-label="Lyra Enterprises home">
             <span className="relative h-9 w-9 flex-none">
               <Image src="/images/logo.png" alt="" fill sizes="36px" quality={60} className="object-contain" priority />
             </span>
-            <span className="hidden font-display text-[17px] font-semibold tracking-tight text-ink sm:block">
+            <span className="min-w-0 leading-tight md:hidden">
+              <span className="block font-display text-[15px] font-semibold tracking-tight text-ink">Lyra Enterprises</span>
+              <span className="block text-[11px] text-muted">ISO 9001:2015 certified</span>
+            </span>
+            <span className="hidden font-display text-[17px] font-semibold tracking-tight text-ink md:block">
               Lyra<span className="text-muted"> Enterprises</span>
             </span>
           </Link>
@@ -176,7 +180,7 @@ export default function SiteHeader() {
                   className={`relative inline-flex h-10 items-center gap-1.5 rounded-full px-4 transition-colors hover:bg-subtle hover:text-ink ${pathname === RENTAL_PATH ? "text-ink" : "text-body"}`}
                 >
                   Rent
-                  <span className="rounded-full bg-primary-600 px-1.5 py-px text-[9.5px] font-bold uppercase tracking-wider text-white">New</span>
+                  <span className="rounded-full bg-primary-600 px-1.5 py-px text-[11px] font-bold uppercase tracking-wider text-white">New</span>
                 </Link>
               </li>
               <NavLink href="/about" active={pathname === "/about"}>
@@ -194,13 +198,13 @@ export default function SiteHeader() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className="group inline-flex h-10 items-center gap-2 rounded-full px-2.5 text-sm text-muted transition-colors hover:bg-subtle hover:text-ink xl:border xl:border-line xl:pl-3.5 xl:pr-2"
+              className="group inline-flex h-10 min-w-[40px] items-center justify-center gap-2 rounded-full px-2.5 text-sm text-muted max-md:bg-subtle max-md:text-ink transition-colors hover:bg-subtle hover:text-ink xl:border xl:border-line xl:pl-3.5 xl:pr-2"
             >
               <IconSearch className="h-[18px] w-[18px]" />
               <span className="hidden xl:inline">Search</span>
-              <kbd className="hidden rounded-md border border-line bg-canvas px-1.5 py-0.5 text-[10px] font-semibold text-muted xl:inline">Ctrl K</kbd>
+              <kbd className="hidden rounded-md border border-line bg-canvas px-1.5 py-0.5 text-[11px] font-semibold text-muted xl:inline">Ctrl K</kbd>
             </button>
-            <ThemeToggle />
+            <ThemeToggle className="max-md:hidden" />
             <CartButton />
           </div>
 
@@ -276,7 +280,7 @@ function CartButton() {
       type="button"
       onClick={openCart}
       aria-label={units > 0 ? `Open cart, ${units} item${units === 1 ? "" : "s"}` : "Open cart"}
-      className="relative ml-1 inline-flex h-11 items-center gap-2 rounded-full bg-ink pl-3.5 pr-4 text-sm font-semibold text-canvas transition-transform hover:scale-[1.03] active:scale-[0.98]"
+      className="relative ml-1 inline-flex h-11 items-center max-md:hidden gap-2 rounded-full bg-ink pl-3.5 pr-4 text-sm font-semibold text-canvas transition-transform hover:scale-[1.03] active:scale-[0.98]"
     >
       <IconBag className="h-[18px] w-[18px]" />
       <span className="hidden sm:inline">Cart</span>
@@ -433,6 +437,8 @@ function ResourcesMenu() {
 function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () => void; onSearch: () => void }) {
   const { catalog } = useCatalog();
   const [section, setSection] = useState<string | null>("machines");
+  // Phones open it from the hamburger on the right, tablets from the left.
+  const edge = typeof window !== "undefined" && window.innerWidth < 768 ? "100%" : "-100%";
   const groups = [
     { key: "machines", label: "Vending machines", items: catalog.filter((p) => p.category === "vending-machine") },
     { key: "incinerators", label: "Incinerators", items: catalog.filter((p) => p.category === "incinerator") },
@@ -453,11 +459,11 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
             className="absolute inset-0 bg-night/60 backdrop-blur-sm"
           />
           <motion.div
-            initial={{ x: "-100%" }}
+            initial={{ x: edge }}
             animate={{ x: 0 }}
-            exit={{ x: "-100%", transition: { duration: 0.2 } }}
+            exit={{ x: edge, transition: { duration: 0.2 } }}
             transition={{ type: "spring", stiffness: 380, damping: 38 }}
-            className="absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col bg-canvas shadow-2xl"
+            className="absolute inset-y-0 left-0 flex h-[100dvh] w-[88%] max-w-sm flex-col bg-canvas shadow-2xl max-md:left-auto max-md:right-0 max-md:rounded-l-[28px]"
           >
             <div className="flex h-16 items-center justify-between border-b border-line px-4">
               <Link href="/" onClick={onClose} className="flex items-center gap-2.5">
@@ -489,7 +495,7 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
                 className="theme-light mb-4 flex items-center justify-between gap-3 rounded-2xl bg-night px-4 py-3.5 text-white"
               >
                 <span>
-                  <span className="block text-[10.5px] font-semibold uppercase tracking-[0.16em] text-primary-300">New · Rental plans</span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-300">New · Rental plans</span>
                   <span className="mt-0.5 block font-display text-[15px] font-semibold">All-inclusive rental from ₹999/month</span>
                 </span>
                 <IconArrowRight className="h-4 w-4 flex-none" />
@@ -517,7 +523,7 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
                       >
                         {g.items.map((p) => (
                           <li key={p.slug}>
-                            <Link href={`/products/${p.slug}`} onClick={onClose} className="flex items-center gap-3 rounded-xl px-1 py-2 hover:bg-subtle">
+                            <Link href={`/products/${p.slug}`} onClick={onClose} className="flex min-h-[48px] items-center gap-3 rounded-xl px-1 py-1.5 hover:bg-subtle">
                               <span className="relative h-10 w-10 flex-none rounded-lg bg-subtle">
                                 <Image src={p.image} alt="" fill sizes="40px" className="object-contain p-1" />
                               </span>
@@ -527,7 +533,7 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
                           </li>
                         ))}
                         <li className="pb-3 pt-1">
-                          <Link href="/products" onClick={onClose} className="text-sm font-semibold text-brand">
+                          <Link href="/products" onClick={onClose} className="inline-block py-2 text-sm font-semibold text-brand">
                             Shop all products →
                           </Link>
                         </li>
@@ -536,6 +542,10 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
                   </AnimatePresence>
                 </div>
               ))}
+
+              <div className="mt-4 flex items-center justify-between rounded-2xl border border-line bg-surface py-1 pl-4 pr-1 text-[15px] font-medium text-ink md:hidden">
+                Appearance <ThemeToggle />
+              </div>
 
               <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Solutions</p>
               <ul className="mt-2">

@@ -13,7 +13,7 @@ import { CtaBand, StatRow } from "@/components/page/Blocks";
 import { IconArrowRight } from "@/components/store/icons";
 import { toCatalogItem } from "@/lib/catalog";
 import GoogleReviews from "@/components/GoogleReviews";
-import { offerPolicies } from "@/lib/offer-schema";
+import { offerPolicies, PAYMENT_ACCEPTED } from "@/lib/offer-schema";
 import {
   vendingMachines,
   incinerators,
@@ -177,7 +177,7 @@ export default function CityPage({ params }: { params: { citySlug: string } }) {
     image: `${SITE.url}/images/og-image.jpg`,
     priceRange: "₹₹",
     currenciesAccepted: "INR",
-    paymentAccepted: ["Cash", "UPI", "Bank Transfer", "Cheque"],
+    paymentAccepted: PAYMENT_ACCEPTED,
     telephone: SITE.phone,
     email: SITE.email,
     openingHours: "Mo-Sa 09:30-18:30",

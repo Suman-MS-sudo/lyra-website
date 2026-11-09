@@ -51,7 +51,7 @@ export default function StaticInfoPage({ title, description, crumbs, children, b
                   <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-secondary h-11 text-sm">
                     <IconWhatsApp className="h-4 w-4" /> WhatsApp
                   </a>
-                  <span className="btn btn-ghost h-11 text-sm">
+                  <span className="btn btn-ghost h-11 !px-2 text-sm">
                     <IconMail className="h-4 w-4" />
                     <ObfuscatedEmail className="hover:underline" />
                   </span>

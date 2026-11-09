@@ -179,7 +179,7 @@ export default function Contact() {
                 target={info.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 onClick={() => info.leadMethod && trackLead(info.leadMethod as "call" | "whatsapp" | "email")}
-                className="group flex flex-col sm:flex-row gap-3 sm:gap-4 items-start p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#bfd0f0] hover:shadow-[0_12px_28px_rgba(30,58,138,0.10)] transition-all duration-300 hover:-translate-y-1"
+                className="group flex gap-3 sm:gap-4 items-center sm:items-start p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-[#bfd0f0] hover:shadow-[0_12px_28px_rgba(30,58,138,0.10)] transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 ring-1 ring-slate-200">
                   <Image
@@ -196,7 +196,7 @@ export default function Contact() {
                   <p className="text-[11px] text-slate-500 font-semibold mb-0.5 uppercase tracking-wide">
                     {info.label}
                   </p>
-                  <p className="font-semibold text-slate-900 text-xs sm:text-sm truncate group-hover:text-primary-700 transition-colors">
+                  <p className="font-semibold text-slate-900 text-sm truncate group-hover:text-primary-700 transition-colors">
                     {value}
                   </p>
                   <p className="text-xs text-slate-500 mt-0.5 hidden sm:block">{info.sub}</p>

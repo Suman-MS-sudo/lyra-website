@@ -87,7 +87,7 @@ export default function WomensDayBanner() {
 
         {/* Center — Countdown (hidden on mobile) */}
         <div className="hidden sm:flex items-center gap-3 flex-shrink-0">
-          <span className="text-white/70 text-[10px] font-bold uppercase tracking-widest">Ends in</span>
+          <span className="text-white/70 text-[11px] font-bold uppercase tracking-widest">Ends in</span>
           <div className="flex items-end gap-1.5">
             <Tick value={t.days} label="d" />
             <span className="text-white/60 font-bold text-sm mb-3">:</span>
@@ -105,7 +105,7 @@ export default function WomensDayBanner() {
             href={`https://wa.me/918122378860?text=${encodeURIComponent("Hi! I want to claim the Women's Day offer on a Lyra vending machine / incinerator.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3 sm:px-4 py-1 sm:py-1.5 bg-white text-[#1d4ed8] font-bold text-[10px] sm:text-xs rounded-full shadow hover:shadow-md hover:-translate-y-0.5 transition-all whitespace-nowrap"
+            className="px-3 sm:px-4 py-1 sm:py-1.5 bg-white text-[#1d4ed8] font-bold text-[11px] sm:text-xs rounded-full shadow hover:shadow-md hover:-translate-y-0.5 transition-all whitespace-nowrap"
           >
             Claim →
           </Link>

@@ -431,7 +431,8 @@ export default function RentalPage() {
                 Recharge rent <IconArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-6 overflow-x-auto rounded-[22px] border border-line bg-surface">
+            <p className="table-hint">Swipe sideways to see every column →</p>
+            <div className="table-scroll mt-6 overflow-x-auto rounded-[22px] border border-line bg-surface">
               <table className="w-full min-w-[560px] text-left text-sm">
                 <thead className="bg-subtle">
                   <tr>
@@ -449,7 +450,7 @@ export default function RentalPage() {
                       <th scope="row" className="px-5 py-4 font-semibold text-ink">
                         {r.label}
                         {r.discountPct > 0 && (
-                          <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300">SAVE {r.discountPct}%</span>
+                          <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">SAVE {r.discountPct}%</span>
                         )}
                         <span className="block text-xs font-normal text-muted">{r.months === 1 ? "1 month" : `${r.months} months`}</span>
                       </th>
@@ -482,7 +483,7 @@ export default function RentalPage() {
                 <article key={m.slug} className="spotlight group flex flex-col overflow-hidden rounded-[24px] border border-line bg-surface">
                   <Link href={`/products/${m.slug}`} className="relative block aspect-[4/3] bg-subtle" tabIndex={-1} aria-hidden>
                     <Image src={m.product.image} alt="" fill sizes="(max-width: 768px) 90vw, 400px" className="product-shot object-contain p-8 transition-transform duration-700 group-hover:-translate-y-1.5" />
-                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-ink backdrop-blur">
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink backdrop-blur">
                       <Icon className="h-3.5 w-3.5 text-brand" /> {m.tech}
                     </span>
                   </Link>
@@ -515,7 +516,8 @@ export default function RentalPage() {
         </Section>
 
         <Section kicker="Rent or buy" title="Renting vs buying a vending machine">
-          <div className="overflow-x-auto rounded-[24px] border border-line bg-surface">
+          <p className="table-hint">Swipe sideways to see every column →</p>
+          <div className="table-scroll overflow-x-auto rounded-[24px] border border-line bg-surface">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-subtle">
                 <tr>

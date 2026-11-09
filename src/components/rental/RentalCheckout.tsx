@@ -18,6 +18,7 @@ import { sendEvent, trackLead } from "@/lib/analytics";
 import { loadRazorpay, type RazorpayResponse } from "@/lib/razorpay-client";
 import { IconArrowRight, IconCheck, IconDownload, IconLock, IconPhone, IconWhatsApp, IconX } from "@/components/store/icons";
 import AgreementDocument from "@/components/rental/AgreementDocument";
+import GoogleCustomerReviewsOptIn from "@/components/GoogleCustomerReviewsOptIn";
 import { AGREEMENT_PATH, AGREEMENT_TITLE, AGREEMENT_VERSION, CONSENT_TEXT, EARLY_TERMINATION_MONTHS } from "@/lib/rental-agreement";
 
 type FieldKey = "name" | "phone" | "email" | "address" | "city" | "state" | "pincode" | "gstin" | "agree";
@@ -258,6 +259,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
           </div>
         )}
         <p className="mt-3 text-xs text-muted">{statusNote}</p>
+        <GoogleCustomerReviewsOptIn orderId={done.ref} email={done.email} />
       </div>
     );
   }

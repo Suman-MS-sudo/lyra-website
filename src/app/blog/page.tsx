@@ -52,6 +52,7 @@ const blogListSchema = {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
+    dateModified: post.modified,
     url: `${SITE.url}/blog/${post.slug}`,
     author: { "@id": `${SITE.url}/#organization` },
     publisher: { "@id": `${SITE.url}/#organization` },
@@ -115,7 +116,7 @@ export default function BlogPage() {
                 </div>
                 <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
                   <div className="flex flex-wrap items-center gap-3 text-[13px] text-muted">
-                    <span className="rounded-full bg-primary-600 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-white">Latest</span>
+                    <span className="rounded-full bg-primary-600 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">Latest</span>
                     <span className="font-semibold uppercase tracking-[0.14em] text-brand">{featured.category}</span>
                     <span>{fmtDate(featured.date)}</span>
                     <span>· {featured.readTime}</span>
@@ -136,7 +137,7 @@ export default function BlogPage() {
                     <div className="relative aspect-[16/9] overflow-hidden bg-subtle">
                       <div aria-hidden className="absolute inset-[20%] rounded-full bg-[radial-gradient(closest-side,rgb(var(--brand)/0.16),transparent)]" />
                       <Image src={imageFor(post.category)} alt="" fill sizes="(max-width: 640px) 100vw, 380px" className="product-shot object-contain p-8 transition-transform duration-700 ease-out-expo group-hover:-translate-y-1 group-hover:scale-[1.05]" />
-                      <span className="absolute left-4 top-4 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-ink backdrop-blur">{post.category}</span>
+                      <span className="absolute left-4 top-4 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink backdrop-blur">{post.category}</span>
                     </div>
                     <div className="flex flex-1 flex-col p-6">
                       <p className="text-[12.5px] text-muted">{fmtDate(post.date)} · {post.readTime}</p>

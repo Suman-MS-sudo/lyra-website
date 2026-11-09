@@ -209,7 +209,7 @@ export default function BundlePage() {
                     <span className="relative mb-10 font-display text-2xl font-semibold text-muted">+</span>
                     <Image src={inc?.image ?? ""} alt={b.incinerator.name} width={120} height={180} className="product-shot relative h-[72%] w-auto object-contain" />
                     <span
-                      className={`absolute left-4 top-4 rounded-full px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider ${k === 0 ? "bg-primary-600 text-white" : "border border-line bg-surface/90 text-ink"}`}
+                      className={`absolute left-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${k === 0 ? "bg-primary-600 text-white" : "border border-line bg-surface/90 text-ink"}`}
                     >
                       {b.tag}
                     </span>
@@ -221,13 +221,13 @@ export default function BundlePage() {
                   <div className="flex flex-1 flex-col p-6">
                     <dl className="grid grid-cols-2 gap-3">
                       <div className="rounded-xl border border-line p-3">
-                        <dt className="text-[10.5px] font-semibold uppercase tracking-wider text-muted">Vending Machine</dt>
+                        <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Vending Machine</dt>
                         <dd className="mt-1">
                           <Link href={`/products/${b.vending.slug}`} className="font-semibold text-ink hover:text-brand">{b.vending.name}</Link>
                         </dd>
                       </div>
                       <div className="rounded-xl border border-line p-3">
-                        <dt className="text-[10.5px] font-semibold uppercase tracking-wider text-muted">Incinerator</dt>
+                        <dt className="text-[11px] font-semibold uppercase tracking-wider text-muted">Incinerator</dt>
                         <dd className="mt-1">
                           <Link href={`/products/${b.incinerator.slug}`} className="font-semibold text-ink hover:text-brand">{b.incinerator.name}</Link>
                         </dd>

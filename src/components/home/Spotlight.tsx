@@ -59,7 +59,7 @@ export default function Spotlight({ slug, name, fullName, image, price }: Props)
   }, [reduce, paused, inView]);
 
   return (
-    <section ref={ref} aria-labelledby="spotlight-heading" className="relative overflow-hidden bg-night py-20 text-white/75 sm:py-24 lg:py-28">
+    <section ref={ref} aria-labelledby="spotlight-heading" className="relative overflow-hidden bg-night max-md:mx-2 max-md:rounded-[32px] py-20 text-white/75 sm:py-24 lg:py-28">
       <div aria-hidden className="grid-lines absolute inset-0 opacity-[0.05] [mask-image:radial-gradient(ellipse_70%_70%_at_25%_50%,#000,transparent_75%)]" />
 
       <div className="lyra-container relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">

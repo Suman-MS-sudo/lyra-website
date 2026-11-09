@@ -41,7 +41,7 @@ export default function RentalPlanCards({
 }) {
   const Heading = headingLevel;
   return (
-    <ul className="grid gap-4 md:grid-cols-3 lg:gap-5">
+    <ul className="m-rail m-rail-wide grid gap-4 md:grid-cols-3 lg:gap-5">
       {RENTAL_PLANS.map((p) => (
         <li
           key={p.id}
@@ -52,7 +52,7 @@ export default function RentalPlanCards({
           }`}
         >
           {p.popular && (
-            <span className="absolute -top-3 left-6 rounded-full bg-primary-600 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white">
+            <span className="absolute -top-3 left-6 rounded-full bg-primary-600 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
               Most chosen
             </span>
           )}

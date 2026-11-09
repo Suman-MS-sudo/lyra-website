@@ -89,12 +89,12 @@ export default function HomeHero({ videoSrc }: { videoSrc?: string }) {
 
       <div className="lyra-container relative z-[2] grid min-h-[calc(100svh-36px)] items-center gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:py-16">
         {/* ── Copy (server-rendered and visible: it is the LCP) ── */}
-        <div className="relative">
+        <div className="relative flex flex-col sm:block">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur"
+            className="inline-flex self-start items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80 backdrop-blur"
           >
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary-400 opacity-70" />
@@ -110,7 +110,7 @@ export default function HomeHero({ videoSrc }: { videoSrc?: string }) {
           </h1>
           <p className="mt-5 text-lg font-medium text-white/60 sm:text-xl">Sanitary Napkin Vending Machines &amp; Incinerators</p>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-[17px]">
+          <p className="order-1 mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-[17px]">
             <strong className="font-semibold text-white">Lyra Enterprises</strong> manufactures{" "}
             <strong className="font-semibold text-white">sanitary napkin vending machines</strong> and{" "}
             <strong className="font-semibold text-white">incinerators</strong> installed in 200+ schools, hospitals and
@@ -122,14 +122,14 @@ export default function HomeHero({ videoSrc }: { videoSrc?: string }) {
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row"
+            className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row"
           >
             <Link href="/products" className="btn btn-primary h-12 px-7 text-[15px]">
               Shop the range
               <IconArrowRight className="h-4 w-4" />
             </Link>
             <Link href="#rent" className="btn h-12 border-white/15 bg-white/[0.06] px-6 text-[15px] text-white backdrop-blur hover:bg-white/10">
-              <span className="rounded-full bg-primary-600 px-1.5 py-px text-[10px] font-bold uppercase tracking-wider">New</span>
+              <span className="rounded-full bg-primary-600 px-1.5 py-px text-[11px] font-bold uppercase tracking-wider">New</span>
               Rent from ₹999/month
             </Link>
           </motion.div>
@@ -141,7 +141,7 @@ export default function HomeHero({ videoSrc }: { videoSrc?: string }) {
             for your site.
           </p>
 
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-7">
+          <dl className="order-2 mt-10 grid max-w-lg sm:mt-12 grid-cols-3 gap-6 border-t border-white/10 pt-7">
             {stats.map((stat, k) => (
               <motion.div
                 key={stat.label}
@@ -256,7 +256,7 @@ export default function HomeHero({ videoSrc }: { videoSrc?: string }) {
             {/* caption / controls */}
             <div className="relative mt-2 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 pl-5 backdrop-blur-md">
               <div className="min-w-0 flex-1" aria-live="polite">
-                <p className="truncate text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/45">
+                <p className="truncate text-[11px] font-semibold uppercase tracking-[0.2em] text-white/45">
                   Scene {String(i + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")} · {slide.p.badge}
                 </p>
                 <Link href={`/products/${slide.p.slug}`} className="mt-0.5 block truncate font-display text-lg font-semibold text-white hover:text-primary-300">

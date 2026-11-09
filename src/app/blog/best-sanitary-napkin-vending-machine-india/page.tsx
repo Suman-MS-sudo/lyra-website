@@ -5,7 +5,7 @@ import PageFooter from "@/components/PageFooter";
 import ArticleAside from "@/components/page/ArticleAside";
 import Breadcrumb from "@/components/Breadcrumb";
 import BlogFaq, { type Faq } from "@/components/BlogFaq";
-import { SITE } from "@/lib/data";
+import { SITE, postModified } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: { absolute: "Best Sanitary Napkin Vending Machine in India (2026): 8 Models" },
@@ -46,7 +46,7 @@ const articleSchema = {
     logo: { "@type": "ImageObject", url: `${SITE.url}/images/logo.png`, width: 442, height: 454 },
   },
   datePublished: "2026-09-23",
-  dateModified: "2026-10-27",
+  dateModified: postModified("best-sanitary-napkin-vending-machine-india"),
   image: [`${SITE.url}/images/og-image.jpg`],
   mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}/blog/best-sanitary-napkin-vending-machine-india` },
   url: `${SITE.url}/blog/best-sanitary-napkin-vending-machine-india`,

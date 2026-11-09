@@ -26,7 +26,7 @@ export default function ProductPicks({ items, columns = 4 }: { items: Pick[]; co
                 className="product-shot object-contain p-6 transition-transform duration-700 ease-out-expo group-hover:-translate-y-1 group-hover:scale-[1.04]"
               />
               {tag && (
-                <span className="absolute left-3 top-3 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-ink backdrop-blur">
+                <span className="absolute left-3 top-3 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink backdrop-blur">
                   {tag}
                 </span>
               )}

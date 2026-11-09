@@ -47,8 +47,9 @@ export default function OurLocations() {
             className="rounded-2xl border border-gray-200 bg-white shadow-sm overflow-hidden flex flex-col"
           >
             <div className={`bg-gradient-to-r ${loc.accent} px-5 py-3`}>
-              <p className="text-[11px] font-bold uppercase tracking-widest text-white/90">{loc.label}</p>
-              <p className="text-lg font-bold text-white mt-0.5">{loc.name}</p>
+              {/* ! beats .lyra-prose p, which otherwise paints these dark on the blue band */}
+              <p className="text-[11px] font-bold uppercase tracking-widest !text-white/90">{loc.label}</p>
+              <p className="text-lg font-bold !text-white mt-0.5">{loc.name}</p>
             </div>
             <div className="p-5 flex flex-col flex-1">
               <p className="text-sm text-gray-600 leading-relaxed flex-1">{loc.address}</p>

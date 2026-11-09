@@ -189,7 +189,7 @@ export default function ProductsPage() {
         {/* CTA */}
         <section className="relative overflow-hidden bg-gradient-to-r from-[#1e3a8a] via-[#1d4ed8] to-[#3b82f6] py-14 text-white text-center px-5">
           <div className="relative z-10">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">Need help choosing the right machine?</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3 max-md:!text-white">Need help choosing the right machine?</h2>
             <p className="text-white/80 mb-6 max-w-xl mx-auto">Our team will recommend the perfect model for your facility. Free consultation, no obligation.</p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link href="https://wa.me/918122378860?text=Hi%21%20I%27m%20interested%20in%20Lyra%27s%20vending%20machines%20%2F%20incinerators.%20Please%20share%20details." target="_blank" rel="noopener noreferrer" className="px-8 py-3 bg-white text-[#1d4ed8] font-bold rounded-full shadow hover:-translate-y-0.5 transition-all">WhatsApp Us</Link>

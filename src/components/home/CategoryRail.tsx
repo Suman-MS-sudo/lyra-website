@@ -57,8 +57,8 @@ function Tile({
   return (
     <Link
       href={href}
-      className={`spotlight group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-line bg-subtle transition-[border-color,box-shadow] duration-500 hover:border-line-strong hover:shadow-lift dark:bg-surface ${
-        big ? "min-h-[540px] p-7 sm:min-h-[520px] sm:p-9" : "min-h-[230px] p-6 sm:p-7"
+      className={`spotlight group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] border border-line bg-subtle transition-[border-color,box-shadow] duration-500 hover:border-line-strong hover:shadow-lift dark:bg-surface max-md:border-transparent max-md:bg-surface max-md:shadow-[0_12px_30px_-20px_rgba(15,23,42,0.3)] ${
+        big ? "min-h-[440px] p-7 sm:min-h-[520px] sm:p-9" : "min-h-[230px] p-6 sm:p-7"
       }`}
     >
       {/* engineering grid + spotlight behind the product */}

@@ -34,9 +34,9 @@ export default function RentalCallout({
           <ul className="grid grid-cols-3 gap-2">
             {RENTAL_PLANS.map((p) => (
               <li key={p.id} className={`rounded-2xl border px-3 py-3 text-center ${p.popular ? "border-primary-400/60 bg-primary-500/15" : "border-white/10 bg-white/[0.04]"}`}>
-                <span className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/55">{p.capacity} napkins</span>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">{p.capacity} napkins</span>
                 <span className="mt-1 block font-display text-lg font-semibold text-white tabular">{rupees(p.price)}</span>
-                <span className="block text-[10.5px] text-white/50">/month + GST</span>
+                <span className="block text-[11px] text-white/50">/month + GST</span>
               </li>
             ))}
           </ul>

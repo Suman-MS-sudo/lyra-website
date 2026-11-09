@@ -1997,6 +1997,8 @@ export const blogPosts = [
     excerpt:
       "Menstrual hygiene in schools directly impacts girls' attendance and learning outcomes. Here's why vending machines are the answer.",
     date: "2026-01-15",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-14",
     readTime: "5 min read",
     category: "Education",
     metaTitle:
@@ -2015,6 +2017,8 @@ export const blogPosts = [
     excerpt:
       "Coin machines are cheaper upfront, smart UPI machines pay back in operational savings. Here's a full comparison to help you decide.",
     date: "2026-01-28",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-14",
     readTime: "6 min read",
     category: "Buying Guide",
     metaTitle:
@@ -2033,6 +2037,8 @@ export const blogPosts = [
     excerpt:
       "Bio bins create infection risk and require manual disposal. Incinerators eliminate waste completely. See the full comparison.",
     date: "2026-02-05",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-14",
     readTime: "5 min read",
     category: "Hygiene Guide",
     metaTitle:
@@ -2051,6 +2057,8 @@ export const blogPosts = [
     excerpt:
       "Push Button machines cost less upfront. Coin/UPI automatics cost more but add payment automation. Here's exactly when to choose each — and how to avoid the wrong pick.",
     date: "2026-02-20",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-14",
     readTime: "6 min read",
     category: "Buying Guide",
     metaTitle:
@@ -2070,6 +2078,8 @@ export const blogPosts = [
     excerpt:
       "India's SWM Rules 2016 legally mandate segregated menstrual waste disposal. Non-compliance risks fines. Here's what your institution must do.",
     date: "2026-03-01",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-14",
     readTime: "7 min read",
     category: "Compliance",
     metaTitle:
@@ -2089,6 +2099,8 @@ export const blogPosts = [
     excerpt:
       "Lyra Enterprises installed 25 IoT-enabled sanitary napkin vending machines across Larsen & Toubro's Manapakkam campus in Chennai, with regular on-site visits and support.",
     date: "2026-09-15",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-14",
     readTime: "3 min read",
     category: "Case Study",
     metaTitle:
@@ -2107,6 +2119,8 @@ export const blogPosts = [
     excerpt:
       "All 8 Lyra models compared side by side — prices, features and which one is best for your school, hospital, office or hostel, anywhere in India.",
     date: "2026-09-23",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-27",
     readTime: "8 min read",
     category: "Buying Guide",
     metaTitle:
@@ -2125,6 +2139,8 @@ export const blogPosts = [
     excerpt:
       "How Lyra's Solo WiFi, Solo Ethernet and Solo RFID machines handle payment verification, offline transaction queuing and OTA firmware updates — explained model by model.",
     date: "2026-09-23",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-27",
     readTime: "7 min read",
     category: "Technology",
     metaTitle:
@@ -2143,6 +2159,8 @@ export const blogPosts = [
     excerpt:
       "A buyer's guide to procuring napkin vending machines and incinerators through GeM or a tender: spec checklist, documents to ask for and common mistakes.",
     date: "2026-09-25",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-14",
     readTime: "6 min read",
     category: "Procurement",
     metaTitle: "How to Buy Napkin Vending Machines on GeM or Tender (2026)",
@@ -2160,6 +2178,8 @@ export const blogPosts = [
     excerpt:
       "Renting a napkin vending machine: monthly rent from ₹999 + GST, what an all-inclusive rental covers, signing costs, rent vs buy and contract terms.",
     date: "2026-10-27",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-10-27",
     readTime: "8 min read",
     category: "Rental",
     metaTitle: "Sanitary Napkin Vending Machine on Rent: 2026 Guide & Cost",
@@ -2172,3 +2192,6 @@ export const blogPosts = [
     ],
   },
 ];
+
+/** Date an article's content last changed, for its Article schema. */
+export const postModified = (slug: string): string => blogPosts.find((p) => p.slug === slug)!.modified;

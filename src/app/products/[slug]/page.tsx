@@ -321,7 +321,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 <span className="text-line-strong">/</span>
                 <span className="text-muted">{categoryLabel}</span>
                 {product.popular && (
-                  <span className="rounded-full bg-primary-600 px-2.5 py-1 text-[10px] tracking-wider text-white">Most Popular</span>
+                  <span className="rounded-full bg-primary-600 px-2.5 py-1 text-[11px] tracking-wider text-white">Most Popular</span>
                 )}
               </div>
               <h1 className="mt-3 text-[1.75rem] font-semibold leading-[1.12] tracking-tight text-ink sm:text-4xl">
@@ -346,7 +346,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </div>
 
               {/* Price + buy box */}
-              <div className="mt-6 rounded-[22px] border border-line bg-subtle p-5 sm:p-6">
+              <div className="mt-6 rounded-[22px] border border-line bg-subtle p-5 max-md:rounded-[28px] max-md:border-transparent max-md:bg-surface sm:p-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="font-display text-4xl font-semibold tracking-tight text-ink tabular sm:text-[2.6rem]">{formatINR(priceExGst)}</span>
                   {isNapkin ? (
@@ -408,7 +408,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   className="theme-light group mt-3 flex items-center justify-between gap-4 rounded-[18px] bg-night px-5 py-4 text-white"
                 >
                   <span>
-                    <span className="block text-[10.5px] font-semibold uppercase tracking-[0.16em] text-primary-300">New · Or rent it</span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-300">New · Or rent it</span>
                     <span className="mt-0.5 block font-display text-[15px] font-semibold">
                       Rent the {product.name} from {rupees(RENTAL_FROM)}/month + GST
                     </span>
@@ -421,14 +421,14 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 </Link>
               )}
 
-              <ul className="mt-5 grid gap-3 text-sm text-body sm:grid-cols-2">
+              <ul className="mt-5 grid grid-cols-2 gap-3 text-sm text-body">
                 {[
                   { t: "1-year manufacturer warranty", I: IconShield },
                   { t: "Pan-India delivery (freight extra)", I: IconTruck },
                   { t: "Free installation support", I: IconHeadset },
                   { t: "GST invoice on every order", I: IconReceipt },
                 ].map(({ t, I }) => (
-                  <li key={t} className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3">
+                  <li key={t} className="flex items-center gap-3 rounded-xl border border-line px-3.5 py-3 max-md:flex-col max-md:items-start max-md:gap-2 max-md:rounded-[20px] max-md:border-transparent max-md:bg-surface">
                     <I className="h-[18px] w-[18px] flex-none text-brand" />
                     {t}
                   </li>
@@ -457,20 +457,20 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
 
         {/* ── Sticky mobile buy bar ─────────────────────────── */}
-        <div className="glass fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-line px-4 py-3 lg:hidden">
+        <div className="mobile-bottom-bar glass fixed inset-x-0 bottom-0 z-40 flex items-center gap-2 border-t border-line px-4 py-3 max-md:inset-x-3 max-md:bottom-3 max-md:rounded-full max-md:border max-md:py-2 max-md:pl-5 max-md:pr-2 max-md:shadow-[0_18px_40px_-16px_rgba(15,23,42,0.45)] lg:hidden">
           <div className="min-w-0 flex-1">
-            <p className="truncate font-display text-lg font-semibold text-ink tabular">
+            <p className="truncate font-display text-lg font-semibold text-ink tabular max-md:text-base">
               {isNapkin ? `${formatINR(priceExGst)} / napkin` : formatINR(priceExGst)}
             </p>
-            <p className="truncate text-[11px] text-muted">+{Math.round(GST_RATE * 100)}% GST · freight extra</p>
+            <p className="truncate text-[11px] text-muted">
+              {isNapkin ? "Sold in 100s · freight extra" : `+${Math.round(GST_RATE * 100)}% GST · freight extra`}
+            </p>
           </div>
           <AddToCartButton slug={product.slug} name={product.fullName} price={product.price} variant="compact" qty={isNapkin ? 100 : 1} className="flex-none" />
-          <Link href={`/checkout?add=${product.slug}`} className="btn btn-ink h-9 min-h-0 whitespace-nowrap px-4 text-xs">
+          <Link href={`/checkout?add=${product.slug}`} className="btn btn-ink btn-compact h-11 flex-none whitespace-nowrap rounded-[10px]">
             Buy now
           </Link>
         </div>
-        {/* Spacer so the sticky bar doesn't cover the footer on mobile */}
-        <div className="lg:hidden h-20" />
 
         {/* ── In-page section tabs ─────────────────────────── */}
         <nav aria-label="Product sections" className="glass sticky top-[88px] z-30 hidden border-y border-line lg:block">
@@ -632,7 +632,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   View all vending machines →
                 </Link>
               </div>
-              <div className="overflow-x-auto rounded-[22px] border border-line bg-surface">
+              <p className="table-hint">Swipe sideways to compare every model →</p>
+              <div className="table-scroll overflow-x-auto rounded-[22px] border border-line bg-surface">
                 <table className="w-full min-w-[860px] text-sm">
                   <thead className="bg-subtle">
                     <tr>
@@ -642,7 +643,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                           {p.slug === product.slug ? (
                             <>
                               {p.name}
-                              <span className="block text-[9px] font-bold uppercase tracking-widest text-brand">This model</span>
+                              <span className="block text-[11px] font-bold uppercase tracking-widest text-brand">This model</span>
                             </>
                           ) : (
                             <Link href={`/products/${p.slug}`} className="hover:text-brand">
@@ -693,7 +694,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               </div>
               <Link href="/products" className="text-sm font-semibold text-brand hover:underline">Shop all products →</Link>
             </div>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            <ul className="m-rail grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {related.map((p, k) => (
                 <li key={p.slug}>
                   <ProductCard product={toCatalogItem(p)} index={k} />

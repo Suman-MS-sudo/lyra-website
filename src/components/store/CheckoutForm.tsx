@@ -363,7 +363,7 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
               <li key={p.slug} className="flex items-center gap-3">
                 <span className="relative h-12 w-12 flex-none overflow-hidden rounded-lg border border-line bg-subtle">
                   <Image src={p.image} alt="" fill sizes="48px" className="object-contain p-1" />
-                  <span className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-ink px-1 text-[10px] font-bold text-canvas tabular">
+                  <span className="absolute -right-1 -top-1 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-ink px-1 text-[11px] font-bold text-canvas tabular">
                     {qty > 999 ? `${Math.round(qty / 1000)}k` : qty}
                   </span>
                 </span>

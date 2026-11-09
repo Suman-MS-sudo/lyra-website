@@ -176,7 +176,7 @@ export default function RentalRecharge() {
             id="rc-code"
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            placeholder="LYR-R261026-AB12-1 or booking reference"
+            placeholder="LYR-R261026-AB12-1"
             autoComplete="off"
             className="field font-mono uppercase placeholder:normal-case"
             required
@@ -270,7 +270,7 @@ export default function RentalRecharge() {
                 <span>
                   <span className="flex items-center gap-2 text-sm font-semibold text-ink">
                     {o.label}
-                    {o.discountPct > 0 && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300">SAVE {o.discountPct}%</span>}
+                    {o.discountPct > 0 && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">SAVE {o.discountPct}%</span>}
                   </span>
                   <span className="block text-xs text-muted">
                     {o.newPaidUntil ? `Paid until ${fmt(o.newPaidUntil)}` : `+${o.months} month${o.months > 1 ? "s" : ""} prepaid`}

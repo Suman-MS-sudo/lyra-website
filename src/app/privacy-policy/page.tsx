@@ -72,6 +72,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>Data Sharing</h2>
       <p>We share customer information only with service providers and partners required to complete business operations, including logistics, delivery coordination and customer support. We do not sell personal data.</p>
+      <p>After an online order or rental booking, we pass your email address, order reference, delivery country and estimated delivery date to Google so that Google Customer Reviews can offer you an optional one-time survey about your purchase. You receive the survey only if you accept that offer, and Google&apos;s use of this information is covered by its own privacy policy.</p>
 
       <h2>Data Retention</h2>
       <p>We retain order and inquiry information for business, accounting, legal and support purposes for as long as reasonably necessary.</p>

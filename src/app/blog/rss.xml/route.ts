@@ -34,6 +34,7 @@ export async function GET() {
     <link>${SITE.url}/blog</link>
     <description>Guides on menstrual hygiene, sanitary napkin vending machines and incinerators for institutions in India.</description>
     <language>en-IN</language>
+    <lastBuildDate>${new Date(blogPosts.map((p) => p.modified).sort().at(-1)!).toUTCString()}</lastBuildDate>
     <atom:link href="${SITE.url}/blog/rss.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>

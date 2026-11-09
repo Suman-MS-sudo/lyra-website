@@ -6,7 +6,7 @@ import ArticleAside from "@/components/page/ArticleAside";
 import Breadcrumb from "@/components/Breadcrumb";
 import BlogFaq, { type Faq } from "@/components/BlogFaq";
 import RentalBundle from "@/components/rental/RentalBundle";
-import { SITE, formatINR, getProductBySlug } from "@/lib/data";
+import { SITE, formatINR, getProductBySlug, postModified } from "@/lib/data";
 import {
   RECHARGE_PLANS,
   RECHARGE_PATH,
@@ -105,7 +105,7 @@ const schema = {
         logo: { "@type": "ImageObject", url: `${SITE.url}/images/logo.png`, width: 442, height: 454 },
       },
       datePublished: PUBLISHED,
-      dateModified: PUBLISHED,
+      dateModified: postModified("sanitary-napkin-vending-machine-rental-guide"),
       image: [`${SITE.url}/images/og-image.jpg`],
       mainEntityOfPage: { "@type": "WebPage", "@id": URL },
       url: URL,

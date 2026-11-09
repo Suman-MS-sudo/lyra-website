@@ -1,3 +1,4 @@
+import { HANDLING_DAYS } from "@/lib/delivery";
 import { WEBSITE_ONLY_KINDS } from "@/lib/gallery";
 import { products, SITE, type Product } from "@/lib/data";
 
@@ -56,7 +57,7 @@ function extraAttributes(p: Product): string {
   }
   lines.push(`      <g:custom_label_3>${p.popular ? "bestseller" : "standard"}</g:custom_label_3>`);
   // Dispatch time promised on the product pages ("ships in 1-3 days").
-  lines.push("      <g:min_handling_time>1</g:min_handling_time>", "      <g:max_handling_time>3</g:max_handling_time>");
+  lines.push(`      <g:min_handling_time>${HANDLING_DAYS.min}</g:min_handling_time>`, `      <g:max_handling_time>${HANDLING_DAYS.max}</g:max_handling_time>`);
   return lines.join("\n");
 }
 
@@ -118,7 +119,7 @@ export function GET(): Response {
   <channel>
     <title>Lyra Enterprises — Sanitary Napkin Vending Machines &amp; Incinerators</title>
     <link>${SITE.url}</link>
-    <description>Manufacturer product feed for Google Merchant Center. Prices are ex-works Chennai and exclude 18% GST; freight is billed separately.</description>
+    <description>Manufacturer product feed for Google Merchant Center. Prices are ex-works Chennai and exclude GST (18% on machines and incinerators; sanitary napkins are GST-exempt); freight is billed separately.</description>
     <lastBuildDate>${now}</lastBuildDate>
 ${products.map(item).join("\n")}
   </channel>

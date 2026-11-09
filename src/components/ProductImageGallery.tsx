@@ -51,7 +51,7 @@ export default function ProductImageGallery({ fullName, code, image, imageSize, 
     <div className="flex flex-col-reverse gap-3 lg:flex-row lg:gap-4">
       {slides.length > 1 && (
         <div
-          className="flex gap-3 overflow-x-auto lg:flex-col lg:overflow-visible"
+          className="m-noscroll flex gap-3 overflow-x-auto lg:flex-col lg:overflow-visible"
           role="group"
           aria-label="Product images"
         >
@@ -63,7 +63,7 @@ export default function ProductImageGallery({ fullName, code, image, imageSize, 
               onMouseEnter={() => setActive(i)}
               aria-label={`Show image ${i + 1} of ${slides.length}`}
               aria-pressed={active === i}
-              className={`relative h-16 w-16 flex-none overflow-hidden rounded-lg border-2 bg-white transition sm:h-[4.5rem] sm:w-[4.5rem] ${
+              className={`relative h-16 w-16 flex-none overflow-hidden rounded-lg border-2 bg-white transition max-md:rounded-2xl sm:h-[4.5rem] sm:w-[4.5rem] ${
                 active === i
                   ? "border-primary-600 shadow-md"
                   : "border-gray-200 hover:border-primary-400"
@@ -85,7 +85,7 @@ export default function ProductImageGallery({ fullName, code, image, imageSize, 
         type="button"
         onClick={() => setZoom(true)}
         aria-label="View image full size"
-        className="relative flex aspect-[4/5] w-full flex-1 cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white sm:aspect-square lg:aspect-[4/5]"
+        className="relative flex aspect-[4/5] w-full flex-1 cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white max-md:aspect-square max-md:rounded-[28px] max-md:border-transparent sm:aspect-square lg:aspect-[4/5]"
       >
         <Image
           key={current.src}

@@ -5,7 +5,7 @@ import PageFooter from "@/components/PageFooter";
 import ArticleAside from "@/components/page/ArticleAside";
 import Breadcrumb from "@/components/Breadcrumb";
 import TrackedLink from "@/components/TrackedLink";
-import { SITE } from "@/lib/data";
+import { SITE, postModified } from "@/lib/data";
 
 const SLUG = "gem-tender-sanitary-napkin-vending-machine-guide";
 const URL = `${SITE.url}/blog/${SLUG}`;
@@ -70,7 +70,7 @@ const articleSchema = {
         logo: { "@type": "ImageObject", url: `${SITE.url}/images/logo.png`, width: 442, height: 454 },
       },
       datePublished: "2026-09-25",
-      dateModified: "2026-09-25",
+      dateModified: postModified("gem-tender-sanitary-napkin-vending-machine-guide"),
       image: [`${SITE.url}/images/og-image.jpg`],
       mainEntityOfPage: { "@type": "WebPage", "@id": URL },
       url: URL,

@@ -102,7 +102,7 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search machines, incinerators, UPI, IoT…"
                 aria-label="Search products"
-                className="h-16 min-w-0 flex-1 bg-transparent text-[17px] text-ink outline-none placeholder:text-muted/80 [&::-webkit-search-cancel-button]:hidden"
+                className="h-16 min-w-0 flex-1 bg-transparent text-[17px] text-ink !outline-none placeholder:text-muted/80 [&::-webkit-search-cancel-button]:hidden"
               />
               <kbd className="hidden rounded-md border border-line px-1.5 py-0.5 text-[11px] font-semibold text-muted sm:block">Esc</kbd>
               <button type="button" onClick={onClose} aria-label="Close search" className="-mr-2 inline-flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-subtle sm:hidden">

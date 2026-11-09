@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import FloatingActionButtons from "@/components/FloatingActionButtons";
+import MobileTabBar from "@/components/store/MobileTabBar";
 import LeadClickTracker from "@/components/LeadClickTracker";
 import ClarityInit from "@/components/ClarityInit";
 import StoreProvider from "@/components/store/StoreProvider";
@@ -167,8 +168,8 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "IN-TN",
     "geo.placename": "Ambattur, Chennai, Tamil Nadu, India",
-    "geo.position": "13.1143;80.1548",
-    ICBM: "13.1143, 80.1548",
+    "geo.position": "13.122041;80.144731",
+    ICBM: "13.122041, 80.144731",
     "DC.language": "en",
     "DC.publisher": "Lyra Enterprises",
     // Bing Webmaster Tools manual verification (uncomment and fill in once you have a token):
@@ -214,6 +215,7 @@ export default function RootLayout({
         <StoreProvider catalog={getCatalog()}>
           {children}
           <CartDrawer />
+          <MobileTabBar />
           <PointerSpotlight />
         </StoreProvider>
         <FloatingActionButtons />

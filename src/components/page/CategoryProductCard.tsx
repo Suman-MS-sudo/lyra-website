@@ -19,11 +19,11 @@ export default function CategoryProductCard({ p, priority = false }: { p: Produc
           className="product-shot object-contain p-8 transition-transform duration-700 ease-out-expo group-hover:-translate-y-1.5 group-hover:scale-[1.04]"
         />
         <span className="absolute left-4 top-4 flex flex-wrap gap-1.5">
-          <span className={`rounded-full px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider ${p.popular ? "bg-primary-600 text-white" : "border border-line bg-surface/90 text-ink backdrop-blur"}`}>
+          <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${p.popular ? "bg-primary-600 text-white" : "border border-line bg-surface/90 text-ink backdrop-blur"}`}>
             {p.popular ? "Most popular" : p.badge}
           </span>
         </span>
-        <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-emerald-700 backdrop-blur">
+        <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-700 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> In stock
         </span>
       </Link>
@@ -53,10 +53,10 @@ export default function CategoryProductCard({ p, priority = false }: { p: Produc
               <span className="block text-[11.5px] text-muted">+ 18% GST · freight extra</span>
             </p>
             <div className="flex gap-3 text-[13px] font-semibold">
-              <Link href={`/products/${p.slug}`} className="text-brand hover:underline">
+              <Link href={`/products/${p.slug}`} className="py-2 text-brand hover:underline">
                 Details<span className="sr-only"> for {p.name}</span> →
               </Link>
-              <Link href={`/products/${p.slug}#enquiry`} className="text-ink hover:underline">
+              <Link href={`/products/${p.slug}#enquiry`} className="py-2 text-ink hover:underline">
                 Enquire<span className="sr-only"> about {p.name}</span>
               </Link>
             </div>

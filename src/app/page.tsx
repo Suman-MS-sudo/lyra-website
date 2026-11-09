@@ -16,7 +16,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import JsonLd from "@/components/JsonLd";
-import { HomePopup, DeferredFloatingContact } from "@/components/DeferredWidgets";
+import { HomePopup } from "@/components/DeferredWidgets";
 import fs from "node:fs";
 import path from "node:path";
 import { getProductBySlug } from "@/lib/data";
@@ -50,7 +50,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-      <DeferredFloatingContact />
     </>
   );
 }

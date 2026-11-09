@@ -5,7 +5,7 @@ import PageFooter from "@/components/PageFooter";
 import ArticleAside from "@/components/page/ArticleAside";
 import Breadcrumb from "@/components/Breadcrumb";
 import BlogFaq, { type Faq } from "@/components/BlogFaq";
-import { SITE } from "@/lib/data";
+import { SITE, postModified } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: { absolute: "UPI QR vs Coin Vending Machine — Which to Buy? (2026)" },
@@ -46,7 +46,7 @@ const articleSchema = {
     logo: { "@type": "ImageObject", url: `${SITE.url}/images/logo.png`, width: 442, height: 454 },
   },
   datePublished: "2026-01-28",
-  dateModified: "2026-01-28",
+  dateModified: postModified("upi-vs-coin-vending-machine"),
   image: [`${SITE.url}/images/og-image.jpg`],
   mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}/blog/upi-vs-coin-vending-machine` },
   url: `${SITE.url}/blog/upi-vs-coin-vending-machine`,

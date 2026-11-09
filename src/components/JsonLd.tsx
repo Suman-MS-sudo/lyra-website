@@ -5,8 +5,8 @@
  * These schemas help Google understand the site and improve rich results ranking.
  */
 
-import { cities } from "@/lib/data";
-import { offerPolicies } from "@/lib/offer-schema";
+import { cities, products } from "@/lib/data";
+import { offerPolicies, PAYMENT_ACCEPTED } from "@/lib/offer-schema";
 import { homeFaqs } from "@/lib/home-faqs";
 import { RENTAL_ANSWER, RENTAL_PATH, RENTAL_PLANS } from "@/lib/rental";
 
@@ -64,11 +64,6 @@ const organizationSchema = {
     addressRegion: "Tamil Nadu",
     postalCode: "600053",
     addressCountry: "IN",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 13.122041492078642,
-    longitude: 80.14473080170454,
   },
   telephone: "+91-8122378860",
   email: "sales@lyraenterprise.co.in",
@@ -147,9 +142,6 @@ const organizationSchema = {
     "Women Health Products",
   ],
   slogan: "Empowering Women's Health Across India",
-  openingHours: "Mo-Sa 09:30-18:30",
-  paymentAccepted: ["Cash", "UPI", "Bank Transfer", "Cheque"],
-  currenciesAccepted: "INR",
 };
 
 const localBusinessSchema = {
@@ -177,6 +169,8 @@ const localBusinessSchema = {
   },
   hasMap: "https://www.google.com/maps?q=13.122041492078642,80.14473080170454",
   openingHours: "Mo-Sa 09:30-18:30",
+  paymentAccepted: PAYMENT_ACCEPTED,
+  currenciesAccepted: "INR",
   areaServed: [
     { "@type": "State", name: "Tamil Nadu" },
     { "@type": "State", name: "Kerala" },
@@ -213,6 +207,8 @@ const localBusinessNorthSchema = {
   },
   hasMap: "https://www.google.com/maps?q=22.77103758410416,88.322645",
   openingHours: "Mo-Sa 09:30-18:30",
+  paymentAccepted: PAYMENT_ACCEPTED,
+  currenciesAccepted: "INR",
   areaServed: { "@type": "AdministrativeArea", name: "North India" },
   branchOf: { "@id": `${SITE_URL}/#organization` },
   parentOrganization: { "@id": `${SITE_URL}/#organization` },
@@ -224,7 +220,6 @@ const vendingMachineProducts = [
     sku: "Lyra/SNVM/PB",
     slug: "push-button-vending-machine",
     image: "push-button-vm.png",
-    price: 12000,
     description:
       "Smart push-button sanitary napkin vending machine with offline usage analytics, anti-tampering lockout and 25-napkin capacity. On-demand WiFi hotspot reporting, zero subscription. Ideal for schools, hostels and small offices.",
     keywords: "push button vending machine, smart napkin vending machine, offline usage analytics vending machine, school vending machine",
@@ -234,7 +229,6 @@ const vendingMachineProducts = [
     sku: "Lyra/SNVM/SC",
     slug: "solo-coin-vending-machine",
     image: "solo-coin.png",
-    price: 13500,
     description:
       "Coin operated sanitary napkin vending machine with ₹5 coin acceptor. 25-napkin capacity, electronic operation. Perfect for public toilets, malls and offices.",
     keywords: "coin vending machine india, coin operated napkin vending machine",
@@ -244,7 +238,6 @@ const vendingMachineProducts = [
     sku: "Lyra/SNVM/SC-M",
     slug: "solo-multi-coin-vending-machine",
     image: "solo-multi.png",
-    price: 15500,
     description:
       "Multi-coin sanitary napkin vending machine accepting ₹1, ₹2 and ₹5 coins with configurable per-napkin pricing. 25-napkin capacity. Ideal for schools, colleges and welfare programmes.",
     keywords: "multi coin vending machine india, 1 2 5 rupee napkin vending machine, subsidised napkin machine",
@@ -254,7 +247,6 @@ const vendingMachineProducts = [
     sku: "Lyra/SNVM/RFID",
     slug: "solo-rfid-vending-machine",
     image: "solo-rfid.png",
-    price: 16000,
     description:
       "IoT RFID card/tag operated sanitary napkin vending machine. Prepaid & postpaid billing, per-card monthly limits, remote card activation, wired network with offline resilience, live cloud dashboard, per-card audit trail and OTA firmware updates. 25-napkin capacity. Ideal for corporate campuses and hostels.",
     keywords: "rfid vending machine india, contactless napkin vending machine, rfid card napkin machine, prepaid postpaid rfid vending machine, per card usage audit trail vending machine, offline sync rfid vending machine, iot rfid vending machine india",
@@ -264,7 +256,6 @@ const vendingMachineProducts = [
     sku: "Lyra/SNVM/QR",
     slug: "solo-qr-vending-machine",
     image: "solo-qr.png",
-    price: 19500,
     description:
       "UPI QR code sanitary napkin vending machine. SIM-based connectivity managed by customer. 25-napkin capacity. Ideal for campuses and offices.",
     keywords: "upi qr vending machine india, sim based napkin vending machine, qr code napkin machine",
@@ -274,7 +265,6 @@ const vendingMachineProducts = [
     sku: "Lyra/SNVM/Wave",
     slug: "solo-wave-vending-machine",
     image: "solo-wave.png",
-    price: 23000,
     description:
       "Touchless wave-sensor sanitary napkin vending machine in a stainless steel cabinet. Free-issue dispensing, LCD stock display, up to 35-napkin capacity. Ideal for welfare schemes, women's colleges and hospitals.",
     keywords: "touchless napkin vending machine india, wave sensor napkin vending machine, free sanitary napkin dispenser",
@@ -284,7 +274,6 @@ const vendingMachineProducts = [
     sku: "Lyra/SNVM/W-QR-SC",
     slug: "solo-wifi-vending-machine",
     image: "solo-wifi.png",
-    price: 24500,
     description:
       "Smart WiFi-enabled sanitary napkin vending machine with UPI QR code and ₹5 coin backup payment. Server-side payment verification, offline transaction queuing with auto-sync, live cloud dashboard, low-stock alerts, OTA firmware updates with auto-rollback and encrypted communication. Display. Best seller across India.",
     keywords: "UPI vending machine, QR code vending machine, WiFi vending machine India, smart vending machine, offline queue napkin vending machine, server verified payment vending machine, OTA firmware update vending machine",
@@ -294,7 +283,6 @@ const vendingMachineProducts = [
     sku: "Lyra/SNVM/ET-QR-SC",
     slug: "solo-ethernet-vending-machine",
     image: "solo-ethernet.png",
-    price: 26500,
     description:
       "Ethernet-connected sanitary napkin vending machine with UPI QR code and ₹5 coin backup payment. Wired LAN connectivity, server-side payment verification, offline transaction queuing, live cloud dashboard, OTA firmware updates with auto-rollback and encrypted communication. Display. Ideal for hospitals and large offices with strict IT/network policies.",
     keywords: "ethernet vending machine, UPI vending machine, cloud vending machine India, wired lan napkin vending machine, hospital napkin vending machine encrypted",
@@ -307,7 +295,6 @@ const incineratorProducts = [
     sku: "Lyra/SND/Micro",
     slug: "lyra-micro-incinerator",
     image: "lyra-micro.png",
-    price: 13000,
     description:
       "Compact sanitary napkin incinerator for 1–5 napkins per cycle. Up to 80 napkins per 8-hour day (30-minute cycles), automatic temperature controller, wall mounting. Best for schools and small offices.",
     keywords: "micro incinerator, napkin incinerator for schools, compact incinerator india",
@@ -317,7 +304,6 @@ const incineratorProducts = [
     sku: "Lyra/SND/Mini",
     slug: "lyra-mini-incinerator",
     image: "lyra-mini.png",
-    price: 16000,
     description:
       "Mid-size sanitary napkin incinerator for 5–15 napkins per cycle. Up to 240 napkins per 8-hour day (30-minute cycles), digital temperature display, wall mounting. Ideal for colleges and medium offices.",
     keywords: "mini incinerator, napkin incinerator for colleges, sanitary waste incinerator",
@@ -327,7 +313,6 @@ const incineratorProducts = [
     sku: "Lyra/SND/Maxi",
     slug: "lyra-maxi-incinerator",
     image: "lyra-maxi.png",
-    price: 40000,
     description:
       "High-capacity sanitary napkin incinerator for 25–50 napkins per cycle. Designed for hospitals, large institutions and industrial use. Digital temperature, wall mountable.",
     keywords: "high capacity incinerator, hospital incinerator, industrial napkin incinerator india",
@@ -336,7 +321,10 @@ const incineratorProducts = [
 
 const OFFER_VALID_UNTIL = `${new Date().getFullYear() + 1}-12-31`;
 
-function offerFor(price: number, url: string) {
+function offerFor(slug: string) {
+  const url = `${SITE_URL}/products/${slug}`;
+  // Always the catalogue price, so the snippet cannot drift from the product page and feed.
+  const price = products.find((p) => p.slug === slug)!.price;
   return {
     "@type": "Offer",
     url,
@@ -375,7 +363,7 @@ const productListSchema = {
         category: "Sanitary Napkin Vending Machine",
         url: `${SITE_URL}/products/${p.slug}`,
         image: `${SITE_URL}/images/products/${p.image}`,
-        offers: offerFor(p.price, `${SITE_URL}/products/${p.slug}`),
+        offers: offerFor(p.slug),
       },
     })),
     ...incineratorProducts.map((p, i) => ({
@@ -394,7 +382,7 @@ const productListSchema = {
         category: "Sanitary Napkin Incinerator",
         url: `${SITE_URL}/products/${p.slug}`,
         image: `${SITE_URL}/images/products/${p.image}`,
-        offers: offerFor(p.price, `${SITE_URL}/products/${p.slug}`),
+        offers: offerFor(p.slug),
       },
     })),
   ],

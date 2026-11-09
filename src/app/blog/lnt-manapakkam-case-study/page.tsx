@@ -6,7 +6,7 @@ import PageFooter from "@/components/PageFooter";
 import ArticleAside from "@/components/page/ArticleAside";
 import Breadcrumb from "@/components/Breadcrumb";
 import BlogFaq, { type Faq } from "@/components/BlogFaq";
-import { SITE } from "@/lib/data";
+import { SITE, postModified } from "@/lib/data";
 
 const SLUG = "lnt-manapakkam-case-study";
 
@@ -50,7 +50,7 @@ const articleSchema = {
     logo: { "@type": "ImageObject", url: `${SITE.url}/images/logo.png`, width: 442, height: 454 },
   },
   datePublished: "2026-09-15",
-  dateModified: "2026-09-15",
+  dateModified: postModified("lnt-manapakkam-case-study"),
   image: [`${SITE.url}/images/og-image.jpg`],
   mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE.url}/blog/${SLUG}` },
   url: `${SITE.url}/blog/${SLUG}`,

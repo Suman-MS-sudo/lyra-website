@@ -78,7 +78,7 @@ const payments = ["UPI", "Visa", "Mastercard", "RuPay", "Net banking", "Wallets"
 /** Site-wide footer (dark in both themes). Rendered by both <Footer/> and <PageFooter/>. */
 export default function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden bg-night pb-24 text-white/60 md:pb-0 [&_a:focus-visible]:outline-primary-400">
+    <footer className="relative overflow-hidden bg-night pb-24 text-white/60 max-md:rounded-t-[32px] md:pb-0 [&_a:focus-visible]:outline-primary-400">
       {/* CTA band */}
       <div className="lyra-container">
         <div className="relative grid gap-8 border-b border-white/10 py-14 sm:py-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
@@ -99,8 +99,8 @@ export default function SiteFooter() {
         </div>
 
         {/* Columns */}
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.35fr_repeat(4,1fr)] lg:gap-8">
-          <div className="sm:col-span-2 lg:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.35fr_repeat(4,1fr)] lg:gap-8">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3">
               <span className="relative h-11 w-11">
                 <Image src="/images/logo.png" alt="Lyra Enterprises logo" fill sizes="44px" quality={60} className="object-contain" />
@@ -119,7 +119,7 @@ export default function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={`tel:${SITE.phone.replace(/-/g, "")}`} className="flex items-center gap-3 hover:text-white">
+                <a href={`tel:${SITE.phone.replace(/-/g, "")}`} className="flex items-center gap-3 py-1 hover:text-white">
                   <IconPhone className="h-4 w-4 flex-none text-primary-400" />
                   {SITE.phoneDisplay}
                 </a>
@@ -133,7 +133,7 @@ export default function SiteFooter() {
                 />
               </li>
             </ul>
-            <div className="mt-6 flex gap-2">
+            <div className="mt-6 flex flex-wrap gap-2">
               {social.map((s) => (
                 <a
                   key={s.label}
@@ -160,10 +160,11 @@ export default function SiteFooter() {
           {columns.map((col) => (
             <nav key={col.title} aria-label={col.title}>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white">{col.title}</p>
-              <ul className="mt-5 space-y-2.5 text-sm">
+              <ul className="mt-3 text-sm lg:mt-5 lg:space-y-2.5">
                 {col.links.map(([label, href]) => (
                   <li key={href + label}>
-                    <Link href={href} className="transition-colors hover:text-white">
+                    <Link href={href} className="inline-block py-2 leading-snug transition-colors hover:text-white lg:py-0">
+
                       {label}
                     </Link>
                   </li>
@@ -181,7 +182,7 @@ export default function SiteFooter() {
               <IconLock className="h-3.5 w-3.5" /> Payments secured by Razorpay
             </span>
             {payments.map((p) => (
-              <span key={p} className="rounded-md border border-white/10 px-2 py-1 text-[10.5px] font-semibold tracking-wide text-white/75">
+              <span key={p} className="rounded-md border border-white/10 px-2 py-1 text-[11px] font-semibold tracking-wide text-white/75">
                 {p}
               </span>
             ))}

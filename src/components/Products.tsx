@@ -41,9 +41,9 @@ export default function Products() {
           </p>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4 max-md:mt-6 max-md:gap-3 max-md:border-b-0 max-md:pb-0">
           <LayoutGroup id="range-tabs">
-            <div role="tablist" aria-label="Filter products" className="-mx-1 flex gap-1 overflow-x-auto px-1">
+            <div role="tablist" aria-label="Filter products" className="flex gap-1 overflow-x-auto max-md:-mx-4 max-md:gap-2 max-md:px-4">
               {TABS.map((t) => {
                 const active = tab === t.key;
                 return (
@@ -55,7 +55,7 @@ export default function Products() {
                     aria-controls="range-grid"
                     onClick={() => setTab(t.key)}
                     className={`relative h-10 whitespace-nowrap rounded-full px-4 text-sm font-medium transition-colors ${
-                      active ? "text-canvas" : "text-body hover:text-ink"
+                      active ? "text-canvas" : "text-body hover:text-ink max-md:bg-surface"
                     }`}
                   >
                     {active && (
@@ -76,7 +76,7 @@ export default function Products() {
           </Link>
         </div>
 
-        <motion.ul id="range-grid" role="tabpanel" layout className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+        <motion.ul id="range-grid" role="tabpanel" layout className="m-rail mt-8 grid grid-cols-2 gap-3 max-md:mt-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((p, k) => (
               <motion.li

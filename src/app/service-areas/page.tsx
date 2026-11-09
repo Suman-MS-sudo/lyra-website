@@ -119,7 +119,7 @@ export default function ServiceAreasPage() {
                     >
                       <div className="flex items-baseline justify-between gap-2">
                         <h3 className="font-display text-lg font-semibold text-ink group-hover:text-brand">{c.state}</h3>
-                        <span className="rounded-md border border-line px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
+                        <span className="rounded-md border border-line px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-muted">
                           {c.kind === "union territory" ? "UT" : c.stateCode}
                         </span>
                       </div>

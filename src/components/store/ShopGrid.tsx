@@ -251,7 +251,7 @@ export default function ShopGrid() {
                 </button>
               </div>
               {filters}
-              <div className="sticky bottom-0 mt-6 grid grid-cols-2 gap-2 bg-canvas pt-3">
+              <div className="sticky -bottom-6 -mb-6 mt-6 grid grid-cols-2 gap-2 bg-canvas pb-6 pt-3">
                 <button type="button" onClick={clear} className="btn btn-secondary">
                   Clear
                 </button>

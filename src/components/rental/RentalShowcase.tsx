@@ -21,7 +21,7 @@ const WHATSAPP = `https://wa.me/918122378860?text=${encodeURIComponent(
  */
 export default function RentalShowcase({ id = "rent" }: { id?: string }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="dark relative scroll-mt-28 overflow-hidden border-y border-line bg-canvas py-20 sm:py-24 lg:py-28">
+    <section id={id} aria-labelledby={`${id}-title`} className="dark relative scroll-mt-28 overflow-hidden max-md:mx-2 max-md:my-3 max-md:rounded-[32px] border-y border-line bg-canvas py-20 sm:py-24 lg:py-28">
       <div aria-hidden className="aurora opacity-70">
         <span />
         <span />

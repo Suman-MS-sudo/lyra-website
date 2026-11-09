@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { SITE } from '@/lib/data'
 
@@ -9,6 +9,13 @@ const ChatBot = dynamic(() => import('./ChatBot'), { ssr: false })
 export default function FloatingActionButtons() {
   const [showChat, setShowChat] = useState(false)
   const [hasOpenedChat, setHasOpenedChat] = useState(false)
+
+  // Phones have no floating buttons; the tab bar's Talk sheet opens the chat instead.
+  useEffect(() => {
+    const open = () => { setHasOpenedChat(true); setShowChat(true) }
+    window.addEventListener('lyra:open-chat', open)
+    return () => window.removeEventListener('lyra:open-chat', open)
+  }, [])
 
   const openMaps = () => {
     const encodedAddress = encodeURIComponent(SITE.address)
@@ -47,12 +54,13 @@ export default function FloatingActionButtons() {
       {hasOpenedChat && <ChatBot isOpen={showChat} setIsOpen={setShowChat} />}
       
       {/* Floating Action Buttons - positioned to avoid mobile nav and chat overlap */}
-      <div className="fixed bottom-28 right-4 z-40 flex flex-col gap-3 md:bottom-6 md:right-6">
-        
+      <div className="fab-stack fixed right-6 z-40 hidden flex-col gap-3 md:flex">
+
         {/* Maps Button */}
         <div className="relative group">
           <button
             onClick={openMaps}
+            aria-label="Get directions to Lyra Enterprises"
             className="w-14 h-14 bg-primary-600 hover:bg-primary-700 text-white rounded-full shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center group"
             title="Get Directions"
           >
@@ -72,6 +80,7 @@ export default function FloatingActionButtons() {
           <div className="relative group">
             <button
               onClick={() => { setHasOpenedChat(true); setShowChat(true) }}
+              aria-label="Chat with us"
               className="w-14 h-14 bg-primary-600 hover:bg-primary-700 text-white rounded-full shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center group"
               title="Chat with us"
             >

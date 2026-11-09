@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 // Below-the-fold / delayed widgets: split into their own chunks so they
 // don't add to the JS the browser must parse before the page is interactive.
 const ExitPopup = dynamic(() => import("./ExitPopup"), { ssr: false });
-const FloatingContact = dynamic(() => import("./FloatingContact"), { ssr: false });
 
 export function HomePopup() {
   return (
@@ -22,5 +21,3 @@ export function HomePopup() {
     />
   );
 }
-
-export { FloatingContact as DeferredFloatingContact };

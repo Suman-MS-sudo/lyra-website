@@ -1,7 +1,8 @@
 import { products, SITE } from "@/lib/data";
+import { RENTAL_MODELS, RENTAL_PATH } from "@/lib/rental";
 
 /**
- * Image sitemap — lists each product image against the page it appears on so
+ * Image sitemap — lists each product image against the pages it appears on so
  * Google Images can discover and associate them. Referenced from robots.txt.
  */
 
@@ -16,15 +17,34 @@ function esc(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
+const imagesOf = (category: string) => products.filter((p) => p.category === category).map((p) => p.image);
+const machines = imagesOf("vending-machine");
+const rentalImages = RENTAL_MODELS.map((m) => products.find((p) => p.slug === m.slug)!.image);
+const comboImages = ["push-button-vending-machine", "lyra-micro-incinerator"].map((s) => products.find((p) => p.slug === s)!.image);
+
+/** Landing pages that show product photos alongside their own copy. */
+const LANDING_PAGES: [string, string[]][] = [
+  ["", machines],
+  ["/products/sanitary-napkin-vending-machines", machines],
+  ["/products/sanitary-napkin-incinerators", imagesOf("incinerator")],
+  [RENTAL_PATH, rentalImages],
+  ["/offers/push-button-micro-combo", comboImages],
+];
+
 export async function GET() {
   const entries = [
-    // Homepage hero
-    `  <url>
-    <loc>${SITE.url}</loc>
+    ...LANDING_PAGES.map(
+      ([path, images]) => `  <url>
+    <loc>${esc(`${SITE.url}${path}`)}</loc>${images
+      .map(
+        (src) => `
     <image:image>
-      <image:loc>${SITE.url}/images/products/hero-vending-machine-incinerator.png</image:loc>
-    </image:image>
-  </url>`,
+      <image:loc>${esc(`${SITE.url}${src}`)}</image:loc>
+    </image:image>`
+      )
+      .join("")}
+  </url>`
+    ),
     ...products.map(
       (p) => `  <url>
     <loc>${esc(`${SITE.url}/products/${p.slug}`)}</loc>

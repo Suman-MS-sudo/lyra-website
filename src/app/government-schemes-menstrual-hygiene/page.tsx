@@ -304,6 +304,7 @@ export default function GovernmentSchemesPage() {
               supply napkins and fund the dispensers and incinerators that go with
               them in government schools and health facilities.
             </p>
+            <p className="table-hint">Swipe sideways to see every column →</p>
             <div className="mt-8 overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 <thead>
@@ -346,7 +347,7 @@ export default function GovernmentSchemesPage() {
             <div className="mt-8 grid gap-5 sm:grid-cols-2">
               {otherRoutes.map((r) => (
                 <div key={r.name} className="lyra-card p-6">
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
                     <h3 className="text-lg font-semibold text-slate-900">{r.name}</h3>
                     <span className="whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-500">
                       {r.tag}

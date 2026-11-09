@@ -139,7 +139,8 @@ export default function VendingMachinesPage() {
         </section>
 
         <Section tone="subtle" kicker="Compare" title="Quick Comparison" action={{ href: "/compare-sanitary-napkin-vending-machines", label: "Full comparison" }}>
-          <div className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+          <p className="table-hint">Swipe sideways to compare every model →</p>
+          <div className="table-scroll overflow-x-auto rounded-[20px] border border-line bg-surface">
             <table className="w-full min-w-[860px] text-sm">
               <thead className="bg-subtle">
                 <tr>

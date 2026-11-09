@@ -477,6 +477,58 @@ a {
 
 .tabular { font-variant-numeric: tabular-nums; }
 
+/* ---------- Mobile foundations ---------- */
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-wrap: break-word; }
+
+/* Grid items default to min-width:auto, so one wide child (a scrolling thumbnail strip,
+   an unbreakable email) stretches its whole column past the edge of a phone screen.
+   :where() keeps this at zero specificity so any min-w-* utility still wins. */
+:where(.grid) > * { min-width: 0; }
+
+/* Without a positioned scroller, absolutely positioned children (sr-only labels in table
+   headers) escape it, widen the document, and phones zoom the whole page out to fit. */
+:where(.overflow-x-auto) { position: relative; }
+
+/* iOS Safari zooms the page when a focused field is under 16px. */
+@media (max-width: 639.98px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea { font-size: 16px !important; }
+}
+
+/* Wide comparison tables: first column stays put while the rest scrolls sideways. */
+.table-scroll { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.table-hint { display: none; }
+@media (max-width: 639.98px) {
+  .table-scroll :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    max-width: 8.5rem;
+    background: rgb(var(--surface));
+    box-shadow: 1px 0 0 rgb(var(--line));
+  }
+  .table-scroll thead :is(th, td):first-child { background: rgb(var(--subtle)); }
+  .table-hint {
+    display: block;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    color: rgb(var(--muted));
+  }
+  .table-hint + .overflow-x-auto { margin-top: 0; }
+}
+
+/* Floating map + chat buttons (tablet and up): clear of a fixed bottom bar. */
+.fab-stack { bottom: 1.5rem; }
+body:has(.mobile-bottom-bar) .fab-stack { bottom: 6rem; }
+@media (min-width: 1024px) {
+  .fab-stack,
+  body:has(.mobile-bottom-bar) .fab-stack { bottom: 1.5rem; }
+}
+
 /* ---------- Layout primitives ---------- */
 
 .lyra-container {
@@ -654,6 +706,9 @@ a {
 }
 .btn-ghost:hover { background: rgb(var(--subtle)); }
 
+/* Tighter padding for buttons that share a narrow row, like the sticky mobile buy bar */
+.btn-compact { padding-inline: 0.85rem; font-size: 0.8125rem; }
+
 /* ---------- Forms ---------- */
 
 .field {
@@ -819,7 +874,7 @@ details.faq[open] .faq-icon { transform: rotate(45deg); }
 .article-meta > span { margin-left: 0 !important; }
 .article-meta > span:first-child {
   border-radius: 9999px; border: 1px solid rgb(var(--line)); background: rgb(var(--surface));
-  padding: 0.3rem 0.8rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--brand-strong));
+  padding: 0.3rem 0.8rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(var(--brand-strong));
 }
 .article-body { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgb(var(--line)); font-size: 1.0625rem; line-height: 1.8; }
 .article-body > * + *, .article-body > div > * + *, .lyra-prose > * + * { margin-top: 1.35rem; }
@@ -843,6 +898,7 @@ details.faq[open] .faq-icon { transform: rotate(45deg); }
 :is(.lyra-article .article-body, .lyra-prose) li { padding-left: 0.35rem; margin-top: 0.55rem; }
 :is(.lyra-article .article-body, .lyra-prose) li::marker { color: rgb(var(--brand)); }
 :is(.lyra-article .article-body, .lyra-prose) table { width: 100%; font-size: 0.925rem; }
+:is(.lyra-article .article-body, .lyra-prose) :is(th, td) a { overflow-wrap: anywhere; }
 :is(.lyra-article .article-body, .lyra-prose) thead tr { background: rgb(var(--subtle)); }
 :is(.lyra-article .article-body, .lyra-prose) th { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgb(var(--muted)); }
 :is(.lyra-article .article-body, .lyra-prose) td { border-top: 1px solid rgb(var(--line)); }
@@ -973,4 +1029,70 @@ details.faq[open] .faq-icon { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .grain::after, .aurora > span, .beam { animation: none !important; }
+}
+
+/* ── Premium app skin (phones only) ───────────────────────────
+   Keep this block last: it restyles shared classes under 768px and must
+   win over everything above. Tablet and desktop never enter this query. */
+@media (max-width: 767.98px) {
+  /* One soft page colour so white cards read as elevated surfaces */
+  :root:not(.dark) { --canvas: 243 245 249; --subtle: 243 245 249; }
+  main section.bg-white { background-color: rgb(var(--canvas)); }
+  main section:not(.dark) { border-top-width: 0; border-bottom-width: 0; }
+
+  /* Type: heavy, tight headlines */
+  :is(h1, h2).font-semibold { font-weight: 700; }
+  h1 { letter-spacing: -0.04em; }
+  h2:is(.text-display-lg, .text-3xl, .text-4xl, [class*="1.85rem"]) {
+    font-size: 1.875rem;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+  .kicker {
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: rgb(var(--brand-strong));
+  }
+  .kicker::before { display: none; }
+
+  /* Rhythm */
+  main :is(.py-14, .py-16, .py-20) { padding-block: 3rem; }
+
+  /* Surfaces: borderless rounded cards with one soft shadow */
+  main .lyra-card,
+  main .bg-surface[class*="rounded-["]:not(.rounded-full) { border-radius: 24px; }
+  html:not(.dark) main .lyra-card:not(.dark *),
+  html:not(.dark) main .bg-surface[class*="border-line"]:not(.dark *) {
+    border-color: transparent;
+    box-shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.3);
+  }
+
+  /* Controls: pills, comfortable fields, press feedback */
+  .btn { border-radius: 9999px; }
+  .btn-compact { min-height: 2.75rem; }
+  .article-cta a { border-radius: 9999px !important; }
+  .field { border-radius: 16px; min-height: 3.25rem; }
+  main a[class*="rounded-"]:active { transform: scale(0.985); }
+  [role="tablist"], .m-noscroll { scrollbar-width: none; }
+  [role="tablist"]::-webkit-scrollbar, .m-noscroll::-webkit-scrollbar { display: none; }
+
+  /* Horizontal snap rails instead of long stacked lists */
+  .m-rail {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: -1rem;
+    padding: 0.875rem 1rem 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .m-rail::-webkit-scrollbar { display: none; }
+  .m-rail > * { flex: none; width: min(68vw, 16.5rem); scroll-snap-align: start; }
+  .m-rail-wide > * { width: min(86vw, 22rem); }
+
+  /* Tab bar steps aside for fixed buy bars and the on-screen keyboard */
+  body:has(.mobile-bottom-bar) .m-tabbar,
+  body:has(:is(input, textarea, select):focus) .m-tabbar { display: none; }
 }

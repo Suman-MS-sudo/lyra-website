@@ -80,10 +80,10 @@ export default function HowItWorks() {
               transition={{ duration: 0.6, delay: i * 0.1, ease }}
               className="relative"
             >
-              <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-line bg-canvas font-display text-base font-semibold text-brand shadow-sm">
+              <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-canvas font-display text-sm font-semibold text-brand shadow-sm lg:h-14 lg:w-14 lg:text-base">
                 {step.n}
               </span>
-              <div className="spotlight mt-6 rounded-[20px] border border-line bg-surface p-6 transition-shadow duration-300 hover:shadow-lift">
+              <div className="spotlight mt-3 rounded-[20px] lg:mt-6 border border-line bg-surface p-6 transition-shadow duration-300 hover:shadow-lift">
                 <h3 className="font-display text-lg font-semibold text-ink">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-body">{step.body}</p>
               </div>

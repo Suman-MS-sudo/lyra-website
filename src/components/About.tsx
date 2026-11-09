@@ -81,7 +81,7 @@ function MissionVisual() {
       </motion.div>
       <ul className="absolute bottom-4 left-6 right-[30%] hidden flex-wrap gap-1.5 sm:flex">
         {sectors.map(({ label, icon: Icon }) => (
-          <li key={label} className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.06] px-2 py-1 text-[10.5px] font-medium text-white/80 backdrop-blur">
+          <li key={label} className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.06] px-2 py-1 text-[11px] font-medium text-white/80 backdrop-blur">
             <Icon className="h-3.5 w-3.5 text-primary-400" />
             {label}
           </li>

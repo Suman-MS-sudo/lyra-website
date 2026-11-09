@@ -1,4 +1,8 @@
 import { SITE } from "@/lib/data";
+import { HANDLING_DAYS, TRANSIT_DAYS } from "@/lib/delivery";
+
+/** How buyers can pay: online through Razorpay, or offline against a purchase order. */
+export const PAYMENT_ACCEPTED = ["UPI", "Credit Card", "Debit Card", "Net Banking", "Wallet", "Bank Transfer", "Cheque", "Cash"];
 
 /**
  * Shared schema.org Offer fields (price validity, shipping, returns) so every Product
@@ -15,8 +19,8 @@ export const offerPolicies = {
     shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
     deliveryTime: {
       "@type": "ShippingDeliveryTime",
-      handlingTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
-      transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 7, unitCode: "DAY" },
+      handlingTime: { "@type": "QuantitativeValue", minValue: HANDLING_DAYS.min, maxValue: HANDLING_DAYS.max, unitCode: "DAY" },
+      transitTime: { "@type": "QuantitativeValue", minValue: TRANSIT_DAYS.min, maxValue: TRANSIT_DAYS.max, unitCode: "DAY" },
     },
   },
   // Matches /return-policy (and Merchant Center): India, defective or damaged units only, 10 days, free return shipping, no exchanges.

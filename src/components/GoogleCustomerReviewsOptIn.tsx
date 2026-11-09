@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { estimatedDeliveryDate } from "@/lib/delivery";
 
 const MERCHANT_ID = 5842526211;
-/** Orders dispatch from Chennai in about 3-7 business days; the survey email goes out after this date. */
-const DELIVERY_DAYS = 7;
+const PLATFORM_SCRIPT = "https://apis.google.com/js/platform.js?onload=renderOptIn";
 
 type Props = {
   orderId: string;
@@ -14,6 +14,7 @@ type Props = {
 declare global {
   interface Window {
     renderOptIn?: () => void;
+    ___gcfg?: { lang: string };
     gapi?: {
       load: (name: string, cb: () => void) => void;
       surveyoptin: { render: (opts: Record<string, unknown>) => void };
@@ -21,20 +22,18 @@ declare global {
   }
 }
 
-function estimatedDeliveryDate(): string {
-  const d = new Date();
-  d.setDate(d.getDate() + DELIVERY_DAYS);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
 /**
- * Google Customer Reviews survey opt-in, shown on the order confirmation screen.
- * Renders Google's own opt-in prompt; it shows nothing until Google verifies the merchant account.
+ * Google Customer Reviews survey opt-in. Google requires it on every order confirmation, and these
+ * surveys are what build the store rating. Renders Google's own centred dialog, once per order;
+ * it shows nothing until Google has approved the merchant account for the programme.
  */
 export default function GoogleCustomerReviewsOptIn({ orderId, email }: Props) {
+  // The confirmation re-renders when the server check finishes; Google allows one opt-in per page.
+  const rendered = useRef(false);
+
   useEffect(() => {
-    if (!orderId || !email) return;
+    if (rendered.current || !orderId || !email) return;
+    rendered.current = true;
 
     window.renderOptIn = () => {
       window.gapi?.load("surveyoptin", () => {
@@ -44,18 +43,23 @@ export default function GoogleCustomerReviewsOptIn({ orderId, email }: Props) {
           email,
           delivery_country: "IN",
           estimated_delivery_date: estimatedDeliveryDate(),
+          opt_in_style: "CENTER_DIALOG",
         });
       });
     };
 
+    // A second order without a page reload: Google's script is already here and won't call back.
+    if (window.gapi?.load) {
+      window.renderOptIn();
+      return;
+    }
+
+    window.___gcfg = { lang: "en" };
     const script = document.createElement("script");
-    script.src = "https://apis.google.com/js/platform.js?onload=renderOptIn";
+    script.src = PLATFORM_SCRIPT;
     script.async = true;
     script.defer = true;
     document.body.appendChild(script);
-    return () => {
-      script.remove();
-    };
   }, [orderId, email]);
 
   return null;

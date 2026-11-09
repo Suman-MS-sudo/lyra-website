@@ -111,7 +111,47 @@ export default function ComparePage() {
 
         <section className="bg-canvas py-12 sm:py-16">
           <div className="lyra-container">
-            <div className="overflow-x-auto rounded-[24px] border border-line bg-surface">
+            {/* Phones get one card per model: a 960px table is unusable at this width. */}
+            <ul className="grid gap-3 sm:hidden">
+              {vendingMachines.map((p) => (
+                <li key={p.slug} className="rounded-[20px] border border-line bg-surface p-4">
+                  <Link href={`/products/${p.slug}`} className="flex items-center gap-3">
+                    <span className="relative h-16 w-16 flex-none overflow-hidden rounded-xl bg-subtle">
+                      <Image src={p.image} alt="" fill sizes="64px" className="object-contain p-1.5" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block font-display text-base font-semibold text-ink">{p.name}</span>
+                      <span className="block text-xs text-muted">{p.badge}</span>
+                    </span>
+                  </Link>
+                  <dl className="mt-3 divide-y divide-line border-y border-line text-sm">
+                    {[
+                      ["Payment", p.compare?.payment ?? "—"],
+                      ["Connectivity", p.compare?.connectivity ?? "—"],
+                      ["Capacity", capacity(p)],
+                    ].map(([label, value]) => (
+                      <div key={label} className="grid grid-cols-[6.5rem_1fr] gap-3 py-2">
+                        <dt className="text-muted">{label}</dt>
+                        <dd className="text-ink">{value}</dd>
+                      </div>
+                    ))}
+                    <div className="grid grid-cols-[6.5rem_1fr] items-center gap-3 py-2">
+                      <dt className="text-muted">Cloud reports</dt>
+                      <dd className="text-ink"><YesNo v={p.compare?.cloudReports} /></dd>
+                    </div>
+                  </dl>
+                  <div className="mt-3 flex items-center justify-between gap-3">
+                    <p className="min-w-0">
+                      <span className="block font-display text-lg font-semibold text-ink tabular">{formatINR(p.price)}</span>
+                      <span className="block text-xs text-muted tabular">{formatINR(priceInclGst(p.price))} with GST</span>
+                    </p>
+                    <AddToCartButton slug={p.slug} name={p.fullName} price={p.price} variant="compact" className="flex-none" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="hidden overflow-x-auto rounded-[24px] border border-line bg-surface sm:block">
               <table className="w-full min-w-[960px] text-sm">
                 <thead className="bg-subtle text-left">
                   <tr>
