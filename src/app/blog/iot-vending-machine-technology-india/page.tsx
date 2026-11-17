@@ -8,7 +8,8 @@ import BlogFaq, { type Faq } from "@/components/BlogFaq";
 import { SITE, postModified } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "Lyra IoT Vending Machine Tech: WiFi, Ethernet & RFID" },
+  // GSC: "iot vending machine india" (109 impr, pos 8) is the head query here.
+  title: { absolute: "IoT Vending Machine in India: How WiFi, Ethernet & RFID Work" },
   description:
     "How Lyra Solo WiFi, Ethernet and RFID napkin vending machines work: server-side payment checks, offline queuing, OTA rollback, encrypted cloud sync.",
   keywords: [
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Inside Lyra's IoT Vending Machine Technology — WiFi, Ethernet & RFID",
+  headline: "IoT Vending Machines in India: Inside Lyra's WiFi, Ethernet & RFID Technology",
   description: "A technical breakdown of how Lyra's IoT-enabled sanitary napkin vending machines handle payment verification, offline resilience and remote management.",
   author: { "@type": "Organization", name: "Lyra Enterprises" },
   publisher: {
@@ -98,7 +99,7 @@ export default function IoTTechnologyPost() {
           </div>
 
           <h1 className="mt-5 font-bold text-3xl sm:text-4xl text-gray-900 leading-tight">
-            Inside Lyra&apos;s IoT Vending Machine Technology — WiFi, Ethernet & RFID
+            IoT Vending Machines in India: Inside Lyra&apos;s WiFi, Ethernet & RFID Technology
           </h1>
 
           <p className="mt-4 text-xl text-gray-600 leading-relaxed border-l-4 border-primary-300 pl-5">

@@ -1,5 +1,5 @@
 import { HANDLING_DAYS } from "@/lib/delivery";
-import { WEBSITE_ONLY_KINDS } from "@/lib/gallery";
+import { FEED_KINDS } from "@/lib/gallery";
 import { products, SITE, type Product } from "@/lib/data";
 
 /**
@@ -70,16 +70,16 @@ function productType(p: Product): string {
 // Bump when feed images are regenerated or added: Merchant Center caches images by URL
 // (including failed fetches, e.g. a 404 while a deploy is still rolling out) and would
 // otherwise keep showing the old picture or none at all.
-const IMAGE_VERSION = "20261028";
+const IMAGE_VERSION = "20261112";
 
 function item(p: Product): string {
   const link = `${SITE.url}/products/${p.slug}`;
   // Feed images are white-background 1000x1000 JPEG copies of the product PNGs
   // (public/images/feed/), since the originals are transparent and some are under 800 px.
   const image = `${SITE.url}/images/feed/${p.image.split("/").pop()!.replace(/\.png$/, ".jpg")}?v=${IMAGE_VERSION}`;
-  // Gallery images (feature/spec posters and extra photos) go in as additional images, as JPG copies in public/images/feed/.
+  // Only text-free product photos (FEED_KINDS) go in as additional images, as JPG copies in public/images/feed/.
   const extraImages = (p.gallery ?? [])
-    .filter((g) => !g.kind || !WEBSITE_ONLY_KINDS.has(g.kind))
+    .filter((g) => g.kind && FEED_KINDS.has(g.kind))
     .slice(0, 10)
     .map((g) => {
       const file = g.src.split("/").pop()!.replace(/\.webp$/, ".jpg");

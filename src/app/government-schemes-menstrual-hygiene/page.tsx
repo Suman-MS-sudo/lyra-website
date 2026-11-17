@@ -8,9 +8,12 @@ import { SITE } from "@/lib/data";
 const PAGE_URL = `${SITE.url}/government-schemes-menstrual-hygiene`;
 
 export const metadata: Metadata = {
-  title: { absolute: "Govt Schemes for Sanitary Pad Vending Machines, 2026 Guide" },
+  // GSC (Aug–Nov 2026): 1,284 impressions, 1.95% CTR. Searchers phrase it around
+  // pads + schemes ("sanitary pad vending machine government scheme", "she pad
+  // scheme", "free sanitary napkin scheme", "sanitary pad yojana").
+  title: { absolute: "Government Schemes for Sanitary Pads & Vending Machines (2026)" },
   description:
-    "Which schemes fund sanitary pad vending machines and incinerators in India? Samagra Shiksha, NHM, Swachh Bharat, MPLADS, CSR and state schemes.",
+    "Free sanitary napkin schemes (She-Pad, Shuchi, Udaan, Asmita) and the funds that pay for pad vending machines: Samagra Shiksha, NHM, Swachh Bharat, MPLADS and CSR.",
   keywords: [
     "government scheme sanitary napkin vending machine",
     "subsidy for napkin incinerator india",
@@ -18,6 +21,10 @@ export const metadata: Metadata = {
     "swachh bharat menstrual hygiene fund",
     "menstrual hygiene scheme india",
     "she pad kerala scheme",
+    "she pad scheme",
+    "free sanitary napkin scheme",
+    "sanitary pad yojana",
+    "government scheme for sanitary pads",
     "shuchi scheme karnataka",
     "asmita yojana maharashtra",
     "CSR menstrual hygiene project india",
@@ -26,7 +33,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Government Schemes & Subsidies for Menstrual-Hygiene Infrastructure | Lyra Enterprises",
+    title: "Government Schemes for Sanitary Pads & Vending Machines in India | Lyra Enterprises",
     description:
       "A procurement guide to the central and state schemes, CSR routes and local-area funds that pay for sanitary napkin vending machines and incinerators in India.",
     url: PAGE_URL,
@@ -34,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Government Schemes & Subsidies for Menstrual-Hygiene Infrastructure | Lyra Enterprises",
+    title: "Government Schemes for Sanitary Pads & Vending Machines in India | Lyra Enterprises",
     description:
       "Central and state schemes, CSR routes and local-area funds that pay for sanitary napkin vending machines and incinerators in India.",
     images: [`${SITE.url}/images/og-image.jpg`],
@@ -154,6 +161,18 @@ const otherRoutes = [
 
 const faqs = [
   {
+    q: "Is there a government scheme that gives free sanitary pads?",
+    a: "Yes. Several states give free sanitary napkins to schoolgirls, including Kerala (She-Pad), Karnataka (Shuchi), Tamil Nadu (Free Supply of Sanitary Napkins), Rajasthan (Udaan), Odisha (Khushi) and Punjab. Nationally, the Menstrual Hygiene Scheme under NHM supplies subsidised napkins to adolescent girls in rural areas, and Pradhan Mantri Bhartiya Janaushadhi Kendras sell Suvidha sanitary napkins at ₹1 per pad.",
+  },
+  {
+    q: "What is the She-Pad scheme?",
+    a: "She-Pad is the Kerala government's scheme that gives free sanitary napkins to girls in classes 6–12 in government and aided schools, along with incinerators or disposal units in school washrooms. A vending machine plus an incinerator is the usual way a school puts the scheme into practice on site.",
+  },
+  {
+    q: "Is there a free sanitary napkin scheme in Tamil Nadu?",
+    a: "Yes. Tamil Nadu has a long-running scheme that supplies free sanitary napkins to girls in government schools and colleges, and many government colleges and hostels in the state have vending machines and incinerators. Lyra Enterprises manufactures in Chennai and installs on site across Tamil Nadu.",
+  },
+  {
     q: "Can a government school buy a napkin vending machine without floating a tender?",
     a: "Yes. Lyra Enterprises is a registered vendor on the Government e-Marketplace (GeM). Government schools, colleges, hospitals and departments can place a direct purchase order on GeM within the prescribed limits, or use GeM bid / reverse auction for larger quantities — no separate tender process is needed.",
   },
@@ -184,7 +203,7 @@ const faqs = [
 const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Government Schemes & Subsidies for Menstrual-Hygiene Infrastructure in India",
+  name: "Government Schemes for Sanitary Pads & Vending Machines in India",
   url: PAGE_URL,
   description:
     "A procurement guide to the central schemes, state schemes, CSR routes and local-area funds that finance sanitary napkin vending machines and incinerators for schools, health facilities and public institutions in India.",
@@ -230,12 +249,13 @@ export default function GovernmentSchemesPage() {
             />
             <div className="lyra-eyebrow mt-6 mb-5">Procurement Guide</div>
             <h1 className="text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-              Government Schemes &amp; Subsidies that Fund{" "}
-              <span className="text-gradient">Menstrual-Hygiene Infrastructure</span>
+              Government Schemes for{" "}
+              <span className="text-gradient">Sanitary Pads &amp; Vending Machines</span>
             </h1>
             <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">
-              Most sanitary napkin vending machines and incinerators in India are
-              paid for through a government scheme, a Finance Commission grant or
+              India runs free and subsidised sanitary pad schemes at central and
+              state level, and most sanitary napkin vending machines and
+              incinerators in schools are paid for through a government scheme, a Finance Commission grant or
               corporate CSR — not a school&apos;s own budget. This guide maps the
               central schemes, state schemes and local-area funds that cover this
               equipment, and how to route a request through each.
@@ -374,7 +394,10 @@ export default function GovernmentSchemesPage() {
                 ["/products/push-button-vending-machine", "Push Button Vending Machine", "Low-cost manual model for schools and hostels"],
                 ["/products/solo-coin-vending-machine", "Solo Coin Vending Machine", "Coin-operated, no connectivity needed"],
                 ["/products/solo-qr-vending-machine", "Solo QR (UPI) Vending Machine", "Cashless UPI dispensing for colleges and offices"],
+                ["/products/solo-wifi-vending-machine", "Solo WiFi (IoT) Vending Machine", "IoT UPI + coin model with cloud usage reports for multi-site rollouts"],
+                ["/products/solo-ethernet-vending-machine", "Solo Ethernet Vending Machine", "Wired IoT reliability for high-traffic campuses"],
                 ["/products/lyra-micro-incinerator", "Micro Incinerator", "Compact disposal for small washrooms"],
+                ["/products/lyra-maxi-incinerator", "Maxi Incinerator", "High-volume disposal for hospitals and large institutions"],
                 ["/products/vending-incinerator-bundle", "Vending + Incinerator Bundle", "Access and compliant disposal in one procurement"],
                 ["/sanitary-napkin-vending-machine-price-india", "Price list, all models", "Compare prices before you draft the proposal"],
               ].map(([href, name, note]) => (

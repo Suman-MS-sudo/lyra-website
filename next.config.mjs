@@ -56,6 +56,12 @@ const nextConfig = {
         destination: "/blog/lnt-manapakkam-case-study",
         permanent: true,
       },
+      {
+        // Misspelt URL that picked up impressions in Search Console.
+        source: "/government-schemen-menstrual-hygiene",
+        destination: "/government-schemes-menstrual-hygiene",
+        permanent: true,
+      },
     ];
   },
 };

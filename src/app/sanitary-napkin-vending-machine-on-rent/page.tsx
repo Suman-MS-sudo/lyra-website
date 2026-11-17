@@ -233,12 +233,13 @@ const schema = {
             unitText: "month",
             referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
           },
+          // Reference the product nodes (defined with full offers on /products) instead of
+          // declaring bare Product objects here: a Product with no offers/review/rating is
+          // flagged invalid by Search Console's product-snippet report.
           itemOffered: models.map((m) => ({
-            "@type": "Product",
+            "@id": `${SITE.url}/products/${m.slug}#product`,
             name: m.product.fullName,
             url: `${SITE.url}/products/${m.slug}`,
-            image: `${SITE.url}${m.product.image}`,
-            brand: { "@type": "Brand", name: "Lyra" },
           })),
         })),
       },

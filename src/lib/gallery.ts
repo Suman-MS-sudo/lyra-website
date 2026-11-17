@@ -1,8 +1,12 @@
 /** Kinds of product gallery image (see `Product.gallery` in lib/data.ts). Client-safe. */
 export type GalleryKind = "photo" | "poster" | "size" | "callouts" | "steps" | "specs";
 
-/** Info graphics with text: shown on the website, kept out of the Merchant Center feed. */
-export const WEBSITE_ONLY_KINDS: ReadonlySet<GalleryKind> = new Set(["callouts", "steps", "specs"]);
+/**
+ * Gallery kinds sent to Merchant Center as additional images. An allowlist, not a blocklist:
+ * Google rejects added text, logos and promotional overlays in additional images, so the
+ * marketing poster (no kind), the size guide and the info graphics stay on the website only.
+ */
+export const FEED_KINDS: ReadonlySet<GalleryKind> = new Set(["photo"]);
 
 /** Accessible description of a gallery image, used for alt text and structured-data names. */
 export function galleryLabel(kind: GalleryKind | undefined, fullName: string, code?: string): string {

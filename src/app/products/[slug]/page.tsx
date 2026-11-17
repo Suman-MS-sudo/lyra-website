@@ -162,10 +162,14 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       : "/products/sanitary-napkin-incinerators";
 
   const canonical = `${SITE.url}/products/${product.slug}`;
-  const related = [
-    ...products.filter((p) => p.category === product.category && p.slug !== product.slug),
-    ...products.filter((p) => p.category !== product.category && p.category !== "napkin"),
-  ].slice(0, 4);
+  // Take the siblings that follow this product (wrapping around) rather than always the
+  // first few in the catalogue, so every model gets linked from some product page and
+  // later models (WiFi, Ethernet, Maxi) aren't starved of internal links.
+  const siblings = products.filter((p) => p.category === product.category);
+  const at = siblings.findIndex((p) => p.slug === product.slug);
+  const nextSiblings = [...siblings.slice(at + 1), ...siblings.slice(0, at)];
+  const others = products.filter((p) => p.category !== product.category && p.category !== "napkin");
+  const related = [...nextSiblings.slice(0, 3), ...others.slice(0, 1), ...nextSiblings.slice(3), ...others.slice(1)].slice(0, 4);
   const isRentable = RENTAL_SLUGS.has(product.slug);
   const faqs = isRentable
     ? [

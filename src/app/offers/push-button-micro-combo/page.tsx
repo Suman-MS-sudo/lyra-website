@@ -4,6 +4,7 @@ import Image from "next/image";
 import PageNavbar from "@/components/PageNavbar";
 import PageFooter from "@/components/PageFooter";
 import { SITE } from "@/lib/data";
+import { offerPolicies } from "@/lib/offer-schema";
 import { WhatsAppCTA, CallCTA } from "./ComboCTA";
 import ExitPopup from "@/components/ExitPopup";
 import StickyBar from "./StickyBar";
@@ -61,11 +62,8 @@ const productSchema = {
     url: PAGE_URL,
     seller: { "@type": "Organization", name: "Lyra Enterprises" },
     itemCondition: "https://schema.org/NewCondition",
-    shippingDetails: {
-      "@type": "OfferShippingDetails",
-      shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "INR" },
-      shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
-    },
+    // Freight is extra (see FAQ), so don't claim a ₹0 shipping rate; use the site-wide terms.
+    ...offerPolicies,
   },
 };
 

@@ -4,7 +4,8 @@ import SolutionPage from "@/components/page/SolutionPage";
 import { SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "Napkin Vending Machines for Schools & Colleges | Lyra" },
+  // GSC: "sanitary pad vending machine in schools" / "sanitary machines in schools" ~#7–9.
+  title: { absolute: "Sanitary Pad Vending Machine for Schools & Colleges | Lyra" },
   description:
     "Napkin vending machines and incinerators for school & college washrooms. Cut girl student absenteeism, meet Swachh Bharat and SWM Rules 2016. GeM vendor.",
   keywords: [
@@ -167,7 +168,7 @@ export default function SchoolsSolutionPage() {
         title={<>Sanitary Napkin Vending Machines <span className="text-gradient">for Schools &amp; Colleges</span></>}
         lead={
           <p>
-            36% of Indian girls miss school during menstruation. Lyra vending machines installed in school toilets give girls private, on-demand access to sanitary napkins — improving attendance, meeting Swachh Bharat compliance, and available on GeM for easy government procurement. Housing students? See our <Link href="/solutions/womens-hostels-colleges" className="font-semibold text-brand hover:underline">women&apos;s hostel and college solutions</Link>.
+            36% of Indian girls miss school during menstruation. Lyra vending machines installed in school toilets give girls private, on-demand access to sanitary napkins — improving attendance, meeting Swachh Bharat compliance, and available on GeM for easy government procurement. Read <Link href="/blog/why-every-school-needs-napkin-vending-machine" className="font-semibold text-brand hover:underline">why every school needs a napkin vending machine</Link>. Housing students? See our <Link href="/solutions/womens-hostels-colleges" className="font-semibold text-brand hover:underline">women&apos;s hostel and college solutions</Link>.
           </p>
         }
         callLabel="Call for School Quote"

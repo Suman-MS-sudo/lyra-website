@@ -218,6 +218,7 @@ export default function CityPage({ params }: { params: { citySlug: string } }) {
       item: {
         "@type": "Product",
         name: p.fullName,
+        description: p.description,
         sku: p.code,
         mpn: p.code,
         image: `${SITE.url}${p.image}`,

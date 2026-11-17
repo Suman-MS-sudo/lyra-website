@@ -13,9 +13,14 @@ import RentalPlanCards from "@/components/rental/RentalPlanCards";
 import { RENTAL_PATH } from "@/lib/rental";
 
 const URL = `${SITE.url}/sanitary-napkin-vending-machine-price-india`;
-const TITLE = "Sanitary Napkin Vending Machine Price in India (2026)";
-const DESC =
-  "Sanitary napkin vending machine price in India: ₹12,000 to ₹26,500 ex-GST. 2026 price list for push-button, coin, UPI QR, RFID, WiFi models and incinerators.";
+// GSC (Aug–Nov 2026): ~1,240 impressions at avg position 7.8 but 0.48% CTR.
+// Searchers type "sanitary vending machine price" / "napkin vending machine price";
+// a concrete starting price in the title is what wins the click at positions 6–10.
+const lowestVending = Math.min(...vendingMachines.map((p) => p.price));
+const highestVending = Math.max(...vendingMachines.map((p) => p.price));
+const lowestIncinerator = Math.min(...incinerators.map((p) => p.price));
+const TITLE = `Sanitary Napkin Vending Machine Price 2026: From ${formatINR(lowestVending)}`;
+const DESC = `Full 2026 price list: 8 sanitary pad vending machines from ${formatINR(lowestVending)} to ${formatINR(highestVending)} + GST, incinerators from ${formatINR(lowestIncinerator)}. GST-inclusive prices shown, or rent from ₹999/month.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -86,7 +91,21 @@ const faqs = [
   },
   {
     q: "Is there a combo price for a vending machine and incinerator?",
-    a: "Yes. The Push Button vending machine plus Lyra Micro incinerator combo is ₹19,999 + GST + freight, which covers both dispensing and SWM Rules 2016-compliant disposal in one order.",
+    a: `Yes. The Push Button vending machine plus Lyra Micro incinerator combo is ₹19,999 + GST + freight (${formatINR(priceInclGst(19999))} including 18% GST), which covers both dispensing and SWM Rules 2016-compliant disposal in one order.`,
+  },
+  // The next three answer follow-up questions that show up verbatim in Search
+  // Console ("with gst price", "how many years does it last", "how to use").
+  {
+    q: "What is the price of a sanitary napkin vending machine including GST?",
+    a: `Including 18% GST, Lyra vending machines cost ${formatINR(priceInclGst(lowest))} (Push Button) to ${formatINR(priceInclGst(highest))} (Solo Ethernet). For example, the UPI QR model is ${formatINR(19500)} + ${formatINR(19500 * 0.18)} GST = ${formatINR(priceInclGst(19500))}. Freight is quoted separately by pincode.`,
+  },
+  {
+    q: "How long does a sanitary napkin vending machine last?",
+    a: "Lyra machines use an epoxy-coated sheet-metal or stainless-steel cabinet built for washroom use, and every machine carries a 1-year warranty with spare parts and service available after that. With routine refilling and occasional servicing, institutions typically run them for many years.",
+  },
+  {
+    q: "How do you use a sanitary napkin vending machine?",
+    a: "Load individually wrapped napkins into the vertical stack, then the user pays or authorises and one napkin drops into the tray. Depending on the model, that means pressing a button (Push Button), inserting a coin (Solo Coin, Solo Multi), scanning a UPI QR code (Solo QR), tapping an RFID card (Solo RFID) or waving a hand over the sensor (Solo Wave).",
   },
 ];
 
@@ -103,7 +122,7 @@ const schema = {
       isPartOf: { "@id": `${SITE.url}/#website` },
       publisher: { "@id": `${SITE.url}/#organization` },
       datePublished: "2026-09-25",
-      dateModified: "2026-10-26",
+      dateModified: "2026-11-12",
     },
     {
       "@type": "ItemList",

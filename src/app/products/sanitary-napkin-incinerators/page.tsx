@@ -8,13 +8,14 @@ import FeatureGrid from "@/components/page/FeatureGrid";
 import CategoryProductCard from "@/components/page/CategoryProductCard";
 import { CtaBand } from "@/components/page/Blocks";
 import { IconArrowRight } from "@/components/store/icons";
-import { incinerators, SITE } from "@/lib/data";
+import { incinerators, SITE, formatINR } from "@/lib/data";
 import { offerPolicies } from "@/lib/offer-schema";
 
 export const metadata: Metadata = {
-  title: { absolute: "Napkin Incinerators — Models & Prices | Lyra Enterprises" },
+  // GSC: "sanitary napkin incinerator price list" ranks ~#7 with no clicks; lead with the price.
+  title: { absolute: `Sanitary Napkin Incinerator Price 2026: ${formatINR(Math.min(...incinerators.map((p) => p.price)))} to ${formatINR(Math.max(...incinerators.map((p) => p.price)))}` },
   description:
-    "Buy sanitary napkin incinerators in India: Micro (1–5), Mini (5–15) and Maxi (25–50 napkins/cycle). CPCB & SWM compliant. Call +91-8122378860.",
+    `Sanitary napkin incinerator price list from ${formatINR(Math.min(...incinerators.map((p) => p.price)))} + 18% GST: Micro (1–5 napkins/cycle), Mini (5–15), Maxi (25–50). CPCB & SWM Rules 2016 compliant.`,
   keywords: [
     "sanitary napkin incinerator india",
     "napkin incinerator price india",

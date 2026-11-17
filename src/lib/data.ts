@@ -1084,10 +1084,16 @@ export type StateLocation = {
 };
 
 function stateMeta(state: string, c: string[]): Pick<StateLocation, "metaTitle" | "metaDescription"> {
-  // Keep the <title> under 60 chars for search engines; fall back to a shorter
-  // brand suffix for the long UT names.
-  const full = `Napkin Vending Machine in ${state} | Lyra Enterprises`;
-  const metaTitle = full.length <= 60 ? full : `Napkin Vending Machine — ${state} | Lyra`;
+  // Name the state's main city too: GA visitors cluster in metros (Chennai, Hyderabad,
+  // Mumbai, Bengaluru) and searchers type the city. Take the most descriptive title that
+  // stays within 60 chars; skip the city when it repeats the state name (Delhi, Puducherry).
+  const city = c[0];
+  const withCity = !city.includes(state) && !state.includes(city);
+  const metaTitle = [
+    withCity && `Sanitary Napkin Vending Machine ${city}, ${state} | Lyra`,
+    withCity && `Napkin Vending Machine in ${city}, ${state} | Lyra`,
+    `Napkin Vending Machine in ${state} | Lyra Enterprises`,
+  ].find((t): t is string => !!t && t.length <= 60) ?? `Napkin Vending Machine — ${state} | Lyra`;
   const withCall = `Sanitary napkin vending machines & incinerators in ${state}. Chennai manufacturer; installs in ${c[0]}, ${c[1]}, ${c[2]}. From ₹12,000. Call +91-8122378860.`;
   return {
     metaTitle,
@@ -2135,16 +2141,16 @@ export const blogPosts = [
   },
   {
     slug: "iot-vending-machine-technology-india",
-    title: "Inside Lyra's IoT Vending Machine Technology — WiFi, Ethernet & RFID",
+    title: "IoT Vending Machines in India: Inside Lyra's WiFi, Ethernet & RFID Technology",
     excerpt:
       "How Lyra's Solo WiFi, Solo Ethernet and Solo RFID machines handle payment verification, offline transaction queuing and OTA firmware updates — explained model by model.",
     date: "2026-09-23",
     // Last change to the article's copy or facts (sitemap, RSS and Article schema).
-    modified: "2026-10-27",
+    modified: "2026-11-12",
     readTime: "7 min read",
     category: "Technology",
     metaTitle:
-      "Inside Lyra's IoT Vending Machine Technology — WiFi, Ethernet & RFID",
+      "IoT Vending Machine in India: How WiFi, Ethernet & RFID Work",
     metaDescription:
       "The engineering behind Lyra's IoT sanitary napkin vending machines — server-side payment verification, offline resilience, OTA firmware rollback and encrypted cloud sync.",
     keywords: [
