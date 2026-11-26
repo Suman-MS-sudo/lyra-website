@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import RentalPlanCards from "@/components/rental/RentalPlanCards";
 import RentalIncluded from "@/components/rental/RentalIncluded";
-import { RENTAL_ADVANCE_MONTHS, RENTAL_DEPOSIT, RENTAL_FROM, RENTAL_MIN_YEARS, RENTAL_MODELS, RENTAL_PATH, rupees } from "@/lib/rental";
+import { RENTAL_ADVANCE_MONTHS, RENTAL_DEPOSIT, RENTAL_FROM, RENTAL_IOT_FROM, RENTAL_MIN_YEARS, RENTAL_MODELS, RENTAL_PATH, rupees } from "@/lib/rental";
 import { IconArrowRight, IconWhatsApp } from "@/components/store/icons";
 
 const IMAGES: Record<string, string> = {
@@ -44,7 +44,7 @@ export default function RentalShowcase({ id = "rent" }: { id?: string }) {
               All-inclusive napkin vending machine rental. <span className="text-gradient">You only refill the napkins.</span>
             </h2>
             <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-body">
-              From {rupees(RENTAL_FROM)} a month + GST, Lyra supplies an IoT WiFi, Ethernet or RFID vending machine, installs it, services it, repairs it,
+              From {rupees(RENTAL_FROM)} a month + GST for an RFID machine, or {rupees(RENTAL_IOT_FROM)} for IoT WiFi or Ethernet, Lyra supplies the vending machine, installs it, services it, repairs it,
               replaces parts and monitors it online, and supplies the napkins too. Nothing to buy, maintain or manage: just refill when the
               alert comes. Choose 25, 50 or 100 napkins per fill.
             </p>
@@ -86,8 +86,8 @@ export default function RentalShowcase({ id = "rent" }: { id?: string }) {
         {(
           <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-[22px] border border-line bg-white/[0.03] p-6 backdrop-blur-sm sm:flex-row sm:items-center">
             <p className="max-w-2xl text-[15px] leading-relaxed text-body">
-              {RENTAL_MIN_YEARS}-year minimum agreement. Rent starts from month 1: at signing, pay a {rupees(RENTAL_DEPOSIT)} refundable deposit plus the
-              first month&apos;s rent, or {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance, plus GST. Rent is billed monthly plus 18% GST, and napkin refills are bought from Lyra. Renting for several washrooms
+              {RENTAL_MIN_YEARS}-year minimum agreement. Rent starts from month 1: at signing, pay a {rupees(RENTAL_DEPOSIT)} refundable deposit plus 1, 6 or
+              12 months&apos; rent (6 and 12 months at a discount), plus GST. Rent is billed monthly plus 18% GST, and napkin refills are bought from Lyra. Renting for several washrooms
               or sites? Tell us how many machines you need.
             </p>
             <div className="flex flex-none flex-wrap gap-3">

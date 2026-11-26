@@ -1,11 +1,11 @@
 import Link from "next/link";
 import {
-  RENTAL_ADVANCE_MONTHS,
   RENTAL_DEPOSIT,
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PATH,
   RENTAL_PLANS,
+  RENTAL_TIERS,
   rentWithGst,
   rupees,
   type RentalPlan,
@@ -66,13 +66,19 @@ export default function RentalPlanCards({
             <CapacityMeter capacity={p.capacity} />
           </div>
 
-          <p className="mt-6 flex items-baseline gap-1.5">
-            <span className="font-display text-[2.6rem] font-semibold leading-none tracking-[-0.03em] text-ink tabular">{rupees(p.price)}</span>
-            <span className="text-sm font-medium text-muted">/ month</span>
-          </p>
-          <p className="mt-1.5 text-[12.5px] text-muted">
-            + 18% GST · {rupees(rentWithGst(p.price))} per month with GST
-          </p>
+          <dl className="mt-6 grid grid-cols-2 gap-2">
+            {RENTAL_TIERS.map((t) => (
+              <div key={t.id} className={`rounded-2xl border px-3.5 py-3 ${t.id === "iot" ? "border-primary-500/40 bg-brand-soft" : "border-line bg-subtle"}`}>
+                <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">{t.label}</dt>
+                <dd className="mt-1">
+                  <span className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] text-ink tabular">{rupees(p.prices[t.id])}</span>
+                  <span className="text-[12px] font-medium text-muted"> /mo</span>
+                  <span className="mt-1 block text-[11px] text-muted tabular">{rupees(rentWithGst(p.prices[t.id]))} with GST</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-2 text-[12px] text-muted">Per machine, + 18% GST. RFID: Solo RFID · IoT: Solo WiFi or Solo Ethernet.</p>
 
           <p className="mt-5 border-t border-line pt-5 text-[14px] leading-relaxed text-body">
             <span className="font-semibold text-ink">Ideal for:</span> {p.idealFor}
@@ -96,7 +102,7 @@ export default function RentalPlanCards({
             </li>
           </ul>
           <p className="mt-4 text-[12px] leading-relaxed text-muted">
-            {RENTAL_MIN_YEARS}-year agreement · at signing: {rupees(RENTAL_DEPOSIT)} refundable deposit + 1st month, or {RENTAL_ADVANCE_MONTHS} months in advance (+ GST) · napkins bought from Lyra
+            {RENTAL_MIN_YEARS}-year agreement · at signing: {rupees(RENTAL_DEPOSIT)} refundable deposit + 1, 6 or 12 months&apos; rent (+ GST) · napkins bought from Lyra
           </p>
 
           <Link

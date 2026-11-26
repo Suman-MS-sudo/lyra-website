@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     q: "Can I rent a Lyra vending machine instead of buying?",
-    a: "Yes. Lyra Enterprises rents IoT WiFi, IoT Ethernet and RFID sanitary napkin vending machines across India as an all-inclusive bundle: ₹999 per month for 25-napkin capacity, ₹1,499 for 50 napkins and ₹1,999 for 100 napkins, plus 18% GST. Lyra installs, services, repairs, replaces parts, monitors the machine online and supplies the napkins; the customer only refills the machine. A 3-year minimum agreement applies, with a refundable ₹4,999 deposit plus the first month's rent (or 3 months' rent in advance) at signing.",
+    a: "Yes. Lyra Enterprises rents IoT WiFi, IoT Ethernet and RFID sanitary napkin vending machines across India as an all-inclusive bundle. Monthly rent per machine, plus 18% GST: RFID machines ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Lyra installs, services, repairs, replaces parts, monitors the machine online and supplies the napkins; the customer only refills the machine. A 3-year minimum agreement applies, with a refundable ₹4,999 deposit plus 1, 6 or 12 months' rent at signing (3 months in advance with no deposit for 50+ machines).",
   },
   {
     q: "What is the price range of Lyra sanitary napkin incinerators?",

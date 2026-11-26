@@ -8,7 +8,7 @@
 import { cities, products } from "@/lib/data";
 import { offerPolicies, PAYMENT_ACCEPTED } from "@/lib/offer-schema";
 import { homeFaqs } from "@/lib/home-faqs";
-import { RENTAL_ANSWER, RENTAL_PATH, RENTAL_PLANS } from "@/lib/rental";
+import { RENTAL_ANSWER, RENTAL_PATH, RENTAL_PLANS, RENTAL_TIERS } from "@/lib/rental";
 
 const SITE_URL = "https://lyraenterprise.co.in";
 
@@ -35,14 +35,14 @@ const organizationSchema = {
   description:
     "India's #1 manufacturer of sanitary napkin vending machines and incinerators. Coin operated, UPI/QR, WiFi and IoT-enabled models for schools, hospitals, offices and colleges, sold outright or rented as an all-inclusive bundle from ₹999/month (installation, servicing, repairs, monitoring and napkin supply by Lyra; the customer only refills). Based in Chennai, Tamil Nadu.",
   // The all-inclusive rental, as offers the organisation makes (prices per machine per month, ex-GST).
-  makesOffer: RENTAL_PLANS.map((p) => ({
+  makesOffer: RENTAL_PLANS.flatMap((p) => RENTAL_TIERS.map((t) => ({ p, t }))).map(({ p, t }) => ({
     "@type": "Offer",
-    name: `All-inclusive sanitary napkin vending machine rental, ${p.capacity}-napkin capacity`,
+    name: `All-inclusive ${t.label} sanitary napkin vending machine rental, ${p.capacity}-napkin capacity`,
     url: `${SITE_URL}${RENTAL_PATH}`,
     businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
     priceSpecification: {
       "@type": "UnitPriceSpecification",
-      price: p.price,
+      price: p.prices[t.id],
       priceCurrency: "INR",
       valueAddedTaxIncluded: false,
       unitCode: "MON",

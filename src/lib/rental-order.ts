@@ -11,6 +11,9 @@ import {
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PLANS,
+  parseUpfront,
+  signingOption,
+  rentFor,
   RECHARGE_PATH,
   rupees,
   signingCharge,
@@ -43,41 +46,43 @@ export function parseRental(body: Record<string, unknown>): RentalSelection | nu
   const plan = RENTAL_PLANS.find((p) => p.id === body.plan);
   const model = RENTAL_MODELS.find((m) => m.slug === body.model);
   const qty = Math.floor(Number(body.qty));
-  const upfront = body.upfront === "advance" ? "advance" : body.upfront === "deposit" ? "deposit" : null;
+  const upfront = parseUpfront(body.upfront);
   if (!plan || !model || !upfront || !Number.isFinite(qty) || qty < 1 || qty > MAX_RENTAL_QTY) return null;
+  // 3 months in advance (no deposit) is only for bulk bookings.
+  if (qty < signingOption(upfront).minQty) return null;
   return { plan, model, qty, upfront };
 }
 
 /** What is paid now, priced from lib/rental (deposit + month 1, or 3 months in advance; all plus 18% GST). */
 export function rentalCharge(s: RentalSelection): RentalCharge {
-  const c = signingCharge(s.plan, s.qty, s.upfront);
+  const c = signingCharge(rentFor(s.plan, s.model), s.qty, s.upfront);
   return { ...c, paise: Math.round(c.total * 100) };
 }
 
 export function rentalSummary(s: RentalSelection): string {
-  return `${s.qty} × Lyra ${s.model.name} on the ${s.plan.capacity}-napkin plan (${rupees(s.plan.price)}/month + GST)`;
+  return `${s.qty} × Lyra ${s.model.name} on the ${s.plan.capacity}-napkin plan (${rupees(rentFor(s.plan, s.model))}/month + GST)`;
 }
 
 /** Fits Razorpay's 256-character note limit; also read by the webhook backup email. */
 export function rentalNote(s: RentalSelection): string {
-  return `RENTAL ${s.qty}x ${s.model.name} ${s.plan.capacity}-napkin ${rupees(s.plan.price)}/mo, paid ${s.upfront === "deposit" ? "deposit+month1" : `${RENTAL_ADVANCE_MONTHS}mo advance`}`;
+  return `RENTAL ${s.qty}x ${s.model.name} ${s.plan.capacity}-napkin ${rupees(rentFor(s.plan, s.model))}/mo, paid ${signingOption(s.upfront).deposit ? `deposit+${signingOption(s.upfront).months}mo` : `${RENTAL_ADVANCE_MONTHS}mo advance`}`;
 }
 
 function chargeTableHtml(s: RentalSelection, c: RentalCharge): string {
-  const monthly = s.plan.price * s.qty;
+  const monthly = rentFor(s.plan, s.model) * s.qty;
   const r = (k: string, v: string, strong = false) =>
     `<tr><td style="padding:7px 6px;border-bottom:1px solid #e5e7eb;color:#374151;">${k}</td><td align="right" style="padding:7px 6px;border-bottom:1px solid #e5e7eb;${strong ? "font-weight:800;color:#111827;" : ""}">${v}</td></tr>`;
   return `<table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;border-collapse:collapse;">
     ${r("Machine", `${s.qty} × Lyra ${esc(s.model.name)} (${esc(s.model.tech)})`)}
-    ${r("Plan", `${s.plan.capacity}-napkin capacity · ${rupees(s.plan.price)}/month + GST per machine`)}
+    ${r("Plan", `${s.plan.capacity}-napkin capacity · ${rupees(rentFor(s.plan, s.model))}/month + GST per machine`)}
     ${r("Monthly rent", `${rupees(monthly)} + GST`)}
-    ${c.lines.map((l) => r(esc(l.label), rupees(l.amount))).join("")}
+    ${c.lines.map((l) => r(esc(l.label), l.amount < 0 ? `−${rupees(-l.amount)}` : rupees(l.amount))).join("")}
     ${r("GST 18%", rupees(c.gst))}
     ${r("Paid now", rupees(c.total), true)}
   </table>
   <p style="font-size:12px;color:#6b7280;line-height:1.7;margin:10px 0 0;">
     ${RENTAL_MIN_YEARS}-year minimum agreement. Rent covers installation, regular servicing, parts replacement, breakdown support and live monitoring with alerts.
-    Napkin refills are not included and are purchased from Lyra.${s.upfront === "deposit" ? " Rent from month 2 is billed monthly. The security deposit is refundable at the end of the agreement." : ` Rent from month ${RENTAL_ADVANCE_MONTHS + 1} is billed monthly.`}
+    Napkin refills are not included and are purchased from Lyra. This payment covers rent for months 1 to ${c.months}; from month ${c.months + 1}, recharge monthly, quarterly or yearly.${signingOption(s.upfront).deposit ? " The security deposit is refundable at the end of the agreement." : ""}
   </p>`;
 }
 
@@ -136,7 +141,7 @@ export function partiesFromOrder(order: RazorpayOrder, paymentId: string, codes:
     planId: n.plan,
     modelSlug: n.model,
     qty,
-    upfront: n.upfront === "advance" ? "advance" : "deposit",
+    upfront: parseUpfront(n.upfront) ?? "deposit",
     signingTotal: order.amount / 100,
     acceptedAt: at,
     acceptedIp: ip,

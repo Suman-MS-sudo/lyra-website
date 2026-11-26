@@ -7,7 +7,12 @@ import {
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PLANS,
+  RENTAL_ADVANCE_MIN_QTY,
+  rentFor,
   rupees,
+  signingCharge,
+  signingOption,
+  type Upfront,
 } from "@/lib/rental";
 
 /**
@@ -20,8 +25,8 @@ import {
  * Client-safe: plain data and string helpers only.
  */
 
-export const AGREEMENT_VERSION = "LYR-RA v1.0";
-export const AGREEMENT_DATE = "26 October 2026";
+export const AGREEMENT_VERSION = "LYR-RA v1.1";
+export const AGREEMENT_DATE = "26 November 2026";
 export const AGREEMENT_PATH = "/rental-agreement";
 export const AGREEMENT_TITLE = "Equipment Rental Agreement";
 
@@ -114,11 +119,11 @@ export function agreementSections(): AgreementSection[] {
         {
           text: "On the Effective Date the Customer shall pay, for each item of Equipment, one of the following (as selected in Schedule A):",
           items: [
-            `Option A: a refundable security deposit of ${rupees(RENTAL_DEPOSIT)} plus the first month's Monthly Rent, together with GST on both; or`,
-            `Option B: ${RENTAL_ADVANCE_MONTHS} (${RENTAL_ADVANCE_MONTHS === 3 ? "three" : RENTAL_ADVANCE_MONTHS}) months' Monthly Rent in advance, together with GST, without a security deposit.`,
+            `Option A: a refundable security deposit of ${rupees(RENTAL_DEPOSIT)} plus Monthly Rent for the first one (1) month, six (6) months (less a ${signingOption("deposit6").discountPct}% prepayment discount on that Rent) or twelve (12) months (less a ${signingOption("deposit12").discountPct}% prepayment discount on that Rent), together with GST; or`,
+            `Option B, available only where the Customer rents ${RENTAL_ADVANCE_MIN_QTY} (${RENTAL_ADVANCE_MIN_QTY === 50 ? "fifty" : RENTAL_ADVANCE_MIN_QTY}) or more items of Equipment under the same booking: ${RENTAL_ADVANCE_MONTHS} (${RENTAL_ADVANCE_MONTHS === 3 ? "three" : RENTAL_ADVANCE_MONTHS}) months' Monthly Rent in advance, together with GST, without a security deposit.`,
           ],
         },
-        "The rent included in the Signing Amount is credited towards the first month (Option A) or the first three months (Option B) from the Commencement Date.",
+        "The Rent included in the Signing Amount is credited towards the corresponding number of months (one, six or twelve under Option A, or three under Option B) from the Commencement Date.",
         "The security deposit is interest-free and is held as security for the Customer's obligations. It is not an advance against Rent and the Customer may not set it off against Rent during the term.",
         `Within ${DEPOSIT_REFUND_DAYS} (${DEPOSIT_REFUND_DAYS === 30 ? "thirty" : DEPOSIT_REFUND_DAYS}) days after the Equipment is returned to Lyra and all amounts due are settled, Lyra shall refund the security deposit, after deducting any Rent, early-termination fee, damage charges or other amounts due from the Customer. GST charged on the deposit shall be refunded or adjusted in accordance with applicable GST law, including by credit note.`,
       ],
@@ -346,7 +351,7 @@ export type AgreementParties = {
   planId: string;
   modelSlug: string;
   qty: number;
-  upfront: "deposit" | "advance";
+  upfront: Upfront;
   signingTotal: number;
   /** Consent record captured at booking. */
   acceptedAt: string;
@@ -363,8 +368,8 @@ export function scheduleA(p?: AgreementParties): [string, string][] {
       ["Customer", "As entered at booking"],
       ["Site", "Installation address entered at booking"],
       ["Equipment", `${modelList}, as selected at booking`],
-      ["Capacity and Monthly Rent", RENTAL_PLANS.map((x) => `${x.capacity} napkins: ${rupees(x.price)}`).join("; ") + " per machine per month, plus GST"],
-      ["Signing Amount", `Option A: ${rupees(RENTAL_DEPOSIT)} refundable deposit + first month's Rent, plus GST; or Option B: ${RENTAL_ADVANCE_MONTHS} months' Rent in advance, plus GST`],
+      ["Capacity and Monthly Rent", RENTAL_PLANS.map((x) => `${x.capacity} napkins: ${rupees(x.prices.rfid)} (RFID) or ${rupees(x.prices.iot)} (IoT WiFi / Ethernet)`).join("; ") + " per machine per month, plus GST"],
+      ["Signing Amount", `Option A: ${rupees(RENTAL_DEPOSIT)} refundable deposit + 1, 6 (${signingOption("deposit6").discountPct}% off) or 12 (${signingOption("deposit12").discountPct}% off) months' Rent, plus GST; or Option B (${RENTAL_ADVANCE_MIN_QTY}+ machines only): ${RENTAL_ADVANCE_MONTHS} months' Rent in advance, plus GST`],
       ["Recharge plans", recharges],
       ["Minimum Term", `${RENTAL_MIN_YEARS * 12} months from the Commencement Date`],
       ["Grace Period", `${RENTAL_GRACE_DAYS} days after the Paid-Until Date`],
@@ -374,7 +379,7 @@ export function scheduleA(p?: AgreementParties): [string, string][] {
   }
   const plan = RENTAL_PLANS.find((x) => x.id === p.planId);
   const model = RENTAL_MODELS.find((m) => m.slug === p.modelSlug);
-  const rent = plan?.price ?? 0;
+  const rent = plan && model ? rentFor(plan, model) : 0;
   return [
     ["Booking reference", p.ref],
     ["Rental code(s)", p.rentalCodes.length ? p.rentalCodes.join(", ") : "Issued after confirmation"],
@@ -387,9 +392,12 @@ export function scheduleA(p?: AgreementParties): [string, string][] {
     ["Monthly Rent", `${rupees(rent)} per machine per month, plus GST (total ${rupees(rent * p.qty)} plus GST)`],
     [
       "Signing Amount option",
-      p.upfront === "deposit"
-        ? `Option A: refundable deposit ${rupees(RENTAL_DEPOSIT)} + first month's Rent ${rupees(rent)}, per machine, plus GST`
-        : `Option B: ${RENTAL_ADVANCE_MONTHS} months' Rent in advance (${rupees(rent * RENTAL_ADVANCE_MONTHS)} per machine), plus GST`,
+      (() => {
+        const o = signingOption(p.upfront), c = signingCharge(rent, 1, p.upfront);
+        return o.deposit
+          ? `Option A: refundable deposit ${rupees(RENTAL_DEPOSIT)} + ${o.short} of Rent ${rupees(c.rent)}${c.discount ? ` less ${o.discountPct}% (${rupees(c.discount)})` : ""}, per machine, plus GST`
+          : `Option B: ${RENTAL_ADVANCE_MONTHS} months' Rent in advance (${rupees(c.rent)} per machine), plus GST`;
+      })(),
     ],
     ["Signing Amount paid", `${rupees(p.signingTotal)} including GST`],
     ["Recharge plans", recharges],

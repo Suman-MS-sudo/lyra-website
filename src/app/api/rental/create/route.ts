@@ -8,8 +8,8 @@ import { AGREEMENT_VERSION } from "@/lib/rental-agreement";
 export const runtime = "nodejs";
 
 /**
- * Rental step 1: validate the plan + installation site, price the signing amount (deposit + month 1,
- * or 3 months in advance, plus GST) from lib/rental and open a Razorpay order for exactly that amount.
+ * Rental step 1: validate the plan + installation site, price the signing amount (deposit + 1, 6 or 12 months,
+ * or 3 months in advance for 50+ machines, plus GST) from lib/rental and open a Razorpay order for exactly that amount.
  */
 export async function POST(req: NextRequest) {
   if (!razorpayConfigured()) {

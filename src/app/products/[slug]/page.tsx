@@ -18,7 +18,9 @@ import { toCatalogItem } from "@/lib/catalog";
 import { products, vendingMachines, getProductBySlug, SITE, GST_RATE, priceInclGst, formatINR } from "@/lib/data";
 import { offerPolicies } from "@/lib/offer-schema";
 import { galleryLabel } from "@/lib/gallery";
-import { RENTAL_FROM, RENTAL_PATH, RENTAL_PLANS, RENTAL_SLUGS, RENTAL_TERMS_TEXT, rupees } from "@/lib/rental";
+import NapkinQuality from "@/components/NapkinQuality";
+import { NAPKIN_QUALITY_ANSWER } from "@/lib/napkin-quality";
+import { RENTAL_MODELS, RENTAL_PATH, RENTAL_PLANS, RENTAL_TERMS_TEXT, rentFor, rupees } from "@/lib/rental";
 import { IconArrowRight, IconCheck, IconDownload, IconHeadset, IconLock, IconPhone, IconReceipt, IconShield, IconStar, IconTruck, IconWhatsApp } from "@/components/store/icons";
 
 /* ─── Static params for all product pages ─────────────────── */
@@ -170,16 +172,19 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const nextSiblings = [...siblings.slice(at + 1), ...siblings.slice(0, at)];
   const others = products.filter((p) => p.category !== product.category && p.category !== "napkin");
   const related = [...nextSiblings.slice(0, 3), ...others.slice(0, 1), ...nextSiblings.slice(3), ...others.slice(1)].slice(0, 4);
-  const isRentable = RENTAL_SLUGS.has(product.slug);
+  const rentModel = RENTAL_MODELS.find((m) => m.slug === product.slug);
+  const isRentable = !!rentModel;
   const faqs = isRentable
     ? [
         {
           q: `Can I rent the ${product.fullName}?`,
-          a: `Yes. The ${product.name} is available on Lyra's monthly rental plans: ${rupees(RENTAL_PLANS[0].price)} per month for 25-napkin capacity, ${rupees(RENTAL_PLANS[1].price)} for 50 napkins and ${rupees(RENTAL_PLANS[2].price)} for 100 napkins, plus 18% GST. ${RENTAL_TERMS_TEXT} See ${SITE.url}${RENTAL_PATH} for details.`,
+          a: `Yes. The ${product.name} is available on Lyra's monthly rental plans: ${rupees(rentFor(RENTAL_PLANS[0], rentModel))} per month for 25-napkin capacity, ${rupees(rentFor(RENTAL_PLANS[1], rentModel))} for 50 napkins and ${rupees(rentFor(RENTAL_PLANS[2], rentModel))} for 100 napkins, plus 18% GST. ${RENTAL_TERMS_TEXT} See ${SITE.url}${RENTAL_PATH} for details.`,
         },
         ...getFaqs(product.slug),
       ]
-    : getFaqs(product.slug);
+    : product.category === "napkin"
+      ? [{ q: `Is the ${product.fullName} certified and tested?`, a: NAPKIN_QUALITY_ANSWER }, ...getFaqs(product.slug)]
+      : getFaqs(product.slug);
   const isNapkin = product.category === "napkin";
 
   /* Pricing — pricelist MRP is ex-GST; GST 18% extra, freight additional */
@@ -408,16 +413,16 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
               {isRentable && (
                 <Link
-                  href={`${RENTAL_PATH}?plan=r25#enquire`}
+                  href={`${RENTAL_PATH}?plan=r25&model=${product.slug}#enquire`}
                   className="theme-light group mt-3 flex items-center justify-between gap-4 rounded-[18px] bg-night px-5 py-4 text-white"
                 >
                   <span>
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-300">New · Or rent it</span>
                     <span className="mt-0.5 block font-display text-[15px] font-semibold">
-                      Rent the {product.name} from {rupees(RENTAL_FROM)}/month + GST
+                      Rent the {product.name} from {rupees(rentFor(RENTAL_PLANS[0], rentModel!))}/month + GST
                     </span>
                     <span className="block text-xs text-white/60">
-                      {RENTAL_PLANS.map((p) => `${p.capacity} napkins ${rupees(p.price)}`).join(" · ")}
+                      {RENTAL_PLANS.map((p) => `${p.capacity} napkins ${rupees(rentFor(p, rentModel!))}`).join(" · ")}
                     </span>
                     <span className="block text-xs text-white/60">All-inclusive: Lyra installs, services and monitors it; you only refill napkins</span>
                   </span>
@@ -621,6 +626,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </div>
           </div>
         </section>
+
+        {/* ── Napkin quality: manufacturer, certificates, lab results ── */}
+        {isNapkin && <NapkinQuality slug={product.slug} title={`How the ${product.name} is made and tested`} />}
 
         {/* ── Comparison Table (VMs only) ───────────────────── */}
         {isVM && (

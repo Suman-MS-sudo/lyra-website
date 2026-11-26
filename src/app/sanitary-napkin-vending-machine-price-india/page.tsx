@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: "What is the monthly rent for a sanitary napkin vending machine?",
-    a: "Lyra's all-inclusive rental, available across India, is ₹999 per month for a 25-napkin machine, ₹1,499 for 50 napkins and ₹1,999 for 100 napkins, plus 18% GST, for an IoT WiFi, IoT Ethernet or RFID machine. Installation, servicing, repairs, parts, online monitoring and napkin supply are handled by Lyra; the customer only refills napkins. A 3-year minimum agreement applies, with a refundable ₹4,999 deposit plus the first month's rent (or 3 months in advance) at signing.",
+    a: "Lyra's all-inclusive rental, available across India, is charged per machine per month plus 18% GST: RFID machines ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Installation, servicing, repairs, parts, online monitoring and napkin supply are handled by Lyra; the customer only refills napkins. A 3-year minimum agreement applies, with a refundable ₹4,999 deposit plus 1, 6 or 12 months' rent at signing (3 months in advance with no deposit for 50+ machines).",
   },
   {
     q: "Are these prices inclusive of GST?",

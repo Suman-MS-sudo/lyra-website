@@ -20,6 +20,9 @@ import {
   rentWithGst,
   rupees,
   signingCharge,
+  signingOption,
+  RENTAL_ADVANCE_MIN_QTY,
+  RENTAL_ADVANCE_MONTHS,
 } from "@/lib/rental";
 import { AGREEMENT_PATH, EARLY_TERMINATION_MONTHS, NOTICE_DAYS } from "@/lib/rental-agreement";
 
@@ -55,14 +58,14 @@ export const metadata: Metadata = {
 const [p25, p50, p100] = RENTAL_PLANS;
 const wifi = getProductBySlug("solo-wifi-vending-machine");
 const months = RENTAL_MIN_YEARS * 12;
-// 3-year rent for the 25-napkin plan, paid monthly vs yearly (ex-GST).
-const threeYearMonthly = p25.price * months;
-const threeYearYearly = rechargeCharge(p25.price, "yearly").base * RENTAL_MIN_YEARS;
+// 3-year rent for a 25-napkin IoT (Solo WiFi) machine, paid monthly vs yearly (ex-GST).
+const threeYearMonthly = p25.prices.iot * months;
+const threeYearYearly = rechargeCharge(p25.prices.iot, "yearly").base * RENTAL_MIN_YEARS;
 
 const faqs: Faq[] = [
   {
     q: "How much does it cost to rent a sanitary napkin vending machine in India?",
-    a: `At Lyra Enterprises, ${rupees(p25.price)} per month for a 25-napkin machine, ${rupees(p50.price)} for 50 napkins and ${rupees(p100.price)} for 100 napkins, plus 18% GST (${rupees(rentWithGst(p25.price))}, ${rupees(rentWithGst(p50.price))} and ${rupees(rentWithGst(p100.price))} including GST). The rent includes installation, servicing, repairs, parts and online monitoring.`,
+    a: `At Lyra Enterprises it depends on the machine type. An RFID machine (Solo RFID) rents for ${rupees(p25.prices.rfid)} per month for 25-napkin capacity, ${rupees(p50.prices.rfid)} for 50 napkins and ${rupees(p100.prices.rfid)} for 100 napkins; an IoT machine (Solo WiFi or Solo Ethernet) for ${rupees(p25.prices.iot)}, ${rupees(p50.prices.iot)} or ${rupees(p100.prices.iot)}. 18% GST is added (for example ${rupees(rentWithGst(p25.prices.rfid))} or ${rupees(rentWithGst(p25.prices.iot))} a month on the 25-napkin plan). The rent includes installation, servicing, repairs, parts and online monitoring.`,
   },
   {
     q: "What is included in an all-inclusive vending machine rental?",
@@ -70,12 +73,12 @@ const faqs: Faq[] = [
   },
   {
     q: "How much do I pay upfront to rent a napkin vending machine?",
-    a: `For one 25-napkin machine, ${rupees(signingCharge(p25, 1, "deposit").total)} including GST: a refundable ${rupees(RENTAL_DEPOSIT)} deposit plus the first month's rent of ${rupees(p25.price)}, plus 18% GST. Alternatively pay 3 months' rent in advance (${rupees(signingCharge(p25, 1, "advance").total)} including GST) with no deposit.`,
+    a: `For one 25-napkin RFID machine, ${rupees(signingCharge(p25.prices.rfid, 1, "deposit").total)} including GST: a refundable ${rupees(RENTAL_DEPOSIT)} deposit plus the first month's rent of ${rupees(p25.prices.rfid)}, plus 18% GST (${rupees(signingCharge(p25.prices.iot, 1, "deposit").total)} for a 25-napkin IoT machine). You can instead prepay 6 months (${signingOption("deposit6").discountPct}% off rent) or 1 year (${signingOption("deposit12").discountPct}% off rent) with the deposit. Bookings of ${RENTAL_ADVANCE_MIN_QTY} or more machines may pay 3 months' rent in advance with no deposit.`,
   },
   {
     q: "Is it cheaper to rent or buy a sanitary napkin vending machine?",
     a: wifi
-      ? `Buying costs less over three years if you will handle maintenance yourself: a Lyra Solo WiFi is ${formatINR(wifi.price)} + GST with a 1-year warranty. Renting costs more in total (${rupees(threeYearYearly)} + GST over three years on the 25-napkin plan with yearly recharges) but needs no purchase budget and includes installation, servicing, repairs, parts, monitoring and napkin supply for the whole term, plus 50 and 100-napkin capacities that are only available on rent.`
+      ? `Buying costs less over three years if you will handle maintenance yourself: a Lyra Solo WiFi is ${formatINR(wifi.price)} + GST with a 1-year warranty. Renting costs more in total (${rupees(threeYearYearly)} + GST over three years on the 25-napkin IoT plan with yearly recharges) but needs no purchase budget and includes installation, servicing, repairs, parts, monitoring and napkin supply for the whole term, plus 50 and 100-napkin capacities that are only available on rent.`
       : "Buying costs less over three years if you handle maintenance yourself; renting needs no purchase budget and includes all servicing, repairs and monitoring.",
   },
   {
@@ -168,14 +171,15 @@ export default function RentalGuidePost() {
             <div className="article-body">
               <div className="mt-10 space-y-6 text-gray-700 leading-relaxed">
                 <h2 className="text-2xl font-bold text-gray-900">Sanitary napkin vending machine rent per month (2026)</h2>
-                <p>Rent depends only on how many napkins the machine holds per fill. The model (WiFi, Ethernet or RFID) is your choice at the same price.</p>
+                <p>Rent depends on the machine type and on how many napkins it holds per fill. RFID machines (Solo RFID) cost less; IoT machines (Solo WiFi and Solo Ethernet) add UPI payment and a live cloud dashboard.</p>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[520px] text-sm">
                     <thead>
                       <tr className="text-left">
                         <th className="py-2 pr-4">Capacity</th>
-                        <th className="py-2 pr-4">Rent per month</th>
-                        <th className="py-2 pr-4">With 18% GST</th>
+                        <th className="py-2 pr-4">RFID / month</th>
+                        <th className="py-2 pr-4">IoT WiFi / Ethernet / month</th>
+
                         <th className="py-2">Suits</th>
                       </tr>
                     </thead>
@@ -183,8 +187,8 @@ export default function RentalGuidePost() {
                       {RENTAL_PLANS.map((p) => (
                         <tr key={p.id} className="border-t border-gray-200">
                           <td className="py-2 pr-4 font-semibold">{p.capacity} napkins</td>
-                          <td className="py-2 pr-4">{rupees(p.price)}</td>
-                          <td className="py-2 pr-4">{rupees(rentWithGst(p.price))}</td>
+                          <td className="py-2 pr-4">{rupees(p.prices.rfid)} <span className="text-gray-500">({rupees(rentWithGst(p.prices.rfid))} incl. GST)</span></td>
+                          <td className="py-2 pr-4">{rupees(p.prices.iot)} <span className="text-gray-500">({rupees(rentWithGst(p.prices.iot))} incl. GST)</span></td>
                           <td className="py-2">{p.idealFor}</td>
                         </tr>
                       ))}
@@ -200,23 +204,25 @@ export default function RentalGuidePost() {
                       {r.discountPct ? ` (${r.discountPct}% off rent)` : ""}
                     </span>
                   ))}{" "}
-                  recharge. On the 25-napkin plan, a yearly recharge is {rupees(rechargeCharge(p25.price, "yearly").base)} + GST instead of{" "}
-                  {rupees(p25.price * 12)}. See <Link href={RECHARGE_PATH} className={link}>rent recharge</Link>.
+                  recharge. On the 25-napkin RFID plan, a yearly recharge is {rupees(rechargeCharge(p25.prices.rfid, "yearly").base)} + GST instead of{" "}
+                  {rupees(p25.prices.rfid * 12)} ({rupees(rechargeCharge(p25.prices.iot, "yearly").base)} instead of {rupees(p25.prices.iot * 12)} on IoT). See <Link href={RECHARGE_PATH} className={link}>rent recharge</Link>.
                 </p>
 
                 <h2 className="text-2xl font-bold text-gray-900">What you pay at signing</h2>
                 <p>
-                  Rent starts from month 1. When you book, you pay either a refundable {rupees(RENTAL_DEPOSIT)} deposit plus the first month&apos;s rent, or three
-                  months&apos; rent in advance with no deposit, plus 18% GST either way. Per machine, that is:
+                  Rent starts from month 1. When you book, you pay a refundable {rupees(RENTAL_DEPOSIT)} deposit plus rent for 1 month, 6 months
+                  ({signingOption("deposit6").discountPct}% off rent) or 1 year ({signingOption("deposit12").discountPct}% off rent), plus 18% GST. Per machine, deposit + 1 month is:
                 </p>
                 <ul className="list-disc pl-6 space-y-2">
                   {RENTAL_PLANS.map((p) => (
                     <li key={p.id}>
-                      <strong>{p.capacity} napkins:</strong> {rupees(signingCharge(p, 1, "deposit").total)} (deposit + month 1) or{" "}
-                      {rupees(signingCharge(p, 1, "advance").total)} (3 months in advance), including GST
+                      <strong>{p.capacity} napkins:</strong> RFID {rupees(signingCharge(p.prices.rfid, 1, "deposit").total)} / IoT {rupees(signingCharge(p.prices.iot, 1, "deposit").total)}, including GST
                     </li>
                   ))}
                 </ul>
+                <p>
+                  Booking {RENTAL_ADVANCE_MIN_QTY} or more machines? You may pay {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance instead, with no deposit.
+                </p>
 
                 <h2 className="text-2xl font-bold text-gray-900">Rent or buy: a three-year comparison</h2>
                 {wifi && (
@@ -298,7 +304,7 @@ export default function RentalGuidePost() {
 
             <div className="article-cta mt-10">
               <h3 className="font-bold text-gray-900 mb-2">Rent a machine with nothing to manage</h3>
-              <p className="text-sm text-gray-600 mb-4">From {rupees(p25.price)} a month + GST. Book online in a few minutes.</p>
+              <p className="text-sm text-gray-600 mb-4">RFID from {rupees(p25.prices.rfid)}, IoT from {rupees(p25.prices.iot)} a month + GST. Book online in a few minutes.</p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Link href={RENTAL_PATH} className="px-5 py-2.5 bg-gradient-to-r from-primary-600 to-blue-500 text-white font-bold rounded-full text-sm">See rental plans</Link>
                 <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-green-500 text-white font-bold rounded-full text-sm">Ask our team</Link>

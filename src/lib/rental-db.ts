@@ -2,12 +2,13 @@ import type { RazorpayOrder } from "@/lib/razorpay";
 import { eq, insert, rpc, select, supabaseConfigured, update } from "@/lib/supabase-server";
 import {
   RECHARGE_PLANS,
-  RENTAL_ADVANCE_MONTHS,
-  RENTAL_DEPOSIT,
   RENTAL_GRACE_DAYS,
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PLANS,
+  rentFor,
+  parseUpfront,
+  signingOption,
   rechargeCharge,
   signingCharge,
   type RechargeCharge,
@@ -95,9 +96,11 @@ export async function recordRentalSignup(order: RazorpayOrder, paymentId: string
   const plan = RENTAL_PLANS.find((p) => p.id === n.plan);
   const model = RENTAL_MODELS.find((m) => m.slug === n.model);
   const qty = Math.floor(Number(n.qty));
-  const upfront = n.upfront === "advance" ? "advance" : "deposit";
+  const upfront = parseUpfront(n.upfront) ?? "deposit";
   const ref = n.ref || order.receipt;
   if (!plan || !model || !ref || !(qty >= 1)) throw new Error(`Rental order ${order.id} is missing plan details in its notes`);
+  const rent = rentFor(plan, model);
+  const per = signingCharge(rent, 1, upfront);
 
   const rows = Array.from({ length: qty }, (_, k) => ({
     rental_code: `${ref}-${k + 1}`,
@@ -105,12 +108,12 @@ export async function recordRentalSignup(order: RazorpayOrder, paymentId: string
     machine_index: k + 1,
     plan_id: plan.id,
     capacity: plan.capacity,
-    monthly_rent: plan.price,
+    monthly_rent: rent,
     model_slug: model.slug,
     model_name: model.name,
     min_term_months: RENTAL_MIN_YEARS * 12,
-    deposit_amount: upfront === "deposit" ? RENTAL_DEPOSIT : 0,
-    deposit_status: upfront === "deposit" ? "held" : "none",
+    deposit_amount: per.deposit,
+    deposit_status: per.deposit ? "held" : "none",
     customer_name: n.name ?? "",
     customer_phone: n.phone ?? "",
     customer_email: n.email ?? "",
@@ -121,17 +124,16 @@ export async function recordRentalSignup(order: RazorpayOrder, paymentId: string
   await insert("rental_agreements", rows, { onConflict: "booking_ref,machine_index" });
   const agreements = await select<Agreement>("rental_agreements", `select=*&booking_ref=${eq(ref)}&order=machine_index`);
 
-  const per = signingCharge(plan, 1, upfront);
-  const months = upfront === "deposit" ? 1 : RENTAL_ADVANCE_MONTHS;
-  const deposit = upfront === "deposit" ? RENTAL_DEPOSIT : 0;
   await insert(
     "rental_recharges",
     agreements.map((a) => ({
       agreement_id: a.id,
       kind: "signup",
-      months,
-      rent_amount: plan.price * months,
-      deposit_amount: deposit,
+      months: per.months,
+      rent_amount: per.rent,
+      discount_pct: signingOption(upfront).discountPct,
+      discount_amount: per.discount,
+      deposit_amount: per.deposit,
       gst_amount: per.gst,
       total_amount: per.total,
       source: "website",

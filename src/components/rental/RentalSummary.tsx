@@ -10,7 +10,7 @@ const FACTS = [
   { icon: IconWrench, label: "Included", value: "Install, service, repairs, parts, monitoring" },
   { icon: IconSparkle, label: "Your only job", value: "Refill napkins (supplied by Lyra)" },
   { icon: IconClock, label: "Minimum term", value: `${RENTAL_MIN_YEARS} years` },
-  { icon: IconLock, label: "At signing", value: `${rupees(RENTAL_DEPOSIT)} deposit + month 1, + GST` },
+  { icon: IconLock, label: "At signing", value: `${rupees(RENTAL_DEPOSIT)} deposit + 1, 6 or 12 months' rent, + GST` },
 ];
 
 /**

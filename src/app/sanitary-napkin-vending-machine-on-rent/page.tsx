@@ -14,11 +14,18 @@ import { SITE, cities, formatINR, getProductBySlug, type Product } from "@/lib/d
 import RentalIncluded from "@/components/rental/RentalIncluded";
 import RentalBundle from "@/components/rental/RentalBundle";
 import RentalSummary from "@/components/rental/RentalSummary";
+import NapkinQuality from "@/components/NapkinQuality";
+import { NAPKIN_QUALITY_ANSWER } from "@/lib/napkin-quality";
 import { AGREEMENT_PATH, AGREEMENT_TITLE, AGREEMENT_VERSION, EARLY_TERMINATION_MONTHS, NOTICE_DAYS } from "@/lib/rental-agreement";
 import {
   RENTAL_ADVANCE_MONTHS,
   RENTAL_DEPOSIT,
   RENTAL_FROM,
+  RENTAL_ADVANCE_MIN_QTY,
+  DEPOSIT_OPTIONS,
+  signingOption,
+  RENTAL_IOT_FROM,
+  RENTAL_TIERS,
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PATH,
@@ -38,9 +45,9 @@ import { IconArrowRight, IconBarChart, IconCard, IconCheck, IconDownload, IconLo
 
 const URL = `${SITE.url}${RENTAL_PATH}`;
 const TITLE = `Sanitary Napkin Vending Machine on Rent: All-Inclusive from ₹${RENTAL_FROM}/mo`;
-const DESC = `All-inclusive napkin vending machine rental from ₹999/month + GST: Lyra installs, services, repairs and monitors it, and supplies napkins. You only refill.`;
+const DESC = `All-inclusive napkin vending machine rental: RFID from ${rupees(RENTAL_FROM)}, IoT WiFi/Ethernet from ${rupees(RENTAL_IOT_FROM)} a month + GST. Lyra installs, services and monitors it; you only refill.`;
 const PUBLISHED = "2026-10-26";
-const UPDATED = "2026-10-27";
+const UPDATED = "2026-11-26";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -77,7 +84,9 @@ const models = RENTAL_MODELS.map((m) => ({ ...m, product: getProductBySlug(m.slu
 );
 const [p25, p50, p100] = RENTAL_PLANS;
 const wifi = models.find((m) => m.slug === "solo-wifi-vending-machine")?.product;
-const breakEven = wifi ? Math.ceil(wifi.price / p25.price) : 0;
+const breakEven = wifi ? Math.ceil(wifi.price / p25.prices.iot) : 0;
+/** "₹999, ₹1,499 or ₹1,999" for one machine type. */
+const tierPrices = (t: "rfid" | "iot", f: (n: number) => number = (n) => n) => RENTAL_PLANS.map((p) => rupees(f(p.prices[t]))).join(", ").replace(/, ([^,]*)$/, " or $1");
 
 const faqs = [
   {
@@ -97,12 +106,16 @@ const faqs = [
     a: "Lyra Enterprises does, at no extra charge for the whole agreement: regular servicing, breakdown repairs and replacement of parts that fail through normal wear and tear are covered by the monthly rent. Only loss or damage from misuse, vandalism, theft, fire or water is charged, capped at the machine's list price.",
   },
   {
+    q: "What quality are the napkins supplied with a rented machine?",
+    a: NAPKIN_QUALITY_ANSWER,
+  },
+  {
     q: "Where do I get napkins for a rented vending machine?",
     a: "From Lyra. Lyra supplies individually wrapped XL (280 mm) and XXL (320 mm) sanitary napkins made to fit every Lyra machine, and the monitoring dashboard alerts you when stock is low so you can reorder in time. Napkins are billed separately from the rent.",
   },
   {
     q: "What is the rent for a sanitary napkin vending machine?",
-    a: `Lyra Enterprises rents sanitary napkin vending machines at ${rupees(p25.price)} per month for a 25-napkin machine, ${rupees(p50.price)} per month for 50 napkins and ${rupees(p100.price)} per month for 100 napkins. GST at 18% is added, so the monthly totals are ${rupees(rentWithGst(p25.price))}, ${rupees(rentWithGst(p50.price))} and ${rupees(rentWithGst(p100.price))}.`,
+    a: `It depends on the machine type and capacity. The Solo RFID rents for ${rupees(p25.prices.rfid)} per month (25 napkins), ${rupees(p50.prices.rfid)} (50 napkins) or ${rupees(p100.prices.rfid)} (100 napkins). The IoT Solo WiFi and Solo Ethernet rent for ${rupees(p25.prices.iot)}, ${rupees(p50.prices.iot)} or ${rupees(p100.prices.iot)} per month. GST at 18% is added, so the monthly totals are ${tierPrices("rfid", rentWithGst)} for RFID and ${tierPrices("iot", rentWithGst)} for IoT.`,
   },
   {
     q: "Which vending machines are available on rent?",
@@ -118,7 +131,7 @@ const faqs = [
   },
   {
     q: "Is there a deposit to rent a sanitary napkin vending machine?",
-    a: `Yes. Rent starts from month 1, so at signing you pay either a refundable security deposit of ${rupees(RENTAL_DEPOSIT)} per machine plus the first month's rent, or ${RENTAL_ADVANCE_MONTHS} months' rent in advance with no deposit. GST at 18% is added to both. On the 25-napkin plan that is ${rupees(signingCharge(p25, 1, "deposit").total)} or ${rupees(signingCharge(p25, 1, "advance").total)} per machine, including GST.`,
+    a: `Yes. Rent starts from month 1, so at signing you pay a refundable security deposit of ${rupees(RENTAL_DEPOSIT)} per machine plus rent for the first month, 6 months (${signingOption("deposit6").discountPct}% off rent) or 1 year (${signingOption("deposit12").discountPct}% off rent), plus 18% GST. On the 25-napkin plan, deposit + 1 month is ${rupees(signingCharge(p25.prices.rfid, 1, "deposit").total)} per RFID machine and ${rupees(signingCharge(p25.prices.iot, 1, "deposit").total)} per IoT machine, including GST. Bookings of ${RENTAL_ADVANCE_MIN_QTY} or more machines may instead pay ${RENTAL_ADVANCE_MONTHS} months' rent in advance with no deposit.`,
   },
   {
     q: "What is the minimum rental period?",
@@ -139,7 +152,7 @@ const faqs = [
   {
     q: "Is it better to rent or buy a sanitary napkin vending machine?",
     a: wifi
-      ? `Rent if you want installation, servicing, parts and monitoring handled by Lyra for a fixed monthly cost, or need 50 or 100-napkin capacity. Buy if you prefer to own the machine outright: the Solo WiFi costs ${formatINR(wifi.price)} + GST with a 1-year warranty, while the ${rupees(p25.price)} plan totals ${rupees(p25.price * 12 * RENTAL_MIN_YEARS)} + GST over the ${RENTAL_MIN_YEARS}-year minimum term with service and parts included throughout.`
+      ? `Rent if you want installation, servicing, parts and monitoring handled by Lyra for a fixed monthly cost, or need 50 or 100-napkin capacity. Buy if you prefer to own the machine outright: the Solo WiFi costs ${formatINR(wifi.price)} + GST with a 1-year warranty, while renting it on the ${rupees(p25.prices.iot)} plan totals ${rupees(p25.prices.iot * 12 * RENTAL_MIN_YEARS)} + GST over the ${RENTAL_MIN_YEARS}-year minimum term with service and parts included throughout.`
       : "Rent if you want servicing, parts and monitoring handled by Lyra for a fixed monthly cost; buy if you prefer to own the machine outright.",
   },
   {
@@ -148,7 +161,7 @@ const faqs = [
   },
   {
     q: "How do I pay the monthly rent?",
-    a: `Recharge online at ${SITE.url}${RECHARGE_PATH} with your rental code and registered mobile number, by UPI, card or net banking. Choose Monthly, Quarterly (save ${RECHARGE_PLANS[1].discountPct}% on rent) or Yearly (save ${RECHARGE_PLANS[2].discountPct}% on rent); GST at 18% is added. For example, a yearly recharge on the 25-napkin plan is ${rupees(rechargeCharge(p25.price, "yearly").base)} + GST instead of ${rupees(p25.price * 12)}.`,
+    a: `Recharge online at ${SITE.url}${RECHARGE_PATH} with your rental code and registered mobile number, by UPI, card or net banking. Choose Monthly, Quarterly (save ${RECHARGE_PLANS[1].discountPct}% on rent) or Yearly (save ${RECHARGE_PLANS[2].discountPct}% on rent); GST at 18% is added. For example, a yearly recharge on the 25-napkin RFID plan is ${rupees(rechargeCharge(p25.prices.rfid, "yearly").base)} + GST instead of ${rupees(p25.prices.rfid * 12)}, and on the 25-napkin IoT plan ${rupees(rechargeCharge(p25.prices.iot, "yearly").base)} + GST instead of ${rupees(p25.prices.iot * 12)}.`,
   },
   {
     q: "What happens if the rent is not recharged on time?",
@@ -156,7 +169,7 @@ const faqs = [
   },
   {
     q: "Can I end the rental before 3 years?",
-    a: `Yes. Give ${NOTICE_DAYS} days' written notice and pay an early-termination fee of ${EARLY_TERMINATION_MONTHS} months' rent plus GST per machine, for example ${rupees(p25.price * EARLY_TERMINATION_MONTHS)} + GST on the 25-napkin plan, along with any rent due. After the ${RENTAL_MIN_YEARS}-year minimum term, either side can end the rental with ${NOTICE_DAYS} days' notice and no fee.`,
+    a: `Yes. Give ${NOTICE_DAYS} days' written notice and pay an early-termination fee of ${EARLY_TERMINATION_MONTHS} months' rent plus GST per machine, for example ${rupees(p25.prices.rfid * EARLY_TERMINATION_MONTHS)} + GST on the 25-napkin RFID plan, along with any rent due. After the ${RENTAL_MIN_YEARS}-year minimum term, either side can end the rental with ${NOTICE_DAYS} days' notice and no fee.`,
   },
   {
     q: "What if a rented machine is damaged or stolen?",
@@ -172,11 +185,11 @@ const faqs = [
   },
   {
     q: "How do I start renting a vending machine?",
-    a: `Book online on this page: choose a plan, machine and quantity, enter the installation address, and pay the ${rupees(RENTAL_DEPOSIT)} refundable deposit with the first month's rent, or ${RENTAL_ADVANCE_MONTHS} months' advance rent (plus GST), securely by UPI, card or net banking via Razorpay. Your executed ${RENTAL_MIN_YEARS}-year rental agreement is emailed to you as a PDF straight away, and our team calls within one working day to fix the installation date. Prefer to talk first? Request a callback or WhatsApp ${SITE.phoneDisplay}.`,
+    a: `Book online on this page: choose a plan, machine and quantity, enter the installation address, and pay the ${rupees(RENTAL_DEPOSIT)} refundable deposit with 1 month's, 6 months' or 1 year's rent (or, for ${RENTAL_ADVANCE_MIN_QTY}+ machines, ${RENTAL_ADVANCE_MONTHS} months' advance rent with no deposit), plus GST, securely by UPI, card or net banking via Razorpay. Your executed ${RENTAL_MIN_YEARS}-year rental agreement is emailed to you as a PDF straight away, and our team calls within one working day to fix the installation date. Prefer to talk first? Request a callback or WhatsApp ${SITE.phoneDisplay}.`,
   },
   {
     q: "Can I pay the rental deposit online?",
-    a: `Yes. The signing amount, either the ${rupees(RENTAL_DEPOSIT)} refundable deposit plus the first month's rent or ${RENTAL_ADVANCE_MONTHS} months' advance rent, plus 18% GST, can be paid online on this page by UPI, credit or debit card, or net banking through Razorpay. You get an emailed receipt straight away.`,
+    a: `Yes. The signing amount, the ${rupees(RENTAL_DEPOSIT)} refundable deposit with 1 month's, 6 months' or 1 year's rent (or, for ${RENTAL_ADVANCE_MIN_QTY}+ machines, ${RENTAL_ADVANCE_MONTHS} months' advance rent with no deposit), plus 18% GST, can be paid online on this page by UPI, credit or debit card, or net banking through Razorpay. You get an emailed receipt straight away.`,
   },
 ];
 
@@ -214,19 +227,19 @@ const schema = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Vending machine rental plans",
-        itemListElement: RENTAL_PLANS.map((p) => ({
+        itemListElement: RENTAL_PLANS.flatMap((p) => RENTAL_TIERS.map((t) => ({ p, t }))).map(({ p, t }) => ({
           "@type": "Offer",
-          name: `${p.capacity}-napkin capacity rental plan`,
-          description: `${p.name} plan: IoT WiFi, Ethernet or RFID sanitary napkin vending machine holding ${p.capacity} napkins per fill. ${RENTAL_TERMS_TEXT}`,
+          name: `${p.capacity}-napkin ${t.label} rental plan`,
+          description: `${p.name} plan: ${t.machines} sanitary napkin vending machine holding ${p.capacity} napkins per fill. ${RENTAL_TERMS_TEXT}`,
           eligibleDuration: { "@type": "QuantitativeValue", minValue: RENTAL_MIN_YEARS * 12, unitCode: "MON" },
           url: `${URL}?plan=${p.id}`,
-          price: p.price,
+          price: p.prices[t.id],
           priceCurrency: "INR",
           availability: "https://schema.org/InStock",
           businessFunction: "http://purl.org/goodrelations/v1#LeaseOut",
           priceSpecification: {
             "@type": "UnitPriceSpecification",
-            price: p.price,
+            price: p.prices[t.id],
             priceCurrency: "INR",
             valueAddedTaxIncluded: false,
             unitCode: "MON",
@@ -236,7 +249,7 @@ const schema = {
           // Reference the product nodes (defined with full offers on /products) instead of
           // declaring bare Product objects here: a Product with no offers/review/rating is
           // flagged invalid by Search Console's product-snippet report.
-          itemOffered: models.map((m) => ({
+          itemOffered: models.filter((m) => m.tier === t.id).map((m) => ({
             "@id": `${SITE.url}/products/${m.slug}#product`,
             name: m.product.fullName,
             url: `${SITE.url}/products/${m.slug}`,
@@ -266,7 +279,7 @@ const steps = [
   { title: "Pick a machine", body: "IoT WiFi, IoT Ethernet or RFID card, depending on your network and how users should pay or access." },
   {
     title: "Book and pay online",
-    body: `Pay the ${rupees(RENTAL_DEPOSIT)} refundable deposit with month 1's rent, or ${RENTAL_ADVANCE_MONTHS} months' rent in advance, plus GST, by UPI, card or net banking. Your executed ${RENTAL_MIN_YEARS}-year agreement is emailed to you instantly.`,
+    body: `Pay the ${rupees(RENTAL_DEPOSIT)} refundable deposit with 1, 6 or 12 months' rent (6 and 12 months at a discount), plus GST, by UPI, card or net banking. Your executed ${RENTAL_MIN_YEARS}-year agreement is emailed to you instantly.`,
   },
   { title: "We install and look after it", body: "Lyra installs the machine, services it, replaces parts and gives you a monitoring login. Order napkin refills from Lyra." },
 ];
@@ -291,9 +304,9 @@ export default function RentalPage() {
             <>
               <p>
                 A complete, all-inclusive bundle: Lyra supplies, installs, services, repairs and monitors an IoT WiFi, IoT Ethernet or RFID sanitary napkin
-                vending machine, and supplies the napkins. <strong className="text-ink">Your only job is refilling it.</strong> One fixed monthly rent of{" "}
-                <strong className="text-ink">{rupees(p25.price)}</strong> (25 napkins), <strong className="text-ink">{rupees(p50.price)}</strong> (50 napkins) or{" "}
-                <strong className="text-ink">{rupees(p100.price)}</strong> (100 napkins) + GST.
+                vending machine, and supplies the napkins. <strong className="text-ink">Your only job is refilling it.</strong> One fixed monthly rent per machine:{" "}
+                <strong className="text-ink">RFID {tierPrices("rfid")}</strong>, or <strong className="text-ink">IoT WiFi / Ethernet {tierPrices("iot")}</strong>{" "}
+                for 25, 50 or 100 napkins, + GST.
               </p>
             </>
           }
@@ -310,21 +323,25 @@ export default function RentalPage() {
           points={["Installation, service, repairs and parts included", "Monitoring and low-stock alerts", "You only refill napkins (supplied by Lyra)"]}
           aside={
             <div className="spotlight relative mx-auto w-full max-w-md rounded-[28px] border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm sm:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Monthly rent, ex-GST</p>
-              <ul className="mt-5 space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Monthly rent per machine, ex-GST</p>
+              <div className="mt-4 grid grid-cols-[1fr_auto_auto] items-center gap-x-4 px-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+                <span>Capacity</span>
+                <span className="w-16 text-right">RFID</span>
+                <span className="w-16 text-right">IoT</span>
+              </div>
+              <ul className="mt-2 space-y-2.5">
                 {RENTAL_PLANS.map((p) => (
-                  <li key={p.id} className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 ${p.popular ? "border-primary-500/60 bg-primary-500/10" : "border-line"}`}>
+                  <li key={p.id} className={`grid grid-cols-[1fr_auto_auto] items-center gap-x-4 rounded-2xl border px-4 py-3 ${p.popular ? "border-primary-500/60 bg-primary-500/10" : "border-line"}`}>
                     <span>
                       <span className="block font-display text-[15px] font-semibold text-ink">{p.capacity} napkins</span>
                       <span className="block text-xs text-muted">{p.name} plan</span>
                     </span>
-                    <span className="font-display text-2xl font-semibold text-ink tabular">
-                      {rupees(p.price)}
-                      <span className="ml-1 text-xs font-medium text-muted">/mo</span>
-                    </span>
+                    <span className="w-16 text-right font-display text-lg font-semibold text-ink tabular">{rupees(p.prices.rfid)}</span>
+                    <span className="w-16 text-right font-display text-lg font-semibold text-ink tabular">{rupees(p.prices.iot)}</span>
                   </li>
                 ))}
               </ul>
+              <p className="mt-2 px-4 text-[11px] text-muted">RFID: Solo RFID · IoT: Solo WiFi or Solo Ethernet</p>
               <div className="mt-5 flex items-end justify-center gap-2">
                 {models.map((m) => (
                   <span key={m.slug} className="relative h-28 w-20">
@@ -394,19 +411,27 @@ export default function RentalPage() {
             </div>
             <div className="rounded-[22px] border border-primary-500/40 bg-brand-soft p-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">Pay at signing (choose one)</p>
-              <p className="mt-3 font-display text-3xl font-semibold text-ink tabular">{rupees(RENTAL_DEPOSIT)} + 1st month</p>
-              <p className="text-sm font-medium text-ink">refundable deposit plus month 1&apos;s rent, + GST</p>
-              <p className="mt-1 text-sm text-body">
-                {RENTAL_PLANS.map((p) => `${rupees(signingCharge(p, 1, "deposit").total)} (${p.capacity})`).join(" · ")} incl. GST
+              <p className="mt-3 font-display text-3xl font-semibold text-ink tabular">{rupees(RENTAL_DEPOSIT)} deposit</p>
+              <p className="text-sm font-medium text-ink">refundable, plus your first rent period, + GST</p>
+              <ul className="mt-3 space-y-2 text-sm text-body">
+                {DEPOSIT_OPTIONS.map((o) => (
+                  <li key={o.id} className="flex items-baseline justify-between gap-3 border-t border-line pt-2">
+                    <span className="font-semibold text-ink">
+                      + {o.short}
+                      {o.discountPct > 0 && <span className="ml-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">−{o.discountPct}%</span>}
+                    </span>
+                    <span className="text-right text-xs tabular">
+                      RFID from {rupees(signingCharge(p25.prices.rfid, 1, o.id).total)}
+                      <br />
+                      IoT from {rupees(signingCharge(p25.prices.iot, 1, o.id).total)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 border-t border-line pt-3 text-xs leading-relaxed text-muted">
+                Per machine, incl. GST (25-napkin plan). Rent starts from month 1; after that, recharge monthly, quarterly or yearly. Booking{" "}
+                {RENTAL_ADVANCE_MIN_QTY}+ machines? Pay {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance with no deposit instead.
               </p>
-              <p className="my-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
-                <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
-              </p>
-              <p className="font-display text-xl font-semibold text-ink">{RENTAL_ADVANCE_MONTHS} months&apos; rent in advance</p>
-              <p className="mt-1 text-sm text-body">
-                {RENTAL_PLANS.map((p) => `${rupees(signingCharge(p, 1, "advance").total)} (${p.capacity})`).join(" · ")} incl. GST, no deposit
-              </p>
-              <p className="mt-3 border-t border-line pt-3 text-xs leading-relaxed text-muted">Rent starts from month 1. Per machine; after that, recharge monthly, quarterly or yearly.</p>
             </div>
             <div className="rounded-[22px] border border-line bg-surface p-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Napkin refills</p>
@@ -414,7 +439,8 @@ export default function RentalPage() {
               <p className="mt-2 text-sm leading-relaxed text-body">
                 Refills are not included in the rent and are purchased from Lyra:{" "}
                 <Link href="/products/xl-sanitary-napkin" className="font-medium text-brand hover:underline">XL 280 mm</Link> and{" "}
-                <Link href="/products/xxl-sanitary-napkin" className="font-medium text-brand hover:underline">XXL 320 mm</Link> napkins made for Lyra machines.
+                <Link href="/products/xxl-sanitary-napkin" className="font-medium text-brand hover:underline">XXL 320 mm</Link> napkins made for Lyra machines.{" "}
+                <Link href="#napkin-quality" className="font-medium text-brand hover:underline">See napkin quality</Link>.
               </p>
             </div>
           </div>
@@ -445,7 +471,13 @@ export default function RentalPage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-line text-body">
+                {RENTAL_TIERS.map((t) => (
+                <tbody key={t.id} className="divide-y divide-line border-t border-line text-body">
+                  <tr className="bg-subtle/60">
+                    <th scope="colgroup" colSpan={RENTAL_PLANS.length + 1} className="px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
+                      {t.label} · {t.machines}
+                    </th>
+                  </tr>
                   {RECHARGE_PLANS.map((r) => (
                     <tr key={r.id}>
                       <th scope="row" className="px-5 py-4 font-semibold text-ink">
@@ -456,7 +488,7 @@ export default function RentalPage() {
                         <span className="block text-xs font-normal text-muted">{r.months === 1 ? "1 month" : `${r.months} months`}</span>
                       </th>
                       {RENTAL_PLANS.map((p) => {
-                        const c = rechargeCharge(p.price, r.id);
+                        const c = rechargeCharge(p.prices[t.id], r.id);
                         return (
                           <td key={p.id} className="px-5 py-4 text-right">
                             <span className="font-display text-base font-semibold text-ink tabular">{rupees(c.base)}</span>
@@ -467,6 +499,7 @@ export default function RentalPage() {
                     </tr>
                   ))}
                 </tbody>
+                ))}
               </table>
             </div>
             <p className="mt-4 max-w-4xl text-sm leading-relaxed text-muted">
@@ -505,7 +538,7 @@ export default function RentalPage() {
                     </ul>
                     <p className="mt-auto flex items-baseline justify-between gap-3 pt-6 text-sm">
                       <span className="text-muted">
-                        Rent from <strong className="font-display text-lg text-ink">{rupees(RENTAL_FROM)}</strong>/mo
+                        Rent from <strong className="font-display text-lg text-ink">{rupees(p25.prices[m.tier])}</strong>/mo
                       </span>
                       <span className="text-muted">or buy {formatINR(m.product.price)}</span>
                     </p>
@@ -515,6 +548,8 @@ export default function RentalPage() {
             })}
           </div>
         </Section>
+
+        <NapkinQuality title="The napkins we supply with your rental" />
 
         <Section kicker="Rent or buy" title="Renting vs buying a vending machine">
           <p className="table-hint">Swipe sideways to see every column →</p>
@@ -531,12 +566,12 @@ export default function RentalPage() {
                 {[
                   [
                     "Upfront cost",
-                    `${rupees(RENTAL_DEPOSIT)} refundable deposit + 1st month's rent, or ${RENTAL_ADVANCE_MONTHS} months' rent in advance (plus GST)`,
+                    `${rupees(RENTAL_DEPOSIT)} refundable deposit + 1, 6 or 12 months' rent (plus GST); ${RENTAL_ADVANCE_MIN_QTY}+ machines may pay ${RENTAL_ADVANCE_MONTHS} months in advance instead`,
                     models.length
                       ? `${formatINR(Math.min(...models.map((m) => m.product.price)))} to ${formatINR(Math.max(...models.map((m) => m.product.price)))} + GST for these models`
                       : "Full machine price",
                   ],
-                  ["Monthly cost", `${rupees(p25.price)}, ${rupees(p50.price)} or ${rupees(p100.price)} + GST`, "None after purchase"],
+                  ["Monthly cost", `RFID ${tierPrices("rfid")}; IoT WiFi / Ethernet ${tierPrices("iot")} (25 / 50 / 100 napkins), + GST`, "None after purchase"],
                   ["Installation", "Included", "On-site in South India; guided set-up elsewhere"],
                   ["Servicing and parts", "Included for the whole agreement", "1-year manufacturer warranty"],
                   ["Monitoring and alerts", "Included, on the Lyra website", "Cloud dashboard on IoT and RFID models"],
@@ -555,8 +590,8 @@ export default function RentalPage() {
           </div>
           {wifi && (
             <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-body">
-              <strong className="text-ink">Quick maths:</strong> buying a Solo WiFi costs {formatINR(wifi.price)} + GST, about {breakEven} months of the{" "}
-              {rupees(p25.price)} plan, with a 1-year warranty. Renting costs more over time, but servicing, parts and monitoring stay covered for the full{" "}
+              <strong className="text-ink">Quick maths:</strong> buying a Solo WiFi costs {formatINR(wifi.price)} + GST, about {breakEven} months of its{" "}
+              {rupees(p25.prices.iot)} 25-napkin rental plan, with a 1-year warranty. Renting costs more over time, but servicing, parts and monitoring stay covered for the full{" "}
               {RENTAL_MIN_YEARS}-year agreement, and only renting offers 50 and 100-napkin capacity. See the{" "}
               <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">
                 full purchase price list
@@ -590,7 +625,7 @@ export default function RentalPage() {
           id="enquire"
           kicker="Book online"
           title="Book your rental machine"
-          lead="Choose a plan, machine and quantity, add the installation address, and pay the deposit with your first month's rent, or 3 months in advance, securely online."
+          lead="Choose a plan, machine and quantity, add the installation address, and pay the deposit with 1, 6 or 12 months' rent, securely online."
         >
           <Suspense fallback={<div className="h-[760px] rounded-[24px] border border-line bg-surface" />}>
             <RentalCheckout states={STATES} />

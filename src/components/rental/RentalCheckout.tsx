@@ -8,9 +8,13 @@ import {
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PLANS,
+  rentFor,
   rentWithGst,
   rupees,
   signingCharge,
+  signingOption,
+  signingOptionsFor,
+  RENTAL_ADVANCE_MIN_QTY,
   type RentalPlan,
   type Upfront,
 } from "@/lib/rental";
@@ -52,19 +56,26 @@ export default function RentalCheckout({ states }: { states: string[] }) {
   useEffect(() => {
     const p = params.get("plan");
     if (isPlanId(p)) setPlan(p);
+    const m = params.get("model");
+    if (RENTAL_MODELS.some((x) => x.slug === m)) setModel(m!);
   }, [params]);
 
   const chosen = RENTAL_PLANS.find((p) => p.id === plan)!;
   const machine = RENTAL_MODELS.find((m) => m.slug === model)!;
-  const monthly = chosen.price * qty;
-  const options = { deposit: signingCharge(chosen, qty, "deposit"), advance: signingCharge(chosen, qty, "advance") };
-  const charge = options[upfront];
+  const rent = rentFor(chosen, machine);
+  const monthly = rent * qty;
+  const allowed = signingOptionsFor(qty);
+  // Dropping below the bulk quantity removes the no-deposit option; fall back to deposit + 1 month.
+  const chosenUpfront: Upfront = allowed.some((o) => o.id === upfront) ? upfront : "deposit";
+  const charge = signingCharge(rent, qty, chosenUpfront);
+  const upfrontOption = signingOption(chosenUpfront);
+  const upfrontText = upfrontOption.deposit ? `refundable deposit + ${upfrontOption.short} of rent` : `${RENTAL_ADVANCE_MONTHS} months' rent in advance`;
   const payNow = charge.total;
-  const summary = `${qty} × Lyra ${machine.name}, ${chosen.capacity}-napkin plan (${rupees(chosen.price)}/month + GST)`;
-  const selection = { plan, model, qty, upfront };
+  const summary = `${qty} × Lyra ${machine.name}, ${chosen.capacity}-napkin plan (${rupees(rent)}/month + GST)`;
+  const selection = { plan, model, qty, upfront: chosenUpfront };
 
   const whatsapp = `https://wa.me/918122378860?text=${encodeURIComponent(
-    `Hi! I'd like to rent ${qty} Lyra ${machine.name} vending machine${qty > 1 ? "s" : ""} on the ${chosen.capacity}-napkin plan (${rupees(chosen.price)}/month + GST).`
+    `Hi! I'd like to rent ${qty} Lyra ${machine.name} vending machine${qty > 1 ? "s" : ""} on the ${chosen.capacity}-napkin plan (${rupees(rent)}/month + GST).`
   )}`;
 
   function readForm() {
@@ -123,7 +134,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
         const succeed = (paymentId: string, status: Done["status"], ref?: string, amount?: number) => {
           if (settled) return;
           settled = true;
-          sendEvent("rental_payment", { transaction_id: ref ?? order.reference, currency: "INR", value: amount ?? payNow, plan: chosen.capacity, model: machine.name, upfront });
+          sendEvent("rental_payment", { transaction_id: ref ?? order.reference, currency: "INR", value: amount ?? payNow, plan: chosen.capacity, model: machine.name, upfront: chosenUpfront });
           setDone({ ref: ref ?? order.reference ?? "", email: d.email, summary, amount: amount ?? payNow, paymentId, status });
           formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
           resolve();
@@ -135,7 +146,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
           amount: order.amount,
           currency: order.currency ?? "INR",
           name: "Lyra Enterprises",
-          description: `Rental ${order.reference} · ${upfront === "deposit" ? "deposit + first month's rent" : `${RENTAL_ADVANCE_MONTHS} months' advance rent`}`,
+          description: `Rental ${order.reference} · ${upfrontText}`,
           image: "https://lyraenterprise.co.in/images/logo.png",
           prefill: { name: d.name, email: d.email, contact: d.phone },
           notes: { reference: order.reference },
@@ -209,7 +220,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
           product: `Rental: ${summary}`,
           message: [
             `Monthly rent: ${rupees(monthly)} + GST (${rupees(rentWithGst(monthly))} incl. GST)`,
-            `Preferred upfront option: ${upfront === "deposit" ? "refundable deposit + first month's rent" : `${RENTAL_ADVANCE_MONTHS} months' rent in advance`} = ${rupees(payNow)} incl. GST`,
+            `Preferred upfront option: ${upfrontText} = ${rupees(payNow)} incl. GST`,
             [d.city, d.state].filter(Boolean).length ? `Site: ${[d.city, d.state].filter(Boolean).join(", ")}` : "",
             d.notes,
           ]
@@ -301,7 +312,26 @@ export default function RentalCheckout({ states }: { states: string[] }) {
       {/* ── Selection + amount ── */}
       <div>
         <fieldset>
-          <legend className="field-label">1. Choose a plan</legend>
+          <legend className="field-label">1. Choose a machine</legend>
+          <div className="grid grid-cols-3 gap-2">
+            {RENTAL_MODELS.map((m) => (
+              <label
+                key={m.slug}
+                className={`cursor-pointer rounded-2xl border px-3 py-3 text-center transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 ${
+                  model === m.slug ? "border-primary-500 bg-brand-soft" : "border-line hover:border-line-strong"
+                }`}
+              >
+                <input type="radio" name="model" value={m.slug} checked={model === m.slug} onChange={() => setModel(m.slug)} className="sr-only" />
+                <span className="block text-sm font-semibold text-ink">{m.name}</span>
+                <span className="block text-[11px] text-muted">{m.tech}</span>
+                <span className="mt-1 block text-[11px] font-medium text-ink tabular">from {rupees(RENTAL_PLANS[0].prices[m.tier])}/mo</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="mt-6">
+          <legend className="field-label">2. Choose a capacity</legend>
           <div className="grid gap-2">
             {RENTAL_PLANS.map((p) => (
               <label
@@ -318,27 +348,9 @@ export default function RentalCheckout({ states }: { states: string[] }) {
                   </span>
                 </span>
                 <span className="text-right">
-                  <span className="block font-display text-base font-semibold text-ink tabular">{rupees(p.price)}</span>
+                  <span className="block font-display text-base font-semibold text-ink tabular">{rupees(rentFor(p, machine))}</span>
                   <span className="block text-[11px] text-muted">/month + GST</span>
                 </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <fieldset className="mt-6">
-          <legend className="field-label">2. Choose a machine</legend>
-          <div className="grid grid-cols-3 gap-2">
-            {RENTAL_MODELS.map((m) => (
-              <label
-                key={m.slug}
-                className={`cursor-pointer rounded-2xl border px-3 py-3 text-center transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 ${
-                  model === m.slug ? "border-primary-500 bg-brand-soft" : "border-line hover:border-line-strong"
-                }`}
-              >
-                <input type="radio" name="model" value={m.slug} checked={model === m.slug} onChange={() => setModel(m.slug)} className="sr-only" />
-                <span className="block text-sm font-semibold text-ink">{m.name}</span>
-                <span className="block text-[11px] text-muted">{m.tech}</span>
               </label>
             ))}
           </div>
@@ -362,25 +374,34 @@ export default function RentalCheckout({ states }: { states: string[] }) {
         <fieldset className="mt-6">
           <legend className="field-label">3. Pay at signing (choose one)</legend>
           <div className="grid gap-2 sm:grid-cols-2">
-            {(
-              [
-                ["deposit", "Deposit + 1st month", `${rupees(options.deposit.base)} + GST`, `${rupees(RENTAL_DEPOSIT)} refundable deposit + month 1 rent, per machine`],
-                ["advance", `${RENTAL_ADVANCE_MONTHS} months in advance`, `${rupees(options.advance.base)} + GST`, `First ${RENTAL_ADVANCE_MONTHS} months of rent, no deposit`],
-              ] as const
-            ).map(([id, label, amount, note]) => (
+            {allowed.map((o) => (
               <label
-                key={id}
+                key={o.id}
                 className={`cursor-pointer rounded-2xl border px-4 py-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 ${
-                  upfront === id ? "border-primary-500 bg-brand-soft" : "border-line hover:border-line-strong"
+                  chosenUpfront === o.id ? "border-primary-500 bg-brand-soft" : "border-line hover:border-line-strong"
                 }`}
               >
-                <input type="radio" name="upfront" value={id} checked={upfront === id} onChange={() => setUpfront(id)} className="sr-only" />
-                <span className="block text-sm font-semibold text-ink">{label}</span>
-                <span className="block font-display text-lg font-semibold text-ink tabular">{amount}</span>
-                <span className="block text-[11.5px] leading-snug text-muted">{note}</span>
+                <input type="radio" name="upfront" value={o.id} checked={chosenUpfront === o.id} onChange={() => setUpfront(o.id)} className="sr-only" />
+                <span className="flex items-center justify-between gap-2 text-sm font-semibold text-ink">
+                  {o.label}
+                  {o.discountPct > 0 && (
+                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300">SAVE {o.discountPct}%</span>
+                  )}
+                </span>
+                <span className="block font-display text-lg font-semibold text-ink tabular">{rupees(signingCharge(rent, qty, o.id).base)} + GST</span>
+                <span className="block text-[11.5px] leading-snug text-muted">
+                  {o.deposit
+                    ? `${rupees(RENTAL_DEPOSIT)} refundable deposit + ${o.short} of rent${o.discountPct ? `, ${o.discountPct}% off rent` : ""}`
+                    : `First ${RENTAL_ADVANCE_MONTHS} months of rent, no deposit`}
+                </span>
               </label>
             ))}
           </div>
+          {qty < RENTAL_ADVANCE_MIN_QTY && (
+            <p className="mt-2 text-[11.5px] text-muted">
+              Booking {RENTAL_ADVANCE_MIN_QTY} or more machines? You can pay {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance instead of the deposit.
+            </p>
+          )}
         </fieldset>
 
         <dl className="mt-6 space-y-2 rounded-2xl border border-line p-4 text-sm">
@@ -393,7 +414,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
           {charge.lines.map((l) => (
             <div key={l.label} className="flex justify-between gap-4 text-body">
               <dt>{l.label}</dt>
-              <dd className="flex-none tabular">{rupees(l.amount)}</dd>
+              <dd className="flex-none tabular">{l.amount < 0 ? `−${rupees(-l.amount)}` : rupees(l.amount)}</dd>
             </div>
           ))}
           <div className="flex justify-between text-body">
@@ -405,9 +426,8 @@ export default function RentalCheckout({ states }: { states: string[] }) {
             <dd className="font-display text-2xl font-semibold text-ink tabular">{rupees(payNow)}</dd>
           </div>
           <p className="text-xs text-muted">
-            {upfront === "deposit"
-              ? `Rent starts from month 1. Month 2 onwards is billed monthly; the deposit is refunded at the end of the agreement.`
-              : `Covers months 1 to ${RENTAL_ADVANCE_MONTHS}. Month ${RENTAL_ADVANCE_MONTHS + 1} onwards is billed monthly.`}
+            {`Rent starts from month 1. This covers ${charge.months === 1 ? "month 1" : `months 1 to ${charge.months}`}; from month ${charge.months + 1}, recharge monthly, quarterly or yearly.`}
+            {upfrontOption.deposit ? " The deposit is refunded at the end of the agreement." : ""}
           </p>
         </dl>
       </div>

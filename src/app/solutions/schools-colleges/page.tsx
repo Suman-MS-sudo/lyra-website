@@ -63,7 +63,7 @@ const faqSchema = {
       name: "Can a school or college rent a sanitary napkin vending machine?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Schools and colleges can rent a Lyra Solo WiFi, Solo Ethernet or Solo RFID (works with student ID cards) on Lyra's all-inclusive plan, so there is no purchase budget or maintenance to arrange, for ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins) per month plus GST. Lyra installs, services, repairs, replaces parts, monitors the machine online and supplies the napkins; staff only refill it. See lyraenterprise.co.in/sanitary-napkin-vending-machine-on-rent.",
+        text: "Yes. Schools and colleges can rent a Lyra Solo WiFi, Solo Ethernet or Solo RFID (works with student ID cards) on Lyra's all-inclusive plan, so there is no purchase budget or maintenance to arrange. Monthly rent plus 18% GST: RFID machines ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Lyra installs, services, repairs, replaces parts, monitors the machine online and supplies the napkins; staff only refill it. See lyraenterprise.co.in/sanitary-napkin-vending-machine-on-rent.",
       },
     },
     {

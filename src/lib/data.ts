@@ -942,19 +942,24 @@ export const products: Product[] = [
     description:
       "Lyra XL sanitary napkin — 280 mm regular-flow pad, individually wrapped, compatible with all Lyra vending machines.",
     longDescription:
-      "Lyra XL sanitary napkins are manufactured to strict hygiene standards and are designed for compatibility with all Lyra vending machines. The 280 mm pad offers dependable regular-flow protection with a soft, breathable top sheet and leak-proof base. Individually wrapped for hygiene and affordable for every user. Ideal for schools, hostels, offices and public facilities where Lyra vending machines are installed.",
+      "Lyra XL sanitary napkins are made for Lyra by Eternis Hygiene Products, Pune, a WHO-GMP certified manufacturer, and are designed for compatibility with all Lyra vending machines. The 280 mm pad offers dependable regular-flow protection with a soft, breathable top sheet and leak-proof base. Individually wrapped for hygiene and affordable for every user. Ideal for schools, hostels, offices and public facilities where Lyra vending machines are installed.",
     features: [
       "280 mm length",
-      "Regular-flow protection",
-      "Soft breathable top sheet",
+      "Ultra-thin tri-fold pad with wings",
+      "Super-absorbent gel core, 80 ml absorbency",
+      "Soft dry-net top sheet, skin-friendly pH 7–8.5",
       "Leak-proof base layer",
       "Individually wrapped",
       "Compatible with all Lyra vending machines",
       "Bulk supply for institutions",
     ],
     specs: [
-      { label: "Length", value: "280 mm" },
-      { label: "Type", value: "Regular flow" },
+      { label: "Length", value: "280 mm (285 ± 5 mm)" },
+      { label: "Width (with wings)", value: "155 mm" },
+      { label: "Absorbency", value: "80 ml" },
+      { label: "Type", value: "Ultra-thin, tri-fold, with wings" },
+      { label: "pH", value: "7 to 8.5" },
+      { label: "Manufacturer", value: "Eternis Hygiene Products, Pune (WHO-GMP)" },
       { label: "Wrapping", value: "Individual hygienic wrap" },
       { label: "Model Code", value: "Lyra/SN/XL" },
     ],
@@ -981,7 +986,7 @@ export const products: Product[] = [
     ],
     metaTitle: "Bulk Sanitary Pads for Vending Machines 280mm | Lyra",
     metaDescription:
-      "Bulk Lyra XL sanitary napkins (280 mm) for vending machines: soft, leak-proof, individually wrapped. Institutional supply from our Chennai factory.",
+      "Bulk Lyra XL sanitary napkins (280 mm) for vending machines: ultra-thin with wings, 80 ml absorbency, individually wrapped. Made by a WHO-GMP certified manufacturer.",
   },
   {
     slug: "xxl-sanitary-napkin",
@@ -996,19 +1001,24 @@ export const products: Product[] = [
     description:
       "Lyra XXL sanitary napkin — 320 mm heavy-flow/overnight pad, individually wrapped, compatible with all Lyra vending machines.",
     longDescription:
-      "Lyra XXL sanitary napkins offer extra-length 320 mm coverage for heavy flow and overnight use. The wider, longer design with reinforced leak guards provides all-round protection. Soft breathable top sheet keeps users comfortable during extended wear. Individually wrapped for hygiene. Compatible with all Lyra vending machines. Ideal for hospitals, women's hostels and any facility where complete overnight protection is needed.",
+      "Lyra XXL sanitary napkins offer extra-length 320 mm coverage for heavy flow and overnight use. The wider, longer ultra-thin design with wings and a 100 ml+ super-absorbent core provides all-round protection. They are made for Lyra by Eternis Hygiene Products, Pune, a WHO-GMP certified manufacturer. Soft breathable top sheet keeps users comfortable during extended wear. Individually wrapped for hygiene. Compatible with all Lyra vending machines. Ideal for hospitals, women's hostels and any facility where complete overnight protection is needed.",
     features: [
       "320 mm length",
       "Heavy-flow / overnight protection",
-      "Reinforced leak guards",
-      "Soft breathable top sheet",
+      "Ultra-thin tri-fold pad with wings",
+      "Super-absorbent gel core, 100 ml+ absorbency",
+      "Soft dry-net top sheet, skin-friendly pH 7–8.5",
       "Individually wrapped",
       "Compatible with all Lyra vending machines",
       "Bulk supply for institutions",
     ],
     specs: [
-      { label: "Length", value: "320 mm" },
-      { label: "Type", value: "Heavy flow / overnight" },
+      { label: "Length", value: "320 mm (± 5 mm)" },
+      { label: "Width (with wings)", value: "165 mm" },
+      { label: "Absorbency", value: "100 ml+" },
+      { label: "Type", value: "Heavy flow / overnight; ultra-thin, tri-fold, with wings" },
+      { label: "pH", value: "7 to 8.5" },
+      { label: "Manufacturer", value: "Eternis Hygiene Products, Pune (WHO-GMP)" },
       { label: "Wrapping", value: "Individual hygienic wrap" },
       { label: "Model Code", value: "Lyra/SN/XXL" },
     ],
@@ -1035,7 +1045,7 @@ export const products: Product[] = [
     ],
     metaTitle: "Bulk XXL Heavy Flow Sanitary Napkins 320mm | Lyra",
     metaDescription:
-      "Bulk Lyra XXL sanitary napkins (320 mm): overnight protection, reinforced leak guards, individually wrapped. Institutional supply from Chennai.",
+      "Bulk Lyra XXL sanitary napkins (320 mm): overnight protection, 100 ml+ absorbency, ultra-thin with wings. Made by a WHO-GMP certified manufacturer.",
   },
 ];
 
@@ -2182,15 +2192,15 @@ export const blogPosts = [
     slug: "sanitary-napkin-vending-machine-rental-guide",
     title: "Sanitary Napkin Vending Machine on Rent in India: Cost, What's Included and How It Works",
     excerpt:
-      "Renting a napkin vending machine: monthly rent from ₹999 + GST, what an all-inclusive rental covers, signing costs, rent vs buy and contract terms.",
+      "Renting a napkin vending machine: monthly rent from ₹999 (RFID) or ₹1,249 (IoT) + GST, what an all-inclusive rental covers, signing costs, rent vs buy and contract terms.",
     date: "2026-10-27",
     // Last change to the article's copy or facts (sitemap, RSS and Article schema).
-    modified: "2026-10-27",
+    modified: "2026-11-26",
     readTime: "8 min read",
     category: "Rental",
     metaTitle: "Sanitary Napkin Vending Machine on Rent: 2026 Guide & Cost",
     metaDescription:
-      "Renting a sanitary napkin vending machine in India: monthly rent from ₹999 + GST, what an all-inclusive rental covers, signing costs, rent vs buy and contract terms.",
+      "Renting a sanitary napkin vending machine in India: monthly rent from ₹999 (RFID) or ₹1,249 (IoT) + GST, what an all-inclusive rental covers, signing costs, rent vs buy and contract terms.",
     keywords: [
       "sanitary napkin vending machine on rent",
       "sanitary napkin vending machine rental cost india",
