@@ -372,8 +372,9 @@ export default function RentalCheckout({ states }: { states: string[] }) {
         </div>
 
         <fieldset className="mt-6">
-          <legend className="field-label">3. Pay at signing (choose one)</legend>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <legend className="field-label">3. Rent to pay upfront</legend>
+          <p className="-mt-1 mb-2.5 text-xs text-muted">Every option includes the {rupees(RENTAL_DEPOSIT)} refundable deposit, except the no-deposit option for {RENTAL_ADVANCE_MIN_QTY}+ machines.</p>
+          <div className={`grid gap-2 ${allowed.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {allowed.map((o) => (
               <label
                 key={o.id}
@@ -382,17 +383,13 @@ export default function RentalCheckout({ states }: { states: string[] }) {
                 }`}
               >
                 <input type="radio" name="upfront" value={o.id} checked={chosenUpfront === o.id} onChange={() => setUpfront(o.id)} className="sr-only" />
-                <span className="flex items-center justify-between gap-2 text-sm font-semibold text-ink">
-                  {o.label}
-                  {o.discountPct > 0 && (
-                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10.5px] font-bold text-emerald-700 dark:text-emerald-300">SAVE {o.discountPct}%</span>
-                  )}
-                </span>
-                <span className="block font-display text-lg font-semibold text-ink tabular">{rupees(signingCharge(rent, qty, o.id).base)} + GST</span>
+                <span className="block whitespace-nowrap text-sm font-semibold text-ink">{o.short.replace(/^./, (c) => c.toUpperCase())}</span>
+                <span className="mt-1 block whitespace-nowrap font-display text-xl font-semibold text-ink tabular">{rupees(signingCharge(rent, qty, o.id).total)}</span>
                 <span className="block text-[11.5px] leading-snug text-muted">
-                  {o.deposit
-                    ? `${rupees(RENTAL_DEPOSIT)} refundable deposit + ${o.short} of rent${o.discountPct ? `, ${o.discountPct}% off rent` : ""}`
-                    : `First ${RENTAL_ADVANCE_MONTHS} months of rent, no deposit`}
+                  {o.deposit ? "incl. deposit & GST" : "incl. GST"}
+                </span>
+                <span className={`mt-1.5 block text-[11.5px] font-bold ${o.discountPct ? "text-emerald-700 dark:text-emerald-300" : "text-muted"}`}>
+                  {o.discountPct ? `Save ${o.discountPct}% on rent` : "Standard rent"}
                 </span>
               </label>
             ))}

@@ -9,6 +9,8 @@ import Section from "@/components/page/Section";
 import FaqList from "@/components/page/FaqList";
 import { CtaBand } from "@/components/page/Blocks";
 import RentalPlanCards from "@/components/rental/RentalPlanCards";
+import RentalRechargeTable from "@/components/rental/RentalRechargeTable";
+import { RentalTierProvider } from "@/components/rental/RentalTier";
 import RentalCheckout from "@/components/rental/RentalCheckout";
 import { SITE, cities, formatINR, getProductBySlug, type Product } from "@/lib/data";
 import RentalIncluded from "@/components/rental/RentalIncluded";
@@ -292,6 +294,7 @@ export default function RentalPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <PageNavbar />
       <main className="bg-canvas">
+        <RentalTierProvider>
         <PageHero
           crumbs={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Rental plans" }]}
           eyebrow={`New · ${RENTAL_BUNDLE_NAME}`}
@@ -304,9 +307,8 @@ export default function RentalPage() {
             <>
               <p>
                 A complete, all-inclusive bundle: Lyra supplies, installs, services, repairs and monitors an IoT WiFi, IoT Ethernet or RFID sanitary napkin
-                vending machine, and supplies the napkins. <strong className="text-ink">Your only job is refilling it.</strong> One fixed monthly rent per machine:{" "}
-                <strong className="text-ink">RFID {tierPrices("rfid")}</strong>, or <strong className="text-ink">IoT WiFi / Ethernet {tierPrices("iot")}</strong>{" "}
-                for 25, 50 or 100 napkins, + GST.
+                vending machine, and supplies the napkins. <strong className="text-ink">Your only job is refilling it.</strong> One fixed monthly rent per machine, from{" "}
+                <strong className="text-ink">{rupees(RENTAL_FROM)}</strong> for RFID or <strong className="text-ink">{rupees(RENTAL_IOT_FROM)}</strong> for IoT WiFi / Ethernet, + GST.
               </p>
             </>
           }
@@ -324,24 +326,24 @@ export default function RentalPage() {
           aside={
             <div className="spotlight relative mx-auto w-full max-w-md rounded-[28px] border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm sm:p-7">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">Monthly rent per machine, ex-GST</p>
-              <div className="mt-4 grid grid-cols-[1fr_auto_auto] items-center gap-x-4 px-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
+              <div className="mt-4 grid grid-cols-[1fr_4.5rem_4.5rem] sm:grid-cols-[1fr_5.5rem_5.5rem] items-center gap-x-3 px-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">
                 <span>Capacity</span>
-                <span className="w-16 text-right">RFID</span>
-                <span className="w-16 text-right">IoT</span>
+                <span className="text-right">RFID</span>
+                <span className="text-right">IoT</span>
               </div>
               <ul className="mt-2 space-y-2.5">
                 {RENTAL_PLANS.map((p) => (
-                  <li key={p.id} className={`grid grid-cols-[1fr_auto_auto] items-center gap-x-4 rounded-2xl border px-4 py-3 ${p.popular ? "border-primary-500/60 bg-primary-500/10" : "border-line"}`}>
+                  <li key={p.id} className={`grid grid-cols-[1fr_4.5rem_4.5rem] sm:grid-cols-[1fr_5.5rem_5.5rem] items-center gap-x-3 rounded-2xl border px-4 py-3 ${p.popular ? "border-primary-500/60 bg-primary-500/10" : "border-line"}`}>
                     <span>
                       <span className="block font-display text-[15px] font-semibold text-ink">{p.capacity} napkins</span>
                       <span className="block text-xs text-muted">{p.name} plan</span>
                     </span>
-                    <span className="w-16 text-right font-display text-lg font-semibold text-ink tabular">{rupees(p.prices.rfid)}</span>
-                    <span className="w-16 text-right font-display text-lg font-semibold text-ink tabular">{rupees(p.prices.iot)}</span>
+                    <span className="whitespace-nowrap text-right font-display text-lg font-semibold text-ink tabular">{rupees(p.prices.rfid)}</span>
+                    <span className="whitespace-nowrap text-right font-display text-lg font-semibold text-ink tabular">{rupees(p.prices.iot)}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 px-4 text-[11px] text-muted">RFID: Solo RFID · IoT: Solo WiFi or Solo Ethernet</p>
+              <p className="mt-2 px-4 text-[11px] text-muted">Per month + GST · RFID: Solo RFID · IoT: Solo WiFi or Ethernet</p>
               <div className="mt-5 flex items-end justify-center gap-2">
                 {models.map((m) => (
                   <span key={m.slug} className="relative h-28 w-20">
@@ -366,13 +368,10 @@ export default function RentalPage() {
           id="plans"
           tone="subtle"
           kicker="Rental plans"
-          title="Three plans, priced by capacity"
-          lead="Every plan is the same all-inclusive bundle with your choice of an IoT WiFi, IoT Ethernet or RFID machine. Pick the capacity that matches your daily footfall."
+          title="Pick a machine, then a size"
+          lead="Every plan is the same all-inclusive bundle. Choose RFID or IoT, then the capacity that matches your daily footfall."
         >
-          <RentalPlanCards planHref={(p) => `?plan=${p.id}#enquire`} />
-          <p className="mt-6 text-sm text-muted">
-            Prices are per machine per month, ex-GST. GST at 18% is added on the invoice. Updated October 2026.
-          </p>
+          <RentalPlanCards hrefBase="" />
         </Section>
 
         <RentalSummary updated="October 2026" />
@@ -410,27 +409,19 @@ export default function RentalPage() {
               </p>
             </div>
             <div className="rounded-[22px] border border-primary-500/40 bg-brand-soft p-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">Pay at signing (choose one)</p>
-              <p className="mt-3 font-display text-3xl font-semibold text-ink tabular">{rupees(RENTAL_DEPOSIT)} deposit</p>
-              <p className="text-sm font-medium text-ink">refundable, plus your first rent period, + GST</p>
-              <ul className="mt-3 space-y-2 text-sm text-body">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">To start</p>
+              <p className="mt-3 font-display text-3xl font-semibold text-ink tabular">{rupees(RENTAL_DEPOSIT)}</p>
+              <p className="text-sm font-medium text-ink">refundable deposit, plus your first rent:</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
                 {DEPOSIT_OPTIONS.map((o) => (
-                  <li key={o.id} className="flex items-baseline justify-between gap-3 border-t border-line pt-2">
-                    <span className="font-semibold text-ink">
-                      + {o.short}
-                      {o.discountPct > 0 && <span className="ml-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">−{o.discountPct}%</span>}
-                    </span>
-                    <span className="text-right text-xs tabular">
-                      RFID from {rupees(signingCharge(p25.prices.rfid, 1, o.id).total)}
-                      <br />
-                      IoT from {rupees(signingCharge(p25.prices.iot, 1, o.id).total)}
-                    </span>
+                  <li key={o.id} className="rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-semibold text-ink">
+                    {o.short}
+                    {o.discountPct > 0 && <span className="ml-1.5 text-emerald-700 dark:text-emerald-300">save {o.discountPct}%</span>}
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 border-t border-line pt-3 text-xs leading-relaxed text-muted">
-                Per machine, incl. GST (25-napkin plan). Rent starts from month 1; after that, recharge monthly, quarterly or yearly. Booking{" "}
-                {RENTAL_ADVANCE_MIN_QTY}+ machines? Pay {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance with no deposit instead.
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                + GST, per machine. Booking {RENTAL_ADVANCE_MIN_QTY}+ machines? Pay {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance instead, with no deposit.
               </p>
             </div>
             <div className="rounded-[22px] border border-line bg-surface p-6">
@@ -458,52 +449,9 @@ export default function RentalPage() {
                 Recharge rent <IconArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <p className="table-hint">Swipe sideways to see every column →</p>
-            <div className="table-scroll mt-6 overflow-x-auto rounded-[22px] border border-line bg-surface">
-              <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="bg-subtle">
-                  <tr>
-                    <th scope="col" className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Plan</th>
-                    {RENTAL_PLANS.map((p) => (
-                      <th key={p.id} scope="col" className="px-5 py-3.5 text-right text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                        {p.capacity} napkins
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                {RENTAL_TIERS.map((t) => (
-                <tbody key={t.id} className="divide-y divide-line border-t border-line text-body">
-                  <tr className="bg-subtle/60">
-                    <th scope="colgroup" colSpan={RENTAL_PLANS.length + 1} className="px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">
-                      {t.label} · {t.machines}
-                    </th>
-                  </tr>
-                  {RECHARGE_PLANS.map((r) => (
-                    <tr key={r.id}>
-                      <th scope="row" className="px-5 py-4 font-semibold text-ink">
-                        {r.label}
-                        {r.discountPct > 0 && (
-                          <span className="ml-2 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">SAVE {r.discountPct}%</span>
-                        )}
-                        <span className="block text-xs font-normal text-muted">{r.months === 1 ? "1 month" : `${r.months} months`}</span>
-                      </th>
-                      {RENTAL_PLANS.map((p) => {
-                        const c = rechargeCharge(p.prices[t.id], r.id);
-                        return (
-                          <td key={p.id} className="px-5 py-4 text-right">
-                            <span className="font-display text-base font-semibold text-ink tabular">{rupees(c.base)}</span>
-                            <span className="block text-xs text-muted">+ GST · {rupees(c.total)}</span>
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-                ))}
-              </table>
-            </div>
+            <RentalRechargeTable />
             <p className="mt-4 max-w-4xl text-sm leading-relaxed text-muted">
-              Prices per machine. Reminders are emailed 7 days and 1 day before rent runs out. The machine keeps working for a {RENTAL_GRACE_DAYS}-day grace period
+              Prices per machine, + GST. Reminders are emailed 7 days and 1 day before rent runs out. The machine keeps working for a {RENTAL_GRACE_DAYS}-day grace period
               after the due date; after that, UPI and RFID vending is paused until rent is recharged. Recharges always continue from the last paid date.
             </p>
           </div>
@@ -662,6 +610,7 @@ export default function RentalPage() {
           body="Every Lyra vending machine is also for sale at published prices, with checkout online and pan-India dispatch."
           primary={{ href: "/products/sanitary-napkin-vending-machines", label: "Shop vending machines" }}
         />
+        </RentalTierProvider>
       </main>
       <PageFooter />
     </>

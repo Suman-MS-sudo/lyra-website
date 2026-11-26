@@ -1,16 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import {
   RENTAL_DEPOSIT,
   RENTAL_MIN_YEARS,
-  RENTAL_MODELS,
   RENTAL_PATH,
   RENTAL_PLANS,
-  RENTAL_TIERS,
   rentWithGst,
   rupees,
-  type RentalPlan,
+  signingCharge,
+  signingOption,
 } from "@/lib/rental";
 import { IconArrowRight, IconCheck } from "@/components/store/icons";
+import { TIER_MODEL, TierToggle, useRentalTier } from "@/components/rental/RentalTier";
 
 /** Ten-cell meter that fills with the plan's napkin capacity (100 = full). */
 function CapacityMeter({ capacity }: { capacity: number }) {
@@ -29,90 +31,84 @@ function CapacityMeter({ capacity }: { capacity: number }) {
 }
 
 /**
- * The three monthly rental plans as cards. Works on light and dark surfaces (token colours only).
- * `planHref` decides where each card's button goes: the rental page form by default.
+ * The three monthly rental plans as cards, with an RFID / IoT switch so each card shows one price.
+ * `hrefBase` is where the plan buttons go ("" = this page's own booking form).
  */
-export default function RentalPlanCards({
-  planHref = (p: RentalPlan) => `${RENTAL_PATH}?plan=${p.id}#enquire`,
-  headingLevel = "h3",
-}: {
-  planHref?: (p: RentalPlan) => string;
-  headingLevel?: "h2" | "h3";
-}) {
+export default function RentalPlanCards({ hrefBase = RENTAL_PATH, headingLevel = "h3" }: { hrefBase?: string; headingLevel?: "h2" | "h3" }) {
+  const { tier, setTier } = useRentalTier();
   const Heading = headingLevel;
+  const save6 = signingOption("deposit6").discountPct;
+  const save12 = signingOption("deposit12").discountPct;
+
   return (
-    <ul className="m-rail m-rail-wide grid gap-4 md:grid-cols-3 lg:gap-5">
-      {RENTAL_PLANS.map((p) => (
-        <li
-          key={p.id}
-          className={`spotlight relative flex flex-col rounded-[24px] border p-6 sm:p-7 ${
-            p.popular
-              ? "border-primary-500/60 bg-surface shadow-[0_30px_70px_-30px_rgb(var(--brand)/0.55)]"
-              : "border-line bg-surface"
-          }`}
-        >
-          {p.popular && (
-            <span className="absolute -top-3 left-6 rounded-full bg-primary-600 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
-              Most chosen
-            </span>
-          )}
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{p.name} plan</p>
-              <Heading className="mt-2 font-display text-[1.35rem] font-semibold leading-tight tracking-tight text-ink">
-                {p.capacity}-napkin capacity
-              </Heading>
-            </div>
-            <CapacityMeter capacity={p.capacity} />
-          </div>
+    <div>
+      <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <TierToggle tier={tier} setTier={setTier} />
+        <p className="text-sm text-muted">Prices update for the machine you choose.</p>
+      </div>
 
-          <dl className="mt-6 grid grid-cols-2 gap-2">
-            {RENTAL_TIERS.map((t) => (
-              <div key={t.id} className={`rounded-2xl border px-3.5 py-3 ${t.id === "iot" ? "border-primary-500/40 bg-brand-soft" : "border-line bg-subtle"}`}>
-                <dt className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted">{t.label}</dt>
-                <dd className="mt-1">
-                  <span className="font-display text-[1.7rem] font-semibold leading-none tracking-[-0.03em] text-ink tabular">{rupees(p.prices[t.id])}</span>
-                  <span className="text-[12px] font-medium text-muted"> /mo</span>
-                  <span className="mt-1 block text-[11px] text-muted tabular">{rupees(rentWithGst(p.prices[t.id]))} with GST</span>
-                </dd>
+      <ul className="m-rail m-rail-wide grid gap-4 md:grid-cols-3 lg:gap-5">
+        {RENTAL_PLANS.map((p) => {
+          const rent = p.prices[tier];
+          const today = signingCharge(rent, 1, "deposit").total;
+          return (
+            <li
+              key={p.id}
+              className={`spotlight relative flex flex-col rounded-[24px] border p-6 sm:p-7 ${
+                p.popular ? "border-primary-500/60 bg-surface shadow-[0_30px_70px_-30px_rgb(var(--brand)/0.55)]" : "border-line bg-surface"
+              }`}
+            >
+              {p.popular && (
+                <span className="absolute -top-3 left-6 rounded-full bg-primary-600 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                  Most chosen
+                </span>
+              )}
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{p.name} plan</p>
+                  <Heading className="mt-2 font-display text-[1.35rem] font-semibold leading-tight tracking-tight text-ink">{p.capacity} napkins</Heading>
+                </div>
+                <CapacityMeter capacity={p.capacity} />
               </div>
-            ))}
-          </dl>
-          <p className="mt-2 text-[12px] text-muted">Per machine, + 18% GST. RFID: Solo RFID · IoT: Solo WiFi or Solo Ethernet.</p>
 
-          <p className="mt-5 border-t border-line pt-5 text-[14px] leading-relaxed text-body">
-            <span className="font-semibold text-ink">Ideal for:</span> {p.idealFor}
-          </p>
-          <ul className="mt-4 space-y-2 text-[13.5px] text-body">
-            <li className="flex items-start gap-2.5">
-              <IconCheck className="mt-0.5 h-4 w-4 flex-none text-brand" strokeWidth={2.2} />
-              Holds {p.capacity} napkins per fill
-            </li>
-            <li className="flex items-start gap-2.5">
-              <IconCheck className="mt-0.5 h-4 w-4 flex-none text-brand" strokeWidth={2.2} />
-              Choice of {RENTAL_MODELS.map((m) => m.tech.replace("IoT · ", "IoT ")).join(", ").replace(/, ([^,]*)$/, " or $1")} machine
-            </li>
-            <li className="flex items-start gap-2.5">
-              <IconCheck className="mt-0.5 h-4 w-4 flex-none text-brand" strokeWidth={2.2} />
-              All-inclusive: installation, service, repairs and parts
-            </li>
-            <li className="flex items-start gap-2.5">
-              <IconCheck className="mt-0.5 h-4 w-4 flex-none text-brand" strokeWidth={2.2} />
-              Monitoring and alerts; you only refill napkins
-            </li>
-          </ul>
-          <p className="mt-4 text-[12px] leading-relaxed text-muted">
-            {RENTAL_MIN_YEARS}-year agreement · at signing: {rupees(RENTAL_DEPOSIT)} refundable deposit + 1, 6 or 12 months&apos; rent (+ GST) · napkins bought from Lyra
-          </p>
+              <p className="mt-6 flex items-baseline gap-1.5 whitespace-nowrap">
+                <span className="font-display text-[2.6rem] font-semibold leading-none tracking-[-0.03em] text-ink tabular">{rupees(rent)}</span>
+                <span className="text-sm font-medium text-muted">/ month</span>
+              </p>
+              <p className="mt-1.5 text-[12.5px] text-muted tabular">+ GST · {rupees(rentWithGst(rent))} per month with GST</p>
 
-          <Link
-            href={planHref(p)}
-            className={`btn mt-7 h-12 w-full ${p.popular ? "btn-primary" : "btn-secondary"}`}
-          >
-            Book the {p.capacity}-napkin plan <IconArrowRight className="h-4 w-4" />
-          </Link>
-        </li>
-      ))}
-    </ul>
+              <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-subtle px-4 py-3">
+                <span className="text-[13px] leading-tight text-body">
+                  <span className="block font-semibold text-ink">Pay today</span>
+                  Deposit + 1st month, with GST
+                </span>
+                <span className="whitespace-nowrap font-display text-lg font-semibold text-ink tabular">{rupees(today)}</span>
+              </div>
+
+              <p className="mt-5 text-[14px] leading-relaxed text-body">
+                <span className="font-semibold text-ink">Ideal for:</span> {p.idealFor}
+              </p>
+              <ul className="mb-7 mt-4 space-y-2 text-[13.5px] text-body">
+                {["Installation, servicing, repairs and parts", "Live monitoring and low-stock alerts", "You only refill napkins"].map((t) => (
+                  <li key={t} className="flex items-start gap-2.5">
+                    <IconCheck className="mt-0.5 h-4 w-4 flex-none text-brand" strokeWidth={2.2} />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+
+              <Link href={`${hrefBase}?plan=${p.id}&model=${TIER_MODEL[tier]}#enquire`} className={`btn mt-auto h-12 w-full ${p.popular ? "btn-primary" : "btn-secondary"}`}>
+                Choose {p.capacity} napkins <IconArrowRight className="h-4 w-4" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+
+      <p className="mt-6 text-sm leading-relaxed text-muted">
+        Per machine, ex-GST. {RENTAL_MIN_YEARS}-year agreement; the {rupees(RENTAL_DEPOSIT)} deposit is refunded at the end. Pay 6 months upfront to save{" "}
+        {save6}% or a year to save {save12}%. Napkin refills are bought from Lyra.
+      </p>
+    </div>
   );
 }
