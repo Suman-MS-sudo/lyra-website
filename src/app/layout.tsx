@@ -1,5 +1,5 @@
 ﻿import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -14,17 +14,22 @@ import PointerSpotlight from "@/components/store/PointerSpotlight";
 import { themeInitScript } from "@/lib/theme";
 import { getCatalog } from "@/lib/catalog";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Self-hosted (Latin subset, variable weight) so builds never depend on fetching Google Fonts:
+// a bad Google response once failed the Vercel build inside next/font/google.
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
   variable: "--font-inter",
   display: "swap",
+  weight: "100 900",
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
-const sora = Sora({
-  subsets: ["latin"],
+const sora = localFont({
+  src: "./fonts/sora-latin-var.woff2",
   variable: "--font-display",
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: "500 700",
+  fallback: ["system-ui", "Arial", "sans-serif"],
 });
 
 const SITE_URL = "https://lyraenterprise.co.in";
