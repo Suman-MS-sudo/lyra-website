@@ -232,7 +232,10 @@ const schema = {
         itemListElement: RENTAL_PLANS.flatMap((p) => RENTAL_TIERS.map((t) => ({ p, t }))).map(({ p, t }) => ({
           "@type": "Offer",
           name: `${p.capacity}-napkin ${t.label} rental plan`,
-          description: `${p.name} plan: ${t.machines} sanitary napkin vending machine holding ${p.capacity} napkins per fill. ${RENTAL_TERMS_TEXT}`,
+          description: `${p.name} plan: ${t.machines} sanitary napkin vending machine (${models
+            .filter((m) => m.tier === t.id)
+            .map((m) => m.product.fullName)
+            .join(" or ")}) holding ${p.capacity} napkins per fill. ${RENTAL_TERMS_TEXT}`,
           eligibleDuration: { "@type": "QuantitativeValue", minValue: RENTAL_MIN_YEARS * 12, unitCode: "MON" },
           url: `${URL}?plan=${p.id}`,
           price: p.prices[t.id],
@@ -248,14 +251,12 @@ const schema = {
             unitText: "month",
             referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
           },
-          // Reference the product nodes (defined with full offers on /products) instead of
-          // declaring bare Product objects here: a Product with no offers/review/rating is
-          // flagged invalid by Search Console's product-snippet report.
-          itemOffered: models.filter((m) => m.tier === t.id).map((m) => ({
-            "@id": `${SITE.url}/products/${m.slug}#product`,
-            name: m.product.fullName,
-            url: `${SITE.url}/products/${m.slug}`,
-          })),
+          // What is rented is this page's Service (machine + installation + servicing + napkin
+          // supply), referenced by @id so it resolves to a typed node in this graph. Do NOT put
+          // machine models here: untyped nodes (even @id links to /products) are inferred as
+          // Product by Google and flagged "offers, review or aggregateRating should be specified".
+          // The models are named in the description; their Product markup lives on /products.
+          itemOffered: { "@id": `${URL}#service` },
         })),
       },
     },
