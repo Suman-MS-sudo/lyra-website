@@ -3,7 +3,7 @@
  * so the total a buyer sees is exactly the total Razorpay is asked to collect.
  *
  * Prices are ex-GST pricelist MRP. Machines and incinerators carry 18% GST;
- * sanitary napkins are GST-exempt in India. Freight is billed separately by pincode.
+ * sanitary napkins are GST-exempt in India. Delivery is free across India.
  */
 
 export const GST_RATE = 0.18;

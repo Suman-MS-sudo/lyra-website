@@ -101,7 +101,7 @@ const faqs: Faq[] = [
   },
   {
     q: "What is the cheapest sanitary napkin vending machine from Lyra?",
-    a: "The Push Button at ₹12,000 is the lowest-cost model. The cheapest paid-vend model is the Solo Coin at ₹13,500. Prices exclude 18% GST and freight.",
+    a: "The Push Button at ₹12,000 is the lowest-cost model. The cheapest paid-vend model is the Solo Coin at ₹13,500. Prices exclude 18% GST; delivery is free across India.",
   },
 ];
 

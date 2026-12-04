@@ -117,7 +117,7 @@ export default function VendingMachinesPage() {
           title={<>Sanitary Napkin <span className="text-gradient">Vending Machines</span></>}
           lead={
             <p>
-              8 models to match every budget and facility — from ₹12,000 push-button dispensers to touchless wave-sensor units and IoT-enabled smart machines with UPI payments and cloud analytics. Manufactured in Chennai, delivered across India. Prices exclude 18% GST; freight additional.
+              8 models to match every budget and facility — from ₹12,000 push-button dispensers to touchless wave-sensor units and IoT-enabled smart machines with UPI payments and cloud analytics. Manufactured in Chennai, delivered across India. Prices exclude 18% GST; delivery is free.
             </p>
           }
           points={["1-Year Warranty", "Pan-India Delivery", "Free Installation Support"]}

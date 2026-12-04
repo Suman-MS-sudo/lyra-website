@@ -56,7 +56,7 @@ function extraAttributes(p: Product): string {
     lines.push(`      <g:custom_label_2>${esc(p.compare.payment.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""))}</g:custom_label_2>`);
   }
   lines.push(`      <g:custom_label_3>${p.popular ? "bestseller" : "standard"}</g:custom_label_3>`);
-  // Dispatch time promised on the product pages ("ships in 1-3 days").
+  // Dispatch time promised on the product pages and the shipping policy.
   lines.push(`      <g:min_handling_time>${HANDLING_DAYS.min}</g:min_handling_time>`, `      <g:max_handling_time>${HANDLING_DAYS.max}</g:max_handling_time>`);
   return lines.join("\n");
 }
@@ -70,7 +70,7 @@ function productType(p: Product): string {
 // Bump when feed images are regenerated or added: Merchant Center caches images by URL
 // (including failed fetches, e.g. a 404 while a deploy is still rolling out) and would
 // otherwise keep showing the old picture or none at all.
-const IMAGE_VERSION = "20261112";
+const IMAGE_VERSION = "20261205";
 
 function item(p: Product): string {
   const link = `${SITE.url}/products/${p.slug}`;
@@ -119,7 +119,7 @@ export function GET(): Response {
   <channel>
     <title>Lyra Enterprises — Sanitary Napkin Vending Machines &amp; Incinerators</title>
     <link>${SITE.url}</link>
-    <description>Manufacturer product feed for Google Merchant Center. Prices are ex-works Chennai and exclude GST (18% on machines and incinerators; sanitary napkins are GST-exempt); freight is billed separately.</description>
+    <description>Manufacturer product feed for Google Merchant Center. Prices exclude GST (18% on machines and incinerators; sanitary napkins are GST-exempt). Shipping is free across India.</description>
     <lastBuildDate>${now}</lastBuildDate>
 ${products.map(item).join("\n")}
   </channel>

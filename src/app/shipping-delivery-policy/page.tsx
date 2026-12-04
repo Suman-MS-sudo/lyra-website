@@ -7,7 +7,7 @@ import { SITE } from "@/lib/data";
 const PAGE_URL = `${SITE.url}/shipping-delivery-policy`;
 const PAGE_TITLE = "Shipping and Delivery Policy | Lyra Enterprises";
 const PAGE_DESCRIPTION =
-  "Lyra Enterprises shipping policy for vending machine and incinerator orders: dispatch timelines, transit time, freight charges and delivery across India.";
+  "Lyra Enterprises shipping policy: free delivery on all orders across India, dispatch within 1 to 2 business days and 3 to 7 business days in transit.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -62,8 +62,8 @@ const faqs = [
     a: "Standard orders are dispatched within 1 to 2 business days after order confirmation, with typical transit time of 3 to 7 business days depending on destination.",
   },
   {
-    q: "Is freight included in the product price?",
-    a: "No. Product prices are ex-works Chennai and exclude freight, which is calculated separately based on the delivery destination, order weight and transporter rates at the time of dispatch.",
+    q: "Is shipping included in the product price?",
+    a: "Yes. Shipping is free on all orders delivered anywhere in India. The product price includes delivery, so there are no extra shipping charges.",
   },
 ];
 
@@ -96,7 +96,7 @@ const sections = [
   {
     id: "shipping-charges",
     title: "Shipping Charges",
-    body: "Product prices listed on our website and product pages are ex-works Chennai and exclude freight. Freight is calculated separately based on the delivery destination, order weight/volume and current transporter rates, and is confirmed to you before dispatch as part of your quotation or order confirmation.",
+    body: "Shipping is free on all orders across India. Product prices listed on our website and product pages include delivery to your address, so no shipping charges are added at checkout, in your quotation or on your invoice.",
   },
 ];
 
@@ -108,10 +108,10 @@ export default function ShippingDeliveryPolicyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <StaticInfoPage
         title="Shipping and Delivery Policy"
-        description="This Shipping and Delivery Policy explains dispatch timelines, transit expectations, freight charges and delivery conditions for Lyra Enterprises product orders."
+        description="This Shipping and Delivery Policy explains dispatch timelines, transit expectations, free shipping and delivery conditions for Lyra Enterprises product orders."
         crumbs={[{ label: "Home", href: "/" }, { label: "Shipping and Delivery Policy" }]}
       >
-        <p><strong>Effective date:</strong> September 19, 2026</p>
+        <p><strong>Effective date:</strong> December 5, 2026</p>
 
         <nav aria-label="Table of contents" className="not-prose mb-8 rounded-2xl border border-gray-100 bg-gray-50 p-5">
           <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">On this page</p>

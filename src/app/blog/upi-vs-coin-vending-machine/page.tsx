@@ -76,7 +76,7 @@ const breadcrumbSchema = {
 const faqs: Faq[] = [
   {
     q: "What is the difference between a UPI and a coin sanitary napkin vending machine?",
-    a: "A coin machine such as the Lyra Solo Coin (₹13,500) accepts ₹5 coins and needs no internet. A UPI machine such as the Lyra Solo QR (₹19,500) accepts payment from any UPI app over a SIM connection and has no coin slot. The Solo WiFi (₹24,500) accepts both UPI and coins and adds a live cloud dashboard. Prices are ex-GST, ex-works Chennai.",
+    a: "A coin machine such as the Lyra Solo Coin (₹13,500) accepts ₹5 coins and needs no internet. A UPI machine such as the Lyra Solo QR (₹19,500) accepts payment from any UPI app over a SIM connection and has no coin slot. The Solo WiFi (₹24,500) accepts both UPI and coins and adds a live cloud dashboard. Prices are ex-GST, with free delivery across India.",
   },
   {
     q: "Does a coin-operated napkin vending machine need internet?",

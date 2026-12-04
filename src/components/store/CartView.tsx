@@ -154,8 +154,8 @@ export function OrderSummary({
           <dd className="tabular">{inr(totals.gst)}</dd>
         </div>
         <div className="flex justify-between text-body">
-          <dt>Freight</dt>
-          <dd className="text-right text-muted">By pincode, billed separately</dd>
+          <dt>Delivery</dt>
+          <dd className="text-right text-muted">Free across India</dd>
         </div>
         <div className="flex items-baseline justify-between border-t border-line pt-3.5">
           <dt className="font-semibold text-ink">Total payable now</dt>

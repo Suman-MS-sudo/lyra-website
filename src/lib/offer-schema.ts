@@ -1,21 +1,40 @@
 import { SITE } from "@/lib/data";
 import { HANDLING_DAYS, TRANSIT_DAYS } from "@/lib/delivery";
+import { RETURN_COUNTRIES } from "@/lib/return-countries";
 
 /** How buyers can pay: online through Razorpay, or offline against a purchase order. */
 export const PAYMENT_ACCEPTED = ["UPI", "Credit Card", "Debit Card", "Net Banking", "Wallet", "Bank Transfer", "Cheque", "Cash"];
 
 /**
+ * Return terms, matching /return-policy and Merchant Center: defective or damaged units only,
+ * 10 days from delivery, Lyra pays the return pickup, no restocking fee, no exchanges; a refund
+ * to the original payment method when repair or replacement isn't possible.
+ */
+const returnTerms = {
+  description:
+    "Returns accepted for defective or damaged products only, within 10 days of delivery, with free return pickup. No change-of-mind returns and no exchanges.",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 10,
+  returnMethod: "https://schema.org/ReturnByMail",
+  returnFees: "https://schema.org/FreeReturn",
+  itemDefectReturnFees: "https://schema.org/FreeReturn",
+  refundType: "https://schema.org/FullRefund",
+  itemCondition: ["https://schema.org/NewCondition", "https://schema.org/DamagedCondition"],
+  restockingFee: { "@type": "MonetaryAmount", value: 0, currency: "INR" },
+  merchantReturnLink: `${SITE.url}/return-policy`,
+};
+
+/**
  * Shared schema.org Offer fields (price validity, shipping, returns) so every Product
  * snippet on the site states the same terms as the policy pages and the Merchant Center feed.
- *
- * shippingRate is deliberately left out: freight is quoted by delivery pincode, so a fixed
- * (or zero) rate would be untrue. Google treats it as an optional enhancement.
+ * Delivery is free across India (from 5 December 2026), so shippingRate is 0 INR.
  */
 export const offerPolicies = {
   // Date the current pricelist took effect.
   validFrom: "2026-09-25",
   shippingDetails: {
     "@type": "OfferShippingDetails",
+    shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "INR" },
     shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
     deliveryTime: {
       "@type": "ShippingDeliveryTime",
@@ -23,14 +42,19 @@ export const offerPolicies = {
       transitTime: { "@type": "QuantitativeValue", minValue: TRANSIT_DAYS.min, maxValue: TRANSIT_DAYS.max, unitCode: "DAY" },
     },
   },
-  // Matches /return-policy (and Merchant Center): India, defective or damaged units only, 10 days, free return shipping, no exchanges.
-  hasMerchantReturnPolicy: {
-    "@type": "MerchantReturnPolicy",
-    applicableCountry: "IN",
-    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-    merchantReturnDays: 10,
-    returnMethod: "https://schema.org/ReturnByMail",
-    returnFees: "https://schema.org/FreeReturn",
-    merchantReturnLink: `${SITE.url}/return-policy`,
-  },
+  hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "IN", ...returnTerms },
+};
+
+/**
+ * The store-wide return policy. Google reads it from the Organization (Search Console
+ * "Shipping and returns" / Merchant Center) and from /return-policy.
+ */
+export const orgReturnPolicy = {
+  "@type": "MerchantReturnPolicy",
+  "@id": `${SITE.url}/return-policy#policy`,
+  name: "Lyra Enterprises return policy",
+  url: `${SITE.url}/return-policy`,
+  applicableCountry: RETURN_COUNTRIES.map(([, iso]) => iso),
+  returnPolicyCountry: "IN",
+  ...returnTerms,
 };

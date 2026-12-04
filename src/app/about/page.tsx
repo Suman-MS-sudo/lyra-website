@@ -111,7 +111,7 @@ export default function AboutPage() {
         <p>
           The vending range runs from a simple push-button model for free-issue schemes to coin, multi-coin, RFID-card,
           UPI QR, touchless wave-sensor, WiFi and Ethernet machines with a cloud dashboard. Prices start at
-          ₹12,000 (ex-GST, ex-works Chennai); the full list is on our{" "}
+          ₹12,000 (ex-GST, free delivery across India); the full list is on our{" "}
           <Link href="/sanitary-napkin-vending-machine-price-india">price page</Link>, and the{" "}
           <Link href="/compare-sanitary-napkin-vending-machines">comparison table</Link> shows which model suits which
           facility.

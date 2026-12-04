@@ -150,7 +150,7 @@ export default function BestVendingMachineIndiaPost() {
                 </tbody>
               </table>
             </div>
-            <p className="text-sm text-gray-500">Prices are ex-works Chennai, exclusive of 18% GST. Freight is additional.</p>
+            <p className="text-sm text-gray-500">Prices are exclusive of 18% GST. Delivery is free across India.</p>
 
             <h2 className="text-2xl font-bold text-gray-900">What makes a vending machine genuinely &ldquo;the best&rdquo;</h2>
             <p>Beyond price, the machines that hold up in real institutional use across India share a few traits:</p>

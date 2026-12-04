@@ -187,7 +187,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       : getFaqs(product.slug);
   const isNapkin = product.category === "napkin";
 
-  /* Pricing — pricelist MRP is ex-GST; GST 18% extra, freight additional */
+  /* Pricing — pricelist MRP is ex-GST; GST 18% extra, delivery free across India */
   const priceExGst = product.price;
   const priceGstInc = priceInclGst(priceExGst);
   const priceValidUntil = `${new Date().getFullYear() + 1}-12-31`;
@@ -366,7 +366,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 </div>
                 {!isNapkin && (
                   <p className="mt-1 text-sm text-body">
-                    {formatINR(priceGstInc)} inclusive of GST · freight extra
+                    {formatINR(priceGstInc)} inclusive of GST · free delivery
                   </p>
                 )}
                 {isNapkin && (
@@ -375,7 +375,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   </p>
                 )}
                 <p className="mt-1 text-xs text-muted">
-                  Ex-works Chennai. Price as per current Lyra pricelist and subject to revision.
+                  Includes free delivery across India. Price as per current Lyra pricelist and subject to revision.
                 </p>
 
                 <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-emerald-700">
@@ -383,7 +383,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                   </span>
-                  In stock · Ships in 1–3 days
+                  In stock · Ships in 1–2 days
                 </p>
 
                 <div className="mt-4 grid gap-2.5">
@@ -433,7 +433,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               <ul className="mt-5 grid grid-cols-2 gap-3 text-sm text-body">
                 {[
                   { t: "1-year manufacturer warranty", I: IconShield },
-                  { t: "Pan-India delivery (freight extra)", I: IconTruck },
+                  { t: "Free pan-India delivery", I: IconTruck },
                   { t: "Free installation support", I: IconHeadset },
                   { t: "GST invoice on every order", I: IconReceipt },
                 ].map(({ t, I }) => (
@@ -472,7 +472,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               {isNapkin ? `${formatINR(priceExGst)} / napkin` : formatINR(priceExGst)}
             </p>
             <p className="truncate text-[11px] text-muted">
-              {isNapkin ? "Sold in 100s · freight extra" : `+${Math.round(GST_RATE * 100)}% GST · freight extra`}
+              {isNapkin ? "Sold in 100s · free delivery" : `+${Math.round(GST_RATE * 100)}% GST · free delivery`}
             </p>
           </div>
           <AddToCartButton slug={product.slug} name={product.fullName} price={product.price} variant="compact" qty={isNapkin ? 100 : 1} className="flex-none" />

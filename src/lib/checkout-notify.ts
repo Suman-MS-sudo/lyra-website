@@ -42,7 +42,7 @@ export async function notifyPaidOrder(o: { ref: string; order: RazorpayOrder; pa
         html: customerEmailHtml({
           ref,
           title: "Payment received, order confirmed",
-          intro: `We have received your payment of <strong>${paid}</strong> (Razorpay ID ${esc(paymentId)}). Our team will call you within one working day to confirm the dispatch date and freight to your pincode. Your GST invoice is issued when the order is dispatched.`,
+          intro: `We have received your payment of <strong>${paid}</strong> (Razorpay ID ${esc(paymentId)}). Our team will call you within one working day to confirm the dispatch date. Delivery is free. Your GST invoice is issued when the order is dispatched.`,
           customer,
           lines,
           paid: true,

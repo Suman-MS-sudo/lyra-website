@@ -2,7 +2,7 @@
  * Delivery promise in business days, shared by Product schema, the Merchant Center feed and
  * the Google Customer Reviews opt-in so they cannot disagree. Client-safe (no imports).
  */
-export const HANDLING_DAYS = { min: 1, max: 3 };
+export const HANDLING_DAYS = { min: 1, max: 2 };
 export const TRANSIT_DAYS = { min: 3, max: 7 };
 
 /**

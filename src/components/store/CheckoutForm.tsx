@@ -429,7 +429,7 @@ function Confirmation({ done }: { done: Done }) {
           · Payment <span className="font-mono">{done.paymentId}</span>
         </p>
         <p className="mt-5 text-[15px] leading-relaxed text-body">
-          We received {inr(done.amount)}. Our team will call you within one working day to confirm the dispatch date and freight to your pincode.
+          We received {inr(done.amount)}. Our team will call you within one working day to confirm the dispatch date. Delivery is free.
         </p>
         <p
           aria-live="polite"

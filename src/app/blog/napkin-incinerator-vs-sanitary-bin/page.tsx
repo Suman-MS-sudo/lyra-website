@@ -84,7 +84,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How much does a sanitary napkin incinerator cost?",
-    a: "Lyra incinerators cost ₹13,000 (Micro), ₹16,000 (Mini) and ₹40,000 (Maxi), ex-GST and ex-works Chennai. The only running cost is electricity while a cycle runs.",
+    a: "Lyra incinerators cost ₹13,000 (Micro), ₹16,000 (Mini) and ₹40,000 (Maxi), ex-GST, with free delivery across India. The only running cost is electricity while a cycle runs.",
   },
 ];
 

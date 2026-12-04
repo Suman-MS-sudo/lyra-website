@@ -6,7 +6,7 @@
  */
 
 import { cities, products } from "@/lib/data";
-import { offerPolicies, PAYMENT_ACCEPTED } from "@/lib/offer-schema";
+import { offerPolicies, orgReturnPolicy, PAYMENT_ACCEPTED } from "@/lib/offer-schema";
 import { homeFaqs } from "@/lib/home-faqs";
 import { RENTAL_ANSWER, RENTAL_PATH, RENTAL_PLANS, RENTAL_TIERS } from "@/lib/rental";
 
@@ -142,6 +142,8 @@ const organizationSchema = {
     "Women Health Products",
   ],
   slogan: "Empowering Women's Health Across India",
+  // Store-wide return policy (Google reads it for Search Console "Shipping and returns").
+  hasMerchantReturnPolicy: orgReturnPolicy,
 };
 
 const localBusinessSchema = {

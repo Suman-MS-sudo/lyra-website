@@ -202,7 +202,7 @@ export default function WomensHostelsPage() {
 
         <CtaBand
           title="Equip your hostel or campus"
-          body="Share your headcount and location. We recommend models, quantity and freight."
+          body="Share your headcount and location. We recommend models and quantity, with free delivery."
           primary={{ href: "/contact", label: "Request a quote" }}
         />
       </main>

@@ -49,7 +49,7 @@ const incMax = Math.max(...incPrices);
 const faqs = [
   {
     q: "What is the price range of Lyra sanitary napkin vending machines?",
-    a: `Lyra Enterprises sanitary napkin vending machines range from ${formatINR(vmMin)} for the Push Button model to ${formatINR(vmMax)} for the Solo Ethernet IoT model, ex-works Chennai plus 18% GST and freight.`,
+    a: `Lyra Enterprises sanitary napkin vending machines range from ${formatINR(vmMin)} for the Push Button model to ${formatINR(vmMax)} for the Solo Ethernet IoT model, plus 18% GST, with free delivery across India.`,
   },
   {
     q: "Can I rent a Lyra vending machine instead of buying?",
@@ -57,11 +57,11 @@ const faqs = [
   },
   {
     q: "What is the price range of Lyra sanitary napkin incinerators?",
-    a: `Lyra Enterprises incinerators range from ${formatINR(incMin)} for the Micro model to ${formatINR(incMax)} for the high-capacity Maxi model, ex-works Chennai plus 18% GST and freight.`,
+    a: `Lyra Enterprises incinerators range from ${formatINR(incMin)} for the Micro model to ${formatINR(incMax)} for the high-capacity Maxi model, plus 18% GST, with free delivery across India.`,
   },
   {
     q: "Are all products in stock and ready to ship?",
-    a: "Yes. All Lyra Enterprises vending machines and incinerators are manufactured in-house and typically dispatched within 1–3 business days of order confirmation, with pan-India delivery in 2–7 business days depending on destination.",
+    a: "Yes. All Lyra Enterprises vending machines and incinerators are manufactured in-house and typically dispatched within 1–2 business days of order confirmation, with free pan-India delivery in 3–7 business days depending on destination.",
   },
   {
     q: "Do Lyra products come with a warranty?",

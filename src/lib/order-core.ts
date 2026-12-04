@@ -103,8 +103,8 @@ export function itemsTableHtml(lines: Line[], opts: { paid?: boolean } = {}): st
       </table>
       <p style="font-size:11px;color:#9ca3af;margin:8px 0 0;">${
         opts.paid
-          ? `Freight is billed separately by delivery pincode${hasNapkins ? "; sanitary napkins are GST-exempt" : ""}.`
-          : `Estimate only: freight is extra${hasNapkins ? ", and sanitary napkins are GST-exempt" : ""}. No payment has been taken.`
+          ? `Delivery is free across India${hasNapkins ? "; sanitary napkins are GST-exempt" : ""}.`
+          : `Estimate only: delivery is free${hasNapkins ? ", and sanitary napkins are GST-exempt" : ""}. No payment has been taken.`
       }</p>`;
 }
 

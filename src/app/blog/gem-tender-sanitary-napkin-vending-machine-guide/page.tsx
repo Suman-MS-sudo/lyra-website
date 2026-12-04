@@ -193,7 +193,7 @@ export default function GemGuidePage() {
 
             <h2 className="text-2xl font-bold text-gray-900">Step 4: Budget correctly</h2>
             <p>
-              Compare quotes on the same basis. Lyra prices are ex-GST, with 18% GST and freight extra. Check every quote for GST, freight, installation and warranty so the lowest bid is genuinely the lowest cost. See the full{" "}
+              Compare quotes on the same basis. Lyra prices are ex-GST, with 18% GST extra and free delivery across India. Check every quote for GST, delivery charges, installation and warranty so the lowest bid is genuinely the lowest cost. See the full{" "}
               <Link href="/sanitary-napkin-vending-machine-price-india" className="text-primary-600 font-semibold hover:underline">price list</Link>, and check{" "}
               <Link href="/government-schemes-menstrual-hygiene" className="text-primary-600 font-semibold hover:underline">funding schemes</Link>{" "}
               such as Samagra Shiksha, Swachh Bharat Mission and CSR.

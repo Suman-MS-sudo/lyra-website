@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "Lyra Enterprises' Equipment Rental Agreement for sanitary napkin vending machines: term, rent, deposit, service, damage, termination and dispute resolution.",
   alternates: { canonical: URL },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
 };
 
 export default function RentalAgreementPage() {

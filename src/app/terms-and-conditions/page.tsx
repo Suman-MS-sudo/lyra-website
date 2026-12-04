@@ -55,7 +55,7 @@ const sections = [
   {
     id: "products-and-pricing",
     title: "Products and Pricing",
-    body: "Product prices are published on our website in Indian Rupees, ex-works Chennai, exclusive of 18% GST and freight unless stated otherwise. Freight, installation charges (where applicable) and other charges are communicated separately at the time of quotation. Lyra Enterprises reserves the right to update pricing, product specifications and availability without prior notice; the price confirmed on your accepted quotation applies to your order.",
+    body: "Product prices are published on our website in Indian Rupees, exclusive of 18% GST unless stated otherwise, and include delivery anywhere in India (shipping is free). Installation charges (where applicable) and other charges are communicated separately at the time of quotation. Lyra Enterprises reserves the right to update pricing, product specifications and availability without prior notice; the price confirmed on your accepted quotation applies to your order.",
   },
   {
     id: "order-acceptance",
@@ -99,7 +99,7 @@ export default function TermsPage() {
         description="These Terms and Conditions govern your use of the Lyra Enterprises website and any product orders placed through our enquiry, quotation or direct sales channels."
         crumbs={[{ label: "Home", href: "/" }, { label: "Terms and Conditions" }]}
       >
-        <p><strong>Effective date:</strong> September 19, 2026</p>
+        <p><strong>Effective date:</strong> December 5, 2026</p>
 
         <nav aria-label="Table of contents" className="not-prose mb-8 rounded-2xl border border-gray-100 bg-gray-50 p-5">
           <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">On this page</p>

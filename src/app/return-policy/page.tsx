@@ -4,6 +4,7 @@ import StaticInfoPage from "@/components/StaticInfoPage";
 import ObfuscatedEmail from "@/components/ObfuscatedEmail";
 import { SITE } from "@/lib/data";
 import { RETURN_COUNTRIES } from "@/lib/return-countries";
+import { orgReturnPolicy } from "@/lib/offer-schema";
 
 const URL = `${SITE.url}/return-policy`;
 const TITLE = "Return Policy";
@@ -32,20 +33,7 @@ const schema = {
       datePublished: "2026-10-27",
       dateModified: "2026-10-27",
     },
-    {
-      "@type": "MerchantReturnPolicy",
-      "@id": `${URL}#policy`,
-      name: "Lyra Enterprises return policy",
-      url: URL,
-      applicableCountry: RETURN_COUNTRIES.map(([, iso]) => iso),
-      returnPolicyCountry: "IN",
-      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
-      merchantReturnDays: 10,
-      returnMethod: "https://schema.org/ReturnByMail",
-      returnFees: "https://schema.org/FreeReturn",
-      itemDefectReturnFees: "https://schema.org/FreeReturn",
-      merchantReturnLink: URL,
-    },
+    orgReturnPolicy,
   ],
 };
 
