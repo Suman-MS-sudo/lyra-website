@@ -4,6 +4,8 @@ import PageNavbar from "@/components/PageNavbar";
 import PageFooter from "@/components/PageFooter";
 import Breadcrumb from "@/components/Breadcrumb";
 import { SITE } from "@/lib/data";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+import { pageAlternates } from "@/i18n/locales";
 
 const PAGE_URL = `${SITE.url}/government-schemes-menstrual-hygiene`;
 
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
     "MPLADS sanitary napkin machine",
     "funding for napkin vending machine schools india",
   ],
-  alternates: { canonical: PAGE_URL },
+  alternates: pageAlternates("schemes", "en"),
   openGraph: {
     title: "Government Schemes for Sanitary Pads & Vending Machines in India | Lyra Enterprises",
     description:
@@ -241,6 +243,9 @@ export default function GovernmentSchemesPage() {
         {/* Hero */}
         <section className="bg-[#f6f8fc] py-14 sm:py-20">
           <div className="lyra-container max-w-5xl">
+            <div className="mb-5">
+              <LanguageSwitcher page="schemes" current="en" />
+            </div>
             <Breadcrumb
               crumbs={[
                 { label: "Home", href: "/" },

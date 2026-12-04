@@ -10,6 +10,8 @@ import { CtaBand } from "@/components/page/Blocks";
 import { IconCheck } from "@/components/store/icons";
 import { vendingMachines, SITE, formatINR } from "@/lib/data";
 import { offerPolicies } from "@/lib/offer-schema";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+import { pageAlternates } from "@/i18n/locales";
 
 export const metadata: Metadata = {
   title: { absolute: "Napkin (Pad) Vending Machines — 8 Models & Prices | Lyra" },
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
     "sanitary pad vending machine price india",
     "pad vending machine for schools india",
   ],
-  alternates: { canonical: `${SITE.url}/products/sanitary-napkin-vending-machines` },
+  alternates: pageAlternates("category", "en"),
   openGraph: {
     title: "Sanitary Napkin Vending Machines — All Models India | Lyra Enterprises",
     description: "Compare all 8 models: push-button, coin, multi-coin, RFID, QR/UPI, wave sensor, WiFi and Ethernet. Prices from ₹12,000. Pan-India delivery.",
@@ -108,6 +110,7 @@ export default function VendingMachinesPage() {
       <PageNavbar />
       <main className="bg-canvas">
         <PageHero
+          topBar={<LanguageSwitcher page="category" current="en" />}
           crumbs={[
             { label: "Home", href: "/" },
             { label: "Products", href: "/products" },

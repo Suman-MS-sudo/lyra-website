@@ -11,6 +11,8 @@ import { SITE, vendingMachines, incinerators, formatINR, priceInclGst, type Prod
 import AddToCartButton from "@/components/AddToCartButton";
 import RentalPlanCards from "@/components/rental/RentalPlanCards";
 import { RENTAL_PATH } from "@/lib/rental";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
+import { pageAlternates } from "@/i18n/locales";
 
 const URL = `${SITE.url}/sanitary-napkin-vending-machine-price-india`;
 // GSC (Aug–Nov 2026): ~1,240 impressions at avg position 7.8 but 0.48% CTR.
@@ -36,7 +38,7 @@ export const metadata: Metadata = {
     "sanitary napkin incinerator machine price",
     "sanitary pad incinerator price",
   ],
-  alternates: { canonical: URL },
+  alternates: pageAlternates("price", "en"),
   openGraph: {
     title: TITLE,
     description: DESC,
@@ -223,6 +225,7 @@ export default function PricePage() {
       <PageNavbar />
       <main className="bg-canvas">
         <PageHero
+          topBar={<LanguageSwitcher page="price" current="en" />}
           crumbs={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Price list" }]}
           eyebrow="Price list · 2026"
           title={<>Sanitary Napkin Vending Machine <span className="text-gradient">Price in India</span></>}

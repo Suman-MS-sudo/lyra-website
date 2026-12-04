@@ -16,11 +16,13 @@ type Props = {
   images?: { src: string; alt: string }[];
   /** Any custom right-hand content instead of images. */
   aside?: React.ReactNode;
+  /** Shown above the breadcrumb, e.g. a language switcher. */
+  topBar?: React.ReactNode;
   children?: React.ReactNode;
 };
 
 /** Inner-page hero: breadcrumb, kicker, display headline, lead, actions, proof points and an optional product stage. */
-export default function PageHero({ crumbs, eyebrow, tags, title, lead, actions, points, images, aside, children }: Props) {
+export default function PageHero({ crumbs, eyebrow, tags, title, lead, actions, points, images, aside, topBar, children }: Props) {
   const hasSide = Boolean(images?.length || aside);
   return (
     // Always-dark cinematic header: the `dark` class switches every design token inside to the dark palette.
@@ -37,6 +39,7 @@ export default function PageHero({ crumbs, eyebrow, tags, title, lead, actions, 
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.5)_100%)]" />
       <div aria-hidden className="grain pointer-events-none absolute inset-0 overflow-hidden" />
       <div className="lyra-container relative z-[2] pb-14 pt-8 sm:pb-16 sm:pt-10 lg:pb-24">
+        {topBar && <div className="mb-5">{topBar}</div>}
         <Breadcrumb crumbs={crumbs} />
         <div className={`mt-8 grid gap-10 lg:mt-10 ${hasSide ? "lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-14" : ""}`}>
           <div className={hasSide ? "" : "max-w-4xl"}>

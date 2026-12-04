@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { blogPosts, cities, products } from "@/lib/data";
+import { LOCALES, LOCALIZED_PATHS, languageAlternates, localizedPath, type LocalizedPage } from "@/i18n/locales";
 
 const SITE_URL = "https://lyraenterprise.co.in";
 
@@ -8,6 +9,7 @@ const SITE_URL = "https://lyraenterprise.co.in";
  * work does not count: Google ignores lastmod once it stops matching real edits.
  * Update the matching date below when you change a page's content.
  */
+const TRANSLATIONS_UPDATED = "2026-12-05"; // Hindi, Tamil, Bengali, Telugu and Kannada versions.
 const PRODUCTS_UPDATED = "2026-12-05"; // Galleries, specs, prices and delivery terms in lib/data.ts.
 const STATES_UPDATED = "2026-10-28"; // State-specific facts and FAQs.
 
@@ -55,12 +57,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...cities.map((c): Entry => [`/${c.slug}`, STATES_UPDATED, "monthly", 0.7]),
     ["/blog", latestPost, "weekly", 0.7],
     ...blogPosts.map((p): Entry => [`/blog/${p.slug}`, p.modified, "monthly", 0.7]),
+    // Translated versions of the localized pages (hi, ta, bn, te, kn).
+    ...(Object.keys(LOCALIZED_PATHS) as LocalizedPage[]).flatMap((page) =>
+      LOCALES.filter((l) => l.code !== "en").map((l): Entry => [localizedPath(page, l.code), TRANSLATIONS_UPDATED, "monthly", 0.7]),
+    ),
   ];
 
-  return entries.map(([path, lastModified, changeFrequency, priority]) => ({
-    url: `${SITE_URL}${path}`,
-    lastModified,
-    changeFrequency,
-    priority,
-  }));
+  // Every version of a localized page lists all its language alternates (xhtml:link hreflang).
+  const pageOf = (path: string) =>
+    (Object.keys(LOCALIZED_PATHS) as LocalizedPage[]).find((page) => LOCALES.some((l) => localizedPath(page, l.code) === path));
+
+  return entries.map(([path, lastModified, changeFrequency, priority]) => {
+    const page = pageOf(path);
+    return {
+      url: `${SITE_URL}${path}`,
+      lastModified,
+      changeFrequency,
+      priority,
+      ...(page ? { alternates: { languages: languageAlternates(page) } } : {}),
+    };
+  });
 }

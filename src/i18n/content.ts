@@ -1,0 +1,57 @@
+import { products, vendingMachines, incinerators, formatINR, priceInclGst, SITE } from "@/lib/data";
+import { RENTAL_DEPOSIT, RENTAL_MIN_YEARS, RENTAL_PLANS } from "@/lib/rental";
+import type { TranslatedLocale } from "@/i18n/locales";
+import hi from "./content/hi.json";
+import ta from "./content/ta.json";
+import bn from "./content/bn.json";
+import te from "./content/te.json";
+import kn from "./content/kn.json";
+
+/**
+ * Translated copy lives in src/i18n/content/<code>.json (all five files share hi.json's shape).
+ * Numbers are never typed into the translations: {placeholders} are filled here from lib/data.ts
+ * and lib/rental.ts, so prices, the phone number and rental terms always match the English pages.
+ * Run `node scripts/export-translations.mjs` to regenerate translations/review.md after editing.
+ */
+export type Content = typeof hi;
+const CONTENT: Record<TranslatedLocale, Content> = { hi, ta, bn, te, kn };
+
+export function getContent(code: TranslatedLocale): Content {
+  return CONTENT[code];
+}
+
+const COMBO_PRICE = 19999; // Push Button + Lyra Micro combo (see /offers/push-button-micro-combo).
+const min = (xs: number[]) => Math.min(...xs);
+const max = (xs: number[]) => Math.max(...xs);
+
+const VALUES: Record<string, string> = {
+  lowest: formatINR(min(vendingMachines.map((p) => p.price))),
+  highest: formatINR(max(vendingMachines.map((p) => p.price))),
+  lowestGst: formatINR(priceInclGst(min(vendingMachines.map((p) => p.price)))),
+  highestGst: formatINR(priceInclGst(max(vendingMachines.map((p) => p.price)))),
+  incLow: formatINR(min(incinerators.map((p) => p.price))),
+  incHigh: formatINR(max(incinerators.map((p) => p.price))),
+  count: String(vendingMachines.length),
+  cheapest: [...vendingMachines].sort((a, b) => a.price - b.price)[0].name,
+  phone: SITE.phoneDisplay,
+  email: "sales@lyraenterprise.co.in",
+  rentRfid: formatINR(min(RENTAL_PLANS.map((p) => p.prices.rfid))),
+  rentIot: formatINR(min(RENTAL_PLANS.map((p) => p.prices.iot))),
+  deposit: formatINR(RENTAL_DEPOSIT),
+  minYears: String(RENTAL_MIN_YEARS),
+  combo: formatINR(COMBO_PRICE),
+  comboGst: formatINR(priceInclGst(COMBO_PRICE)),
+};
+for (const p of products) {
+  VALUES[`price:${p.slug}`] = formatINR(p.price);
+  VALUES[`priceGst:${p.slug}`] = formatINR(priceInclGst(p.price));
+}
+
+/** Replace {placeholders} with live values. Throws on an unknown one so a typo fails the build. */
+export function fill(text: string): string {
+  return text.replace(/\{([a-zA-Z:-]+)\}/g, (_, key: string) => {
+    const v = VALUES[key];
+    if (v === undefined) throw new Error(`Unknown translation placeholder {${key}}`);
+    return v;
+  });
+}

@@ -34,7 +34,23 @@ const sora = localFont({
 
 const SITE_URL = "https://lyraenterprise.co.in";
 
-export const metadata: Metadata = {
+/**
+ * Shared root shell. There is no app/layout.tsx: English pages use (site)/layout.tsx and each
+ * translated section ((hi), (ta), ...) has its own root layout, so <html lang> is right in the
+ * server-rendered HTML for every language. All of them render this shell.
+ */
+const BASE_OTHER: Record<string, string> = {
+  "geo.region": "IN-TN",
+  "geo.placename": "Ambattur, Chennai, Tamil Nadu, India",
+  "geo.position": "13.122041;80.144731",
+  ICBM: "13.122041, 80.144731",
+  "DC.language": "en",
+  "DC.publisher": "Lyra Enterprises",
+  // Bing Webmaster Tools manual verification (uncomment and fill in once you have a token):
+  // "msvalidate.01": "YOUR_BING_VERIFICATION_TOKEN",
+};
+
+export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
@@ -171,17 +187,18 @@ export const metadata: Metadata = {
     // yandex: "YOUR_YANDEX_VERIFICATION_TOKEN",
   },
 
-  other: {
-    "geo.region": "IN-TN",
-    "geo.placename": "Ambattur, Chennai, Tamil Nadu, India",
-    "geo.position": "13.122041;80.144731",
-    ICBM: "13.122041, 80.144731",
-    "DC.language": "en",
-    "DC.publisher": "Lyra Enterprises",
-    // Bing Webmaster Tools manual verification (uncomment and fill in once you have a token):
-    // "msvalidate.01": "YOUR_BING_VERIFICATION_TOKEN",
-  },
+  other: BASE_OTHER,
 };
+
+/** Root metadata for a translated section: the English defaults with the language markers changed. Pages set their own canonical. */
+export function localeMetadata(lang: string): Metadata {
+  return {
+    ...baseMetadata,
+    alternates: undefined,
+    openGraph: { ...baseMetadata.openGraph, locale: `${lang}_IN` },
+    other: { ...BASE_OTHER, "DC.language": lang },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: [
@@ -193,13 +210,15 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export function RootShell({
+  lang,
   children,
 }: Readonly<{
+  lang: string;
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang={lang} className="scroll-smooth" suppressHydrationWarning>
       <head>
         {/* Applies the saved / system colour theme before first paint (no flash) */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
