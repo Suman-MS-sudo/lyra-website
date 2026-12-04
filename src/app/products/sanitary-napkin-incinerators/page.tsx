@@ -112,6 +112,7 @@ export default function IncineratorsPage() {
           actions={
             <>
               <Link href="#models" className="btn btn-primary h-12 px-6">Browse 3 models</Link>
+              <Link href="/sanitary-napkin-incinerator-price-india" className="btn btn-secondary h-12 px-6">Incinerator price list</Link>
               <Link href="/blog/napkin-incinerator-vs-sanitary-bin" className="btn btn-secondary h-12 px-6">Incinerator vs bio-bin</Link>
             </>
           }

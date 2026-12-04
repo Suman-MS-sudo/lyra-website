@@ -8,7 +8,7 @@ import Section from "@/components/page/Section";
 import CategoryProductCard from "@/components/page/CategoryProductCard";
 import { CtaBand } from "@/components/page/Blocks";
 import { IconCheck } from "@/components/store/icons";
-import { vendingMachines, SITE } from "@/lib/data";
+import { vendingMachines, SITE, formatINR } from "@/lib/data";
 import { offerPolicies } from "@/lib/offer-schema";
 
 export const metadata: Metadata = {
@@ -176,6 +176,31 @@ export default function VendingMachinesPage() {
             </table>
           </div>
         </Section>
+
+        {/* Tamil explainer for Tamil-language searches (நாப்கின் வெண்டிங் மெஷின்). */}
+        <section id="tamil" lang="ta" className="scroll-mt-36 bg-canvas py-14 sm:py-20">
+          <div className="lyra-container max-w-4xl">
+            <p className="kicker">தமிழில்</p>
+            <h2 className="mt-3 text-[1.85rem] font-semibold leading-[1.2] tracking-tight text-ink sm:text-4xl">நாப்கின் வெண்டிங் மெஷின் என்றால் என்ன?</h2>
+            <div className="mt-6 space-y-4 text-[16px] leading-[1.8] text-body">
+              <p>
+                நாப்கின் வெண்டிங் மெஷின் என்பது சானிட்டரி நாப்கின்களைத் தானாக வழங்கும் ஒரு இயந்திரம். பள்ளி, கல்லூரி, மருத்துவமனை, அலுவலகம், விடுதி
+                ஆகியவற்றின் கழிப்பறைகளில் இதைச் சுவரில் பொருத்தலாம். பட்டனை அழுத்தியோ, நாணயம் போட்டோ, UPI QR குறியீட்டை ஸ்கேன் செய்தோ, RFID அட்டையைத்
+                தொட்டோ ஒரு நாப்கினை உடனே பெறலாம்.
+              </p>
+              <h3 className="font-display text-lg font-semibold text-ink">நாப்கின் வெண்டிங் மெஷின் விலை எவ்வளவு?</h3>
+              <p>
+                Lyra Enterprises சென்னையில் 8 மாடல்களைத் தயாரிக்கிறது. விலை {formatINR(Math.min(...vendingMachines.map((p) => p.price)))} முதல்{" "}
+                {formatINR(Math.max(...vendingMachines.map((p) => p.price)))} வரை (18% GST தனி). இந்தியா முழுவதும் டெலிவரி இலவசம். ஒவ்வொரு மெஷினுக்கும் 1 ஆண்டு
+                வாரண்டி உண்டு.
+              </p>
+              <p>
+                <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">முழு விலைப் பட்டியலைப் பாருங்கள்</Link>{" "}
+                அல்லது <a href={`tel:${SITE.phone}`} className="font-medium text-brand hover:underline">{SITE.phoneDisplay}</a> என்ற எண்ணில் அழையுங்கள்.
+              </p>
+            </div>
+          </div>
+        </section>
 
         <RentalBand />
         <CtaBand

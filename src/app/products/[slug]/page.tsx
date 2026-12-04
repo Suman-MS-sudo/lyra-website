@@ -145,6 +145,40 @@ function getFaqs(slug: string) {
   return [...(productFaqs[slug] ?? []), ...common];
 }
 
+/* ─── How UPI payment works (Solo QR) ─────────────────────── */
+// Matches the product's "How it works" graphic: scan, pay, collect.
+function UpiHowItWorks() {
+  const steps = [
+    ["Scan", "Open any UPI app (GPay, PhonePe, Paytm, BHIM) and scan the QR code on the machine."],
+    ["Pay", "Pay the per-napkin price in the app. The machine confirms the UPI payment over its SIM connection."],
+    ["Collect", "One napkin is dispensed into the collect tray. No coins, cash or card are needed."],
+  ];
+  return (
+    <section id="how-upi-works" className="scroll-mt-44 bg-canvas py-14 sm:py-20">
+      <div className="lyra-container">
+        <p className="kicker">Cashless</p>
+        <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink">How UPI payment works on the Solo QR</h2>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {steps.map(([t, b], i) => (
+            <li key={t} className="rounded-[20px] border border-line bg-surface p-6">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">{i + 1}</span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-ink">{t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-body">{b}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-body">
+          The machine stays online through a SIM card, and you manage its monthly recharge. It needs no WiFi. If you want UPI with a live cloud dashboard
+          and a ₹5 coin backup, see the{" "}
+          <Link href="/products/solo-wifi-vending-machine" className="font-medium text-brand hover:underline">Solo WiFi</Link> or{" "}
+          <Link href="/products/solo-ethernet-vending-machine" className="font-medium text-brand hover:underline">Solo Ethernet</Link>, or compare them in our{" "}
+          <Link href="/iot-smart-vending-machine-india" className="font-medium text-brand hover:underline">IoT smart vending machine guide</Link>.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 /* ─── Page component ───────────────────────────────────────── */
 export default function ProductPage({ params }: { params: { slug: string } }) {
   const product = getProductBySlug(params.slug);
@@ -334,7 +368,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 )}
               </div>
               <h1 className="mt-3 text-[1.75rem] font-semibold leading-[1.12] tracking-tight text-ink sm:text-4xl">
-                {product.fullName}
+                {product.h1 ?? product.fullName}
               </h1>
               <p className="mt-3 text-base text-body">{product.tagline}</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
@@ -375,7 +409,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   </p>
                 )}
                 <p className="mt-1 text-xs text-muted">
-                  Includes free delivery across India. Price as per current Lyra pricelist and subject to revision.
+                  Includes free delivery across India. Price as per current Lyra pricelist and subject to revision. See every model on our{" "}
+                  <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">
+                    vending machine price
+                  </Link>{" "}
+                  list.
                 </p>
 
                 <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-emerald-700">
@@ -626,6 +664,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             </div>
           </div>
         </section>
+
+        {/* ── How UPI payment works (UPI models) ─────────── */}
+        {product.slug === "solo-qr-vending-machine" && <UpiHowItWorks />}
 
         {/* ── Napkin quality: manufacturer, certificates, lab results ── */}
         {isNapkin && <NapkinQuality slug={product.slug} title={`How the ${product.name} is made and tested`} />}

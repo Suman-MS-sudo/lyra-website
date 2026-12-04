@@ -76,6 +76,8 @@ export type Product = {
   keywords: string[];
   metaTitle: string;
   metaDescription: string;
+  /** Product-page H1 when it should differ from fullName (e.g. to carry the main search phrase). */
+  h1?: string;
   /** Google Merchant Center: unit weight for shipping */
   weightKg?: number;
   /** Comparison-table row — vending machines only */
@@ -480,7 +482,8 @@ export const products: Product[] = [
       "sim based napkin vending machine india",
       "qr napkin machine for offices india",
     ],
-    metaTitle: "UPI Vending Machine for Sanitary Pads ₹19,500 | Lyra",
+    metaTitle: "UPI Vending Machine India for Sanitary Pads ₹19,500 | Lyra",
+    h1: "UPI Vending Machine India: Solo QR Sanitary Napkin Vending Machine",
     metaDescription:
       "UPI vending machine for sanitary napkins, ₹19,500 + GST. Lyra Solo QR accepts GPay, PhonePe and all UPI apps, SIM-based, 25-pad capacity. Chennai manufacturer.",
   },

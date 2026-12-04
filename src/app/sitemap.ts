@@ -8,7 +8,7 @@ const SITE_URL = "https://lyraenterprise.co.in";
  * work does not count: Google ignores lastmod once it stops matching real edits.
  * Update the matching date below when you change a page's content.
  */
-const PRODUCTS_UPDATED = "2026-10-27"; // Galleries, specs and prices in lib/data.ts.
+const PRODUCTS_UPDATED = "2026-12-05"; // Galleries, specs, prices and delivery terms in lib/data.ts.
 const STATES_UPDATED = "2026-10-28"; // State-specific facts and FAQs.
 
 type Entry = [path: string, lastModified: string, changeFrequency: "weekly" | "monthly" | "yearly", priority: number];
@@ -17,11 +17,13 @@ const PAGES: Entry[] = [
   ["", "2026-10-27", "weekly", 1.0],
   // Shop
   ["/products", PRODUCTS_UPDATED, "weekly", 0.9],
-  ["/products/sanitary-napkin-vending-machines", PRODUCTS_UPDATED, "weekly", 0.9],
+  ["/products/sanitary-napkin-vending-machines", "2026-12-05", "weekly", 0.9],
   ["/products/sanitary-napkin-incinerators", "2026-10-20", "weekly", 0.9],
   ["/products/vending-incinerator-bundle", "2026-10-20", "monthly", 0.8],
   ["/offers/push-button-micro-combo", "2026-09-25", "monthly", 0.9],
-  ["/sanitary-napkin-vending-machine-price-india", PRODUCTS_UPDATED, "monthly", 0.9],
+  ["/sanitary-napkin-vending-machine-price-india", "2026-12-05", "monthly", 0.9],
+  ["/sanitary-napkin-incinerator-price-india", "2026-12-05", "monthly", 0.8],
+  ["/iot-smart-vending-machine-india", "2026-12-05", "monthly", 0.8],
   ["/compare-sanitary-napkin-vending-machines", PRODUCTS_UPDATED, "monthly", 0.8],
   // Rental
   ["/sanitary-napkin-vending-machine-on-rent", "2026-10-27", "monthly", 0.9],
@@ -38,10 +40,10 @@ const PAGES: Entry[] = [
   ["/about", "2026-10-14", "monthly", 0.8],
   ["/contact", "2026-10-14", "monthly", 0.8],
   ["/privacy-policy", "2026-11-09", "yearly", 0.5],
-  ["/terms-and-conditions", "2026-09-19", "yearly", 0.5],
+  ["/terms-and-conditions", "2026-12-05", "yearly", 0.5],
   ["/return-policy", "2026-10-27", "yearly", 0.5],
   ["/cancellation-refund-policy", "2026-10-27", "yearly", 0.5],
-  ["/shipping-delivery-policy", "2026-09-19", "yearly", 0.5],
+  ["/shipping-delivery-policy", "2026-12-05", "yearly", 0.5],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -37,7 +37,11 @@ export default function Products() {
           </div>
           <p className="max-w-lg text-[17px] leading-relaxed text-body lg:justify-self-end">
             Lyra Enterprises engineers all 13 models in Chennai — {count("vending-machine")} vending machines, {count("incinerator")}{" "}
-            incinerators, {count("napkin")} napkin variants — and ships them across India with dedicated support.
+            incinerators, {count("napkin")} napkin variants — and ships them across India with dedicated support. Compare every model on our{" "}
+            <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">
+              vending machine price
+            </Link>{" "}
+            list.
           </p>
         </div>
 

@@ -21,6 +21,7 @@ const columns: { title: string; links: [string, string][] }[] = [
       ["Solo QR (UPI)", "/products/solo-qr-vending-machine"],
       ["Solo WiFi", "/products/solo-wifi-vending-machine"],
       ["Solo Ethernet", "/products/solo-ethernet-vending-machine"],
+      ["IoT smart vending machines", "/iot-smart-vending-machine-india"],
       ["Incinerators", "/products/sanitary-napkin-incinerators"],
       ["Lyra Micro incinerator", "/products/lyra-micro-incinerator"],
       ["Lyra Mini incinerator", "/products/lyra-mini-incinerator"],
@@ -46,6 +47,7 @@ const columns: { title: string; links: [string, string][] }[] = [
     title: "Resources",
     links: [
       ["Price list 2026", "/sanitary-napkin-vending-machine-price-india"],
+      ["Incinerator price list", "/sanitary-napkin-incinerator-price-india"],
       ["Compare models", "/compare-sanitary-napkin-vending-machines"],
       ["Blog & guides", "/blog"],
       ["L&T case study", "/blog/lnt-manapakkam-case-study"],

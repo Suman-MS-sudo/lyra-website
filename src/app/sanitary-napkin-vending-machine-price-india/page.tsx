@@ -19,8 +19,9 @@ const URL = `${SITE.url}/sanitary-napkin-vending-machine-price-india`;
 const lowestVending = Math.min(...vendingMachines.map((p) => p.price));
 const highestVending = Math.max(...vendingMachines.map((p) => p.price));
 const lowestIncinerator = Math.min(...incinerators.map((p) => p.price));
-const TITLE = `Sanitary Napkin Vending Machine Price 2026: From ${formatINR(lowestVending)}`;
-const DESC = `Full 2026 price list: 8 sanitary pad vending machines from ${formatINR(lowestVending)} to ${formatINR(highestVending)} + GST, incinerators from ${formatINR(lowestIncinerator)}. GST-inclusive prices shown, or rent from ₹999/month.`;
+const TITLE = `Sanitary Napkin Vending Machine Price in India 2026 | ${formatINR(lowestVending)}–${formatINR(highestVending)}`;
+// Listed prices are ex-GST; the table also shows each GST-inclusive total.
+const DESC = `Pad vending machine price 2026: 8 sanitary napkin vending machines from ${formatINR(lowestVending)} to ${formatINR(highestVending)} + 18% GST, free delivery across India. Incinerators from ${formatINR(lowestIncinerator)}.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -53,6 +54,22 @@ export const metadata: Metadata = {
 
 const lowest = Math.min(...vendingMachines.map((p) => p.price));
 const highest = Math.max(...vendingMachines.map((p) => p.price));
+const cheapest = vendingMachines.find((p) => p.price === lowest)!;
+const bySlug = (slug: string) => vendingMachines.find((p) => p.slug === slug)!;
+
+/** "Napkin vending machine price by type": each group links to its product pages. */
+const PRICE_TYPES: { type: string; what: string; slugs: string[]; more?: { href: string; label: string } }[] = [
+  { type: "Coin", what: "Users pay with coins. Runs offline, with no SIM or internet.", slugs: ["solo-coin-vending-machine", "solo-multi-coin-vending-machine"] },
+  { type: "UPI", what: "Users scan a QR code and pay with GPay, PhonePe or any UPI app.", slugs: ["solo-qr-vending-machine"] },
+  { type: "RFID", what: "Users tap an RFID card or tag. Prepaid or postpaid cards, with per-card usage reports.", slugs: ["solo-rfid-vending-machine"] },
+  {
+    type: "IoT",
+    what: "UPI and ₹5 coin payment, with a live cloud dashboard for stock and sales over WiFi or Ethernet.",
+    slugs: ["solo-wifi-vending-machine", "solo-ethernet-vending-machine"],
+    more: { href: "/iot-smart-vending-machine-india", label: "IoT smart vending machines explained" },
+  },
+  { type: "Free issue", what: "No payment: a button press or a hand wave dispenses one napkin.", slugs: ["push-button-vending-machine", "solo-wave-vending-machine"] },
+];
 const incLow = Math.min(...incinerators.map((p) => p.price));
 const incHigh = Math.max(...incinerators.map((p) => p.price));
 
@@ -71,7 +88,7 @@ const faqs = [
   },
   {
     q: "Does the price include delivery and installation?",
-    a: "No. Delivery is free to any pincode in India. Machines dispatch from our Chennai facility. Installation guidance and remote support are included, and on-site installation is available across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana.",
+    a: "Delivery is included: it is free to any pincode in India, and machines dispatch from our Chennai facility. Installation guidance and remote support are included, and on-site installation is available across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana.",
   },
   {
     q: "What is the cheapest sanitary napkin vending machine?",
@@ -122,7 +139,7 @@ const schema = {
       isPartOf: { "@id": `${SITE.url}/#website` },
       publisher: { "@id": `${SITE.url}/#organization` },
       datePublished: "2026-09-25",
-      dateModified: "2026-11-12",
+      dateModified: "2026-12-05",
     },
     {
       "@type": "ItemList",
@@ -211,13 +228,25 @@ export default function PricePage() {
           title={<>Sanitary Napkin Vending Machine <span className="text-gradient">Price in India</span></>}
           lead={
             <>
+              <div className="mb-6 rounded-[20px] border border-line bg-surface p-5 text-[16px] leading-relaxed text-ink" role="note" aria-label="Quick answer">
+                <p>
+                  The cheapest sanitary napkin vending machine is the <Link href={`/products/${cheapest.slug}`} className="font-semibold text-brand hover:underline">{cheapest.name}</Link> at{" "}
+                  <strong>{formatINR(lowest)}</strong>. All 8 models cost <strong>{formatINR(lowest)} to {formatINR(highest)}</strong>.
+                </p>
+                <p className="mt-2 text-body">
+                  GST is not included: add 18%, which makes {formatINR(priceInclGst(lowest))} to {formatINR(priceInclGst(highest))}. Delivery is free across India.
+                </p>
+              </div>
               <p>
                 Lyra Enterprises publishes its prices openly. Vending machines range from{" "}
                 <strong className="text-ink">{formatINR(lowest)}</strong> to <strong className="text-ink">{formatINR(highest)}</strong> ex-GST, and incinerators from{" "}
                 <strong className="text-ink">{formatINR(incLow)}</strong> to <strong className="text-ink">{formatINR(incHigh)}</strong>. Manufactured in Chennai and
                 supplied across India.
               </p>
-              <p className="mt-3 text-sm text-muted">Prices are ex-GST pricelist MRP. GST at 18% is extra; delivery is free across India. Updated September 2026.</p>
+              <p className="mt-3 text-sm text-muted">Prices are ex-GST pricelist MRP. GST at 18% is extra; delivery is free across India.</p>
+              <p className="mt-1 text-sm text-muted">
+                Last updated: <time dateTime="2026-12">December 2026</time>
+              </p>
             </>
           }
         >
@@ -237,6 +266,65 @@ export default function PricePage() {
           <PriceTable items={vendingMachines} withSpecs />
         </Section>
 
+        <Section id="pad-vending-machine-price" tone="subtle" kicker="Pad vending machines" title="Pad vending machine price">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+            <div className="space-y-4 text-[16px] leading-relaxed text-body">
+              <p>
+                A sanitary pad vending machine and a sanitary napkin vending machine are the same product. A pad vending machine from Lyra costs{" "}
+                <strong className="text-ink">{formatINR(lowest)} to {formatINR(highest)}</strong> before GST. The price depends mainly on how users pay
+                (button, coin, UPI, RFID card or hand wave) and whether the machine reports stock and sales online.
+              </p>
+              <p>Every model holds 25 pads per fill, except the Solo Wave, which holds up to 35. All carry a 1-year warranty.</p>
+            </div>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {vendingMachines.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/products/${p.slug}`}
+                    className="flex h-full items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-brand"
+                  >
+                    <span className="text-sm font-semibold text-ink">{p.name}</span>
+                    <span className="font-display text-sm font-semibold text-ink tabular">{formatINR(p.price)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Section>
+
+        <Section id="price-by-type" kicker="By payment type" title="Napkin vending machine price by type">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {PRICE_TYPES.map((t) => {
+              const items = t.slugs.map(bySlug);
+              const lo = Math.min(...items.map((p) => p.price));
+              const hi = Math.max(...items.map((p) => p.price));
+              return (
+                <div key={t.type} className="flex flex-col rounded-[20px] border border-line bg-surface p-6">
+                  <h3 className="font-display text-lg font-semibold text-ink">
+                    {t.type} napkin vending machine price: {lo === hi ? formatINR(lo) : `${formatINR(lo)}–${formatINR(hi)}`}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-body">{t.what}</p>
+                  <ul className="mt-4 space-y-1.5 text-sm">
+                    {items.map((p) => (
+                      <li key={p.slug}>
+                        <Link href={`/products/${p.slug}`} className="font-medium text-brand hover:underline">
+                          {p.name}
+                        </Link>{" "}
+                        <span className="text-body">· {formatINR(p.price)} + GST</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {t.more && (
+                    <Link href={t.more.href} className="mt-4 text-sm font-semibold text-brand hover:underline">
+                      {t.more.label} →
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Section>
+
         <Section
           id="rental"
           tone="subtle"
@@ -248,7 +336,11 @@ export default function PricePage() {
           <RentalPlanCards />
         </Section>
 
-        <Section kicker="Incinerators" title="Sanitary napkin incinerator price list">
+        <Section
+          kicker="Incinerators"
+          title="Sanitary napkin incinerator price list"
+          action={{ href: "/sanitary-napkin-incinerator-price-india", label: "Incinerator price guide" }}
+        >
           <PriceTable items={incinerators} />
           <div className="mt-8">
             <Callout

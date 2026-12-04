@@ -316,6 +316,9 @@ function ShopMenu() {
             <MenuProduct key={p.slug} slug={p.slug} name={p.name} image={p.image} meta={inr(p.price)} />
           ))}
         </ul>
+        <Link href="/iot-smart-vending-machine-india" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
+          IoT smart vending machines <IconArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
       <div className="border-l border-line p-6">
         <MenuHeading href="/products/sanitary-napkin-incinerators">Incinerators</MenuHeading>
@@ -532,6 +535,13 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
                             </Link>
                           </li>
                         ))}
+                        {g.key === "machines" && (
+                          <li>
+                            <Link href="/iot-smart-vending-machine-india" onClick={onClose} className="inline-block py-2 text-sm font-semibold text-brand">
+                              IoT smart vending machines →
+                            </Link>
+                          </li>
+                        )}
                         <li className="pb-3 pt-1">
                           <Link href="/products" onClick={onClose} className="inline-block py-2 text-sm font-semibold text-brand">
                             Shop all products →
