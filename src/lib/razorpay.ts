@@ -85,3 +85,22 @@ export function verifyWebhookSignature(rawBody: string, signature: string): bool
   const expected = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
   return safeEqual(expected, signature);
 }
+
+/**
+ * Adds keys to an order's notes (Razorpay replaces the whole notes object, so the existing
+ * notes are sent back too). Used as a "this was already emailed" marker, because Razorpay
+ * retries webhooks and buyers can hit /verify and /status for the same order.
+ */
+export async function addOrderNotes(order: RazorpayOrder, extra: Record<string, string>): Promise<void> {
+  const res = await fetch(`${API}/orders/${encodeURIComponent(order.id)}`, {
+    method: "PATCH",
+    headers: { Authorization: authHeader(), "Content-Type": "application/json" },
+    body: JSON.stringify({ notes: { ...(order.notes ?? {}), ...extra } }),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    const data = (await res.json().catch(() => ({}))) as { error?: { description?: string } };
+    throw new Error(`Razorpay update order notes failed: ${res.status} ${data.error?.description ?? ""}`);
+  }
+  order.notes = { ...(order.notes ?? {}), ...extra };
+}

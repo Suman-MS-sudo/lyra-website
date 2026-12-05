@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { formatINR } from "@/lib/data";
 import { describeMailError, esc, missingMailSettings, sendToTeam } from "@/lib/mail";
-import { fetchOrder, verifyWebhookSignature } from "@/lib/razorpay";
+import { addOrderNotes, fetchOrder, verifyWebhookSignature } from "@/lib/razorpay";
 import { recordRentalSignup } from "@/lib/rental-db";
 import { confirmPaidRecharge } from "@/lib/rental-recharge-mail";
 
@@ -28,18 +28,24 @@ export async function POST(req: NextRequest) {
     // Rentals and recharges: make sure the database reflects the payment even if the buyer closed the tab.
     // The order's own notes (written by our server) are the source of truth; payment notes are browser-set.
     let n: Record<string, string> = p.notes ?? {};
+    let alreadyMailed = false;
     if (p.order_id) {
       try {
         const order = await fetchOrder(p.order_id);
         n = { ...n, ...(order.notes ?? {}) };
+        // Razorpay re-sends a webhook whenever a delivery is slow or fails, so one payment can
+        // arrive many times. The order notes remember that this payment was already emailed
+        // (here, or as the "PAID order" email from /verify or /status), so repeats send nothing.
+        alreadyMailed = Boolean(order.notes?.webhook_mailed || order.notes?.paid_mailed);
         if (order.notes?.kind === "rental") await recordRentalSignup(order, p.id);
         if (order.notes?.kind === "recharge") await confirmPaidRecharge(order, p.id);
+        if (!alreadyMailed) await addOrderNotes(order, { webhook_mailed: p.id });
       } catch (e) {
         console.error("Webhook rental/recharge sync error:", e instanceof Error ? e.message : e);
         // Fall through: the team still gets the backup email below.
       }
     }
-    if (!missingMailSettings().length) {
+    if (!alreadyMailed && !missingMailSettings().length) {
       const rows = [
         ["Reference", n.ref],
         ["Type", n.kind === "rental" ? "Rental signup payment" : n.kind === "recharge" ? `Rental recharge (${n.period ?? ""})` : "Product order"],

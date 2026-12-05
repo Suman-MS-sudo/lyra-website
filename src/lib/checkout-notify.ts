@@ -1,14 +1,22 @@
 import { formatINR } from "@/lib/data";
 import { describeMailError, esc, missingMailSettings, sendToCustomer, sendToTeam } from "@/lib/mail";
 import { customerEmailHtml, teamEmailHtml, totalsFor, type Customer, type Line } from "@/lib/order-core";
-import type { RazorpayOrder } from "@/lib/razorpay";
+import { addOrderNotes, type RazorpayOrder } from "@/lib/razorpay";
 
 /**
  * Emails the team and the buyer about a payment Razorpay has confirmed.
  * Never throws: a mail problem must not turn a paid order into an error for the buyer.
+ * Sends once per order: /verify and /status can both run for the same payment, so the order's
+ * notes are marked paid_mailed before the emails go out and a second call returns quietly.
  */
 export async function notifyPaidOrder(o: { ref: string; order: RazorpayOrder; paymentId: string; customer: Customer; lines: Line[] }) {
   const { ref, order, paymentId, customer, lines } = o;
+  if (order.notes?.paid_mailed) return;
+  try {
+    await addOrderNotes(order, { paid_mailed: paymentId });
+  } catch (e) {
+    console.error(`PAID order ${ref}: could not mark as emailed:`, e instanceof Error ? e.message : e);
+  }
   if (missingMailSettings().length) {
     console.error(`PAID order ${ref} (${paymentId}) could not be emailed: mail settings missing`);
     return;
@@ -42,7 +50,7 @@ export async function notifyPaidOrder(o: { ref: string; order: RazorpayOrder; pa
         html: customerEmailHtml({
           ref,
           title: "Payment received, order confirmed",
-          intro: `We have received your payment of <strong>${paid}</strong> (Razorpay ID ${esc(paymentId)}). Our team will call you within one working day to confirm the dispatch date. Delivery is free. Your GST invoice is issued when the order is dispatched.`,
+          intro: `We have received your payment of <strong>${paid}</strong> (Razorpay ID ${esc(paymentId)}). Our team will call you within one working day to confirm the dispatch date and the delivery charge for your location, which is paid separately. Your GST invoice is issued when the order is dispatched.`,
           customer,
           lines,
           paid: true,
