@@ -134,13 +134,13 @@ const schema = {
 function Value({ v }: { v: string }) {
   if (v === "Yes")
     return (
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" aria-label="Yes">
+      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" role="img" aria-label="Yes">
         <IconCheck className="h-3.5 w-3.5" strokeWidth={2.4} />
       </span>
     );
   if (v === "No")
     return (
-      <span className="text-muted" aria-label="No">
+      <span className="text-muted" role="img" aria-label="No">
         —
       </span>
     );
@@ -164,7 +164,7 @@ export default function IotVendingPage() {
                 Ethernet, RFID cards or a SIM-based UPI model, from <strong className="text-ink">{formatINR(lowest)}</strong> to{" "}
                 <strong className="text-ink">{formatINR(highest)}</strong> + GST.
               </p>
-              <p className="mt-3 text-sm text-muted">Made in Chennai. Free delivery across India. 1-year warranty.</p>
+              <p className="mt-3 text-sm text-muted">Made in Chennai. Delivery across India, charged by location. 1-year warranty.</p>
             </>
           }
           actions={
@@ -243,8 +243,8 @@ export default function IotVendingPage() {
             })}
           </div>
           <p className="mt-8 max-w-4xl text-[15px] leading-relaxed text-body">
-            See how UPI payment works on the{" "}
-            <Link href="/products/solo-qr-vending-machine#how-upi-works" className="font-medium text-brand hover:underline">Solo QR</Link>, compare all 8 models on
+            See{" "}
+            <Link href="/products/solo-qr-vending-machine#how-upi-works" className="font-medium text-brand hover:underline">how UPI payment works on the Solo QR</Link>, compare all 8 models on
             the <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">vending machine price</Link> list, or
             read <Link href="/blog/iot-vending-machine-technology-india" className="font-medium text-brand hover:underline">how IoT vending technology works</Link>.
             The WiFi, Ethernet and RFID models are also available on{" "}

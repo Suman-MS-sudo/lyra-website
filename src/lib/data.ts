@@ -52,7 +52,7 @@ export type Product = {
   fullName: string;
   code: string;
   category: "vending-machine" | "incinerator" | "napkin";
-  /** ex-GST MRP in INR (pricelist Nov 2025). GST 18% extra; delivery is free across India. */
+  /** ex-GST MRP in INR (pricelist Nov 2025). GST 18% extra; delivery charged extra by location. */
   price: number;
   discountedPrice: number;
   badge: string;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EXTRA_SAME_AS } from "@/lib/same-as";
 import StaticInfoPage from "@/components/StaticInfoPage";
 import OurLocations from "@/components/OurLocations";
 import { SITE } from "@/lib/data";
@@ -66,6 +67,7 @@ const aboutPageSchema = {
       SITE.social.indiamart,
       "https://www.facebook.com/profile.php?id=61578649496806",
       "https://www.instagram.com/lyraenterprises_/",
+      ...EXTRA_SAME_AS,
     ],
   },
 };
@@ -111,7 +113,7 @@ export default function AboutPage() {
         <p>
           The vending range runs from a simple push-button model for free-issue schemes to coin, multi-coin, RFID-card,
           UPI QR, touchless wave-sensor, WiFi and Ethernet machines with a cloud dashboard. Prices start at
-          ₹12,000 (ex-GST, free delivery across India); the full list is on our{" "}
+          ₹12,000 (ex-GST; delivery charged by location); the full list is on our{" "}
           <Link href="/sanitary-napkin-vending-machine-price-india">price page</Link>, and the{" "}
           <Link href="/compare-sanitary-napkin-vending-machines">comparison table</Link> shows which model suits which
           facility.

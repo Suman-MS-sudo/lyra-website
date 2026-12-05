@@ -13,12 +13,12 @@ import Reveal from "./Reveal";
 const PRICE = 19999;
 const PAGE_URL = `${SITE.url}/offers/push-button-micro-combo`;
 const WA_MESSAGE =
-  "Hi! I'm interested in the Push Button Vending Machine + Lyra Micro Incinerator combo offer at ₹19,999 + GST with free delivery. Please share more details.";
+  "Hi! I'm interested in the Push Button Vending Machine + Lyra Micro Incinerator combo offer at ₹19,999 + GST, plus delivery charged by location. Please share more details.";
 
 export const metadata: Metadata = {
   title: { absolute: "Push Button + Micro Incinerator Combo — ₹19,999 | Lyra" },
   description:
-    "Combo: Push Button napkin vending machine + Lyra Micro Incinerator for ₹19,999 + GST, free delivery. SWM Rules 2016 compliance in one order. Pan-India.",
+    "Combo: Push Button napkin vending machine + Lyra Micro Incinerator for ₹19,999 + GST, delivery extra. SWM Rules 2016 compliance in one order. Pan-India.",
   keywords: [
     "vending machine incinerator combo offer",
     "sanitary napkin vending machine incinerator price",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Push Button + Micro Incinerator Combo Offer ₹19,999 | Lyra Enterprises",
     description:
-      "Complete menstrual hygiene compliance in one order — Push Button Vending Machine + Lyra Micro Incinerator for ₹19,999 + GST, with free delivery across India.",
+      "Complete menstrual hygiene compliance in one order — Push Button Vending Machine + Lyra Micro Incinerator for ₹19,999 + GST, plus delivery charged by location.",
     url: PAGE_URL,
     images: [{ url: `${SITE.url}/images/og-image.jpg`, width: 1200, height: 630 }],
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Push Button + Micro Incinerator Combo Offer ₹19,999 | Lyra Enterprises",
     description:
-      "Complete menstrual hygiene compliance in one order — Push Button Vending Machine + Lyra Micro Incinerator for ₹19,999 + GST, with free delivery across India.",
+      "Complete menstrual hygiene compliance in one order — Push Button Vending Machine + Lyra Micro Incinerator for ₹19,999 + GST, plus delivery charged by location.",
     images: [`${SITE.url}/images/og-image.jpg`],
   },
 };
@@ -62,7 +62,7 @@ const productSchema = {
     url: PAGE_URL,
     seller: { "@type": "Organization", name: "Lyra Enterprises" },
     itemCondition: "https://schema.org/NewCondition",
-    // Free delivery across India and the site-wide return terms.
+    // Shipping details (delivery charged by location) and the site-wide return terms.
     ...offerPolicies,
   },
 };
@@ -79,7 +79,7 @@ const breadcrumbSchema = {
 const faqs = [
   {
     q: "What's included in the ₹19,999 combo offer?",
-    a: "One Push Button Sanitary Napkin Vending Machine and one Lyra Micro Incinerator. Price is ₹19,999 plus applicable GST, with free delivery anywhere in India.",
+    a: "One Push Button Sanitary Napkin Vending Machine and one Lyra Micro Incinerator. Price is ₹19,999 plus applicable GST, plus delivery charged based on your location.",
   },
   {
     q: "Does this combo meet compliance requirements?",
@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: "Is delivery included?",
-    a: "Yes. Delivery is free to any address in India, so there are no shipping charges on top of the price.",
+    a: "No. Delivery is charged extra based on your location and is paid separately. We confirm the delivery charge for your address when we confirm your order.",
   },
 ];
 
@@ -146,7 +146,7 @@ export default function ComboOfferPage() {
 
             <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.1] tracking-tight">
               Push Button Vending Machine{" "}
-              <span className="text-white/40">+</span>{" "}
+              <span className="text-white/60">+</span>{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-300 via-blue-300 to-orange-300">
                 Micro Incinerator
               </span>
@@ -164,7 +164,7 @@ export default function ComboOfferPage() {
                     <p className="text-5xl sm:text-6xl font-bold text-white leading-none">
                       ₹{PRICE.toLocaleString("en-IN")}
                     </p>
-                    <p className="text-sm text-white/50 mt-2">+ GST · free delivery across India</p>
+                    <p className="text-sm text-white/50 mt-2">+ GST · delivery charged by location</p>
                   </div>
                 </div>
                 <div className="mt-6 flex flex-col sm:flex-row gap-3">
@@ -179,7 +179,7 @@ export default function ComboOfferPage() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/40">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">
               {["1-Year Warranty on Both Units", "CPCB & SWM Rules 2016 Compliant", "Pan-India Delivery", "50+ Institutions Trust Lyra"].map((t) => (
                 <span key={t} className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary-400 flex-shrink-0" />
@@ -210,7 +210,7 @@ export default function ComboOfferPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/products/push-button-vending-machine" className="inline-flex items-center gap-1 mt-5 text-sm font-semibold text-primary-600 hover:gap-2 transition-all">
+                <Link href="/products/push-button-vending-machine" aria-label="Full specifications: Push Button Vending Machine" className="inline-flex items-center gap-1 mt-5 text-sm font-semibold text-primary-600 hover:gap-2 transition-all">
                   Full specifications <span>→</span>
                 </Link>
               </Reveal>
@@ -226,7 +226,7 @@ export default function ComboOfferPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href="/products/lyra-micro-incinerator" className="inline-flex items-center gap-1 mt-5 text-sm font-semibold text-primary-600 hover:gap-2 transition-all">
+                <Link href="/products/lyra-micro-incinerator" aria-label="Full specifications: Lyra Micro Incinerator" className="inline-flex items-center gap-1 mt-5 text-sm font-semibold text-primary-600 hover:gap-2 transition-all">
                   Full specifications <span>→</span>
                 </Link>
               </Reveal>
@@ -244,7 +244,7 @@ export default function ComboOfferPage() {
             <div className="grid sm:grid-cols-3 gap-6">
               {[
                 { icon: "⚖️", title: "Full Compliance", body: "SWM Rules 2016 requires both napkin access and safe disposal. This combo covers both in one order." },
-                { icon: "🚚", title: "Pan-India Delivery", body: "Delivered to your institution anywhere in India, with free shipping." },
+                { icon: "🚚", title: "Pan-India Delivery", body: "Delivered to your institution anywhere in India; delivery is charged by location." },
                 { icon: "🔧", title: "One Vendor, One Invoice", body: "Single order, single installation guide, single point of contact for warranty and support." },
               ].map((item, i) => (
                 <Reveal key={item.title} delay={i * 0.1} className="p-7 rounded-3xl border border-primary-100/60 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300">
@@ -286,7 +286,7 @@ export default function ComboOfferPage() {
                 🔥 Combo Offer
               </span>
               <h2 className="font-bold text-3xl sm:text-4xl text-white mb-3">
-                ₹{PRICE.toLocaleString("en-IN")} <span className="text-white/40 text-2xl font-medium">+ GST · Free delivery</span>
+                ₹{PRICE.toLocaleString("en-IN")} <span className="text-white/60 text-2xl font-medium">+ GST · delivery extra</span>
               </h2>
               <p className="text-white/60 mb-9">Push Button Vending Machine + Lyra Micro Incinerator. Order today.</p>
               <div className="flex flex-wrap justify-center gap-4">

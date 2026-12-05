@@ -307,7 +307,7 @@ export default function RentalGuidePost() {
               <p className="text-sm text-gray-600 mb-4">RFID from {rupees(p25.prices.rfid)}, IoT from {rupees(p25.prices.iot)} a month + GST. Book online in a few minutes.</p>
               <div className="flex flex-wrap gap-3 justify-center">
                 <Link href={RENTAL_PATH} className="px-5 py-2.5 bg-gradient-to-r from-primary-600 to-blue-500 text-white font-bold rounded-full text-sm">See rental plans</Link>
-                <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-green-500 text-white font-bold rounded-full text-sm">Ask our team</Link>
+                <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-[#15803d] text-white font-bold rounded-full text-sm">Ask our team</Link>
               </div>
             </div>
           </article>

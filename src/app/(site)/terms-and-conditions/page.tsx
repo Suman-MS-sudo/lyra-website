@@ -55,7 +55,7 @@ const sections = [
   {
     id: "products-and-pricing",
     title: "Products and Pricing",
-    body: "Product prices are published on our website in Indian Rupees, exclusive of 18% GST unless stated otherwise, and include delivery anywhere in India (shipping is free). Installation charges (where applicable) and other charges are communicated separately at the time of quotation. Lyra Enterprises reserves the right to update pricing, product specifications and availability without prior notice; the price confirmed on your accepted quotation applies to your order.",
+    body: "Product prices are published on our website in Indian Rupees, exclusive of 18% GST unless stated otherwise. Delivery is charged extra based on the delivery location and is paid separately. Installation charges (where applicable) and other charges are communicated separately at the time of quotation. Lyra Enterprises reserves the right to update pricing, product specifications and availability without prior notice; the price confirmed on your accepted quotation applies to your order.",
   },
   {
     id: "order-acceptance",

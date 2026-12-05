@@ -187,7 +187,7 @@ export default function ShopGrid() {
                   <ul className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                     {list.map((p, k) => (
                       <li key={p.slug}>
-                        <ProductCard product={p} index={k} priority={g.key === "vending-machine" && k < 3} />
+                        <ProductCard product={p} index={k} priority={g.key === "vending-machine" && k === 0} />
                       </li>
                     ))}
                   </ul>

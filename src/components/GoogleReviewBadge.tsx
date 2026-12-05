@@ -13,13 +13,14 @@ export default function GoogleReviewBadge({ className = "" }: { className?: stri
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Rated ${rating.toFixed(1)} out of 5 from ${count} Google reviews. Read all reviews on Google`}
       className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm shadow-sm transition-colors hover:border-primary-300 ${className}`}
     >
       <span className="text-amber-500" aria-hidden>
         ★★★★★
       </span>
+      <span className="sr-only">Rated</span>
       <strong className="text-slate-900">{rating.toFixed(1)}</strong>
+      <span className="sr-only">out of 5 from</span>
       <span className="text-slate-600">{count} Google reviews</span>
       <span className="font-semibold text-primary-600">Read all on Google →</span>
     </a>

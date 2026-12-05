@@ -125,7 +125,7 @@ export default function Customers() {
                 {...fade(i * 0.08)}
                 className="spotlight flex h-full flex-col rounded-[20px] border border-line bg-surface p-6 transition-shadow duration-300 hover:shadow-lift sm:p-7"
               >
-                <div className="flex gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+                <div className="flex gap-0.5 text-amber-400" role="img" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, k) => (
                     <IconStar key={k} className="h-4 w-4" />
                   ))}

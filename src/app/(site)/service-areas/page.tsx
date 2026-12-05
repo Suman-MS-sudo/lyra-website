@@ -144,7 +144,7 @@ export default function ServiceAreasPage() {
         <RentalBand />
         <CtaBand
           title="Not sure if we deliver to your location?"
-          body={<>We ship to every pincode in India. Tell us your city and facility type — we&apos;ll confirm the delivery time. Shipping is free.</>}
+          body={<>We ship to every pincode in India. Tell us your city and facility type — we&apos;ll confirm the delivery time and the delivery charge for your location.</>}
           primary={{ href: SITE.whatsapp, label: "WhatsApp Us" }}
         />
       </main>

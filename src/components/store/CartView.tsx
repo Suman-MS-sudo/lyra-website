@@ -155,7 +155,7 @@ export function OrderSummary({
         </div>
         <div className="flex justify-between text-body">
           <dt>Delivery</dt>
-          <dd className="text-right text-muted">Free across India</dd>
+          <dd className="text-right text-muted">Extra, by location (paid separately)</dd>
         </div>
         <div className="flex items-baseline justify-between border-t border-line pt-3.5">
           <dt className="font-semibold text-ink">Total payable now</dt>

@@ -84,7 +84,7 @@ export default function ProductImageGallery({ fullName, code, image, imageSize, 
       <button
         type="button"
         onClick={() => setZoom(true)}
-        aria-label="View image full size"
+        aria-label="Tap to enlarge: view image full size"
         className="relative flex aspect-[4/5] w-full flex-1 cursor-zoom-in items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white max-md:aspect-square max-md:rounded-[28px] max-md:border-transparent sm:aspect-square lg:aspect-[4/5]"
       >
         <Image

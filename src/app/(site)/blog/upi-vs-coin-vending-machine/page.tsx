@@ -76,7 +76,7 @@ const breadcrumbSchema = {
 const faqs: Faq[] = [
   {
     q: "What is the difference between a UPI and a coin sanitary napkin vending machine?",
-    a: "A coin machine such as the Lyra Solo Coin (₹13,500) accepts ₹5 coins and needs no internet. A UPI machine such as the Lyra Solo QR (₹19,500) accepts payment from any UPI app over a SIM connection and has no coin slot. The Solo WiFi (₹24,500) accepts both UPI and coins and adds a live cloud dashboard. Prices are ex-GST, with free delivery across India.",
+    a: "A coin machine such as the Lyra Solo Coin (₹13,500) accepts ₹5 coins and needs no internet. A UPI machine such as the Lyra Solo QR (₹19,500) accepts payment from any UPI app over a SIM connection and has no coin slot. The Solo WiFi (₹24,500) accepts both UPI and coins and adds a live cloud dashboard. Prices are ex-GST, plus delivery charged by location.",
   },
   {
     q: "Does a coin-operated napkin vending machine need internet?",
@@ -217,7 +217,7 @@ export default function BlogPost2() {
             <p className="text-sm text-gray-600 mb-4">Compare all models side by side with prices.</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/products/sanitary-napkin-vending-machines" className="px-5 py-2.5 bg-gradient-to-r from-primary-600 to-blue-500 text-white font-bold rounded-full text-sm">Compare All Models</Link>
-              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-green-500 text-white font-bold rounded-full text-sm">Ask Our Team</Link>
+              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-[#15803d] text-white font-bold rounded-full text-sm">Ask Our Team</Link>
             </div>
           </div>
         </article>

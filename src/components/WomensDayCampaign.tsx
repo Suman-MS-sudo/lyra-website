@@ -132,7 +132,7 @@ export default function WomensDayCampaign() {
               </Link>
             </div>
 
-            <p className="text-white/40 text-xs mt-5">* Valid till March 8, 2026 · T&amp;C apply</p>
+            <p className="text-white/60 text-xs mt-5">* Valid till March 8, 2026 · T&amp;C apply</p>
           </div>
 
           {/* Right — Animated Woman Illustration */}
@@ -188,11 +188,11 @@ export default function WomensDayCampaign() {
           </p>
           <div className="flex items-start justify-center gap-3 sm:gap-5">
             <CountUnit value={countdown.days} label="Days" />
-            <span className="text-white/40 font-black text-3xl mt-2.5">:</span>
+            <span className="text-white/60 font-black text-3xl mt-2.5">:</span>
             <CountUnit value={countdown.hours} label="Hours" />
-            <span className="text-white/40 font-black text-3xl mt-2.5">:</span>
+            <span className="text-white/60 font-black text-3xl mt-2.5">:</span>
             <CountUnit value={countdown.minutes} label="Minutes" />
-            <span className="text-white/40 font-black text-3xl mt-2.5">:</span>
+            <span className="text-white/60 font-black text-3xl mt-2.5">:</span>
             <CountUnit value={countdown.seconds} label="Seconds" />
           </div>
           <p className="text-center text-blue-200/60 text-xs mt-5 font-semibold">

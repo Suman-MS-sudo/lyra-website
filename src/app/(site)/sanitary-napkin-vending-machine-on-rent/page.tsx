@@ -348,7 +348,7 @@ export default function RentalPage() {
               <div className="mt-5 flex items-end justify-center gap-2">
                 {models.map((m) => (
                   <span key={m.slug} className="relative h-28 w-20">
-                    <Image src={m.product.image} alt={`${m.product.fullName} on rent`} fill sizes="80px" priority className="product-shot object-contain" />
+                    <Image src={m.product.image} alt={`${m.product.fullName} on rent`} fill sizes="80px" className="product-shot object-contain" />
                   </span>
                 ))}
               </div>

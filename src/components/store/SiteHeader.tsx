@@ -138,9 +138,9 @@ export default function SiteHeader() {
             <IconMenu />
           </button>
 
-          <Link href="/" className="flex min-h-[40px] min-w-[40px] flex-none items-center gap-2.5" aria-label="Lyra Enterprises home">
+          <Link href="/" className="flex min-h-[40px] min-w-[40px] flex-none items-center gap-2.5" aria-label="Lyra Enterprises ISO 9001:2015 certified, home page">
             <span className="relative h-9 w-9 flex-none">
-              <Image src="/images/logo.png" alt="" fill sizes="36px" quality={60} className="object-contain" priority />
+              <Image src="/images/logo.png" alt="" fill sizes="36px" quality={60} className="object-contain" />
             </span>
             <span className="min-w-0 leading-tight md:hidden">
               <span className="block font-display text-[15px] font-semibold tracking-tight text-ink">Lyra Enterprises</span>
@@ -583,7 +583,7 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
               <a href={`tel:${PHONE}`} className="btn btn-secondary" aria-label={`Call ${PHONE_DISPLAY}`}>
                 <IconPhone className="h-4 w-4" /> Call
               </a>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white hover:bg-[#1fb457]">
+              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn bg-[#15803d] text-white hover:bg-[#166534]">
                 <IconWhatsApp className="h-4 w-4" /> WhatsApp
               </a>
             </div>

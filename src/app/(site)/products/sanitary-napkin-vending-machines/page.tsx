@@ -120,7 +120,7 @@ export default function VendingMachinesPage() {
           title={<>Sanitary Napkin <span className="text-gradient">Vending Machines</span></>}
           lead={
             <p>
-              8 models to match every budget and facility — from ₹12,000 push-button dispensers to touchless wave-sensor units and IoT-enabled smart machines with UPI payments and cloud analytics. Manufactured in Chennai, delivered across India. Prices exclude 18% GST; delivery is free.
+              8 models to match every budget and facility — from ₹12,000 push-button dispensers to touchless wave-sensor units and IoT-enabled smart machines with UPI payments and cloud analytics. Manufactured in Chennai, delivered across India. Prices exclude 18% GST; delivery is charged extra by location.
             </p>
           }
           points={["1-Year Warranty", "Pan-India Delivery", "Free Installation Support"]}
@@ -135,8 +135,8 @@ export default function VendingMachinesPage() {
 
         <section id="models" className="scroll-mt-36 bg-canvas py-14 sm:py-20">
           <div className="lyra-container grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {vendingMachines.map((p, k) => (
-              <CategoryProductCard key={p.slug} p={p} priority={k < 3} />
+            {vendingMachines.map((p) => (
+              <CategoryProductCard key={p.slug} p={p} />
             ))}
           </div>
         </section>
@@ -164,9 +164,9 @@ export default function VendingMachinesPage() {
                       return (
                         <td key={p.slug} className="px-4 py-3.5 text-center text-body">
                           {val === "Yes" ? (
-                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" aria-label="Yes"><IconCheck className="h-3.5 w-3.5" strokeWidth={2.4} /></span>
+                            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" role="img" aria-label="Yes"><IconCheck className="h-3.5 w-3.5" strokeWidth={2.4} /></span>
                           ) : val === "No" ? (
-                            <span className="text-muted" aria-label="No">—</span>
+                            <span className="text-muted" role="img" aria-label="No">—</span>
                           ) : (
                             val
                           )}
@@ -178,6 +178,14 @@ export default function VendingMachinesPage() {
               </tbody>
             </table>
           </div>
+          <p className="mt-6 text-sm leading-relaxed text-body">
+            Buying guides:{" "}
+            <Link href="/blog/manual-vs-automatic-napkin-vending-machine" className="font-medium text-brand hover:underline">manual vs automatic napkin vending machines</Link>,{" "}
+            <Link href="/blog/upi-vs-coin-vending-machine" className="font-medium text-brand hover:underline">UPI vs coin vending machines</Link>{" "}
+            and the{" "}
+            <Link href="/products/vending-incinerator-bundle" className="font-medium text-brand hover:underline">vending machine and incinerator bundle</Link>. Every model is made in Chennai by{" "}
+            <Link href="/about" className="font-medium text-brand hover:underline">Lyra Enterprises, the manufacturer</Link>.
+          </p>
         </Section>
 
         {/* Tamil explainer for Tamil-language searches (நாப்கின் வெண்டிங் மெஷின்). */}
@@ -194,12 +202,12 @@ export default function VendingMachinesPage() {
               <h3 className="font-display text-lg font-semibold text-ink">நாப்கின் வெண்டிங் மெஷின் விலை எவ்வளவு?</h3>
               <p>
                 Lyra Enterprises சென்னையில் 8 மாடல்களைத் தயாரிக்கிறது. விலை {formatINR(Math.min(...vendingMachines.map((p) => p.price)))} முதல்{" "}
-                {formatINR(Math.max(...vendingMachines.map((p) => p.price)))} வரை (18% GST தனி). இந்தியா முழுவதும் டெலிவரி இலவசம். ஒவ்வொரு மெஷினுக்கும் 1 ஆண்டு
+                {formatINR(Math.max(...vendingMachines.map((p) => p.price)))} வரை (18% GST தனி). இந்தியா முழுவதும் டெலிவரி உண்டு; டெலிவரி கட்டணம் இடத்தைப் பொறுத்து தனியாகச் செலுத்த வேண்டும். ஒவ்வொரு மெஷினுக்கும் 1 ஆண்டு
                 வாரண்டி உண்டு.
               </p>
               <p>
                 <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">முழு விலைப் பட்டியலைப் பாருங்கள்</Link>{" "}
-                அல்லது <a href={`tel:${SITE.phone}`} className="font-medium text-brand hover:underline">{SITE.phoneDisplay}</a> என்ற எண்ணில் அழையுங்கள்.
+                அல்லது <a href={`tel:${SITE.phone.replace(/-/g, "")}`} className="font-medium text-brand hover:underline">{SITE.phoneDisplay}</a> என்ற எண்ணில் அழையுங்கள்.
               </p>
             </div>
           </div>

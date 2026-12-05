@@ -405,6 +405,7 @@ function Confirmation({ done }: { done: Done }) {
   const wa = `https://wa.me/918122378860?text=${encodeURIComponent(`Hi! I just placed order ${done.ref} on your website: ${done.summary}.`)}`;
   return (
     <div>
+      <DeliveryChargeNotice orderRef={done.ref} />
       <CheckoutSteps current={2} />
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -416,7 +417,7 @@ function Confirmation({ done }: { done: Done }) {
           initial={{ scale: 0.4, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.1 }}
-          className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white"
+          className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#047857] text-white"
         >
           <IconCheck className="h-8 w-8" strokeWidth={2.4} />
         </motion.span>
@@ -429,7 +430,7 @@ function Confirmation({ done }: { done: Done }) {
           · Payment <span className="font-mono">{done.paymentId}</span>
         </p>
         <p className="mt-5 text-[15px] leading-relaxed text-body">
-          We received {inr(done.amount)}. Our team will call you within one working day to confirm the dispatch date. Delivery is free.
+          We received {inr(done.amount)}. Our team will call you within one working day to confirm the dispatch date and the delivery charge for your location, which is paid separately.
         </p>
         <p
           aria-live="polite"
@@ -448,7 +449,7 @@ function Confirmation({ done }: { done: Done }) {
         </p>
         <GoogleCustomerReviewsOptIn orderId={done.ref} email={done.email} />
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-[#25D366] text-white hover:bg-[#1fb457]">
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-[#15803d] text-white hover:bg-[#166534]">
             <IconWhatsApp className="h-4 w-4" /> Message us on WhatsApp
           </a>
           <Link href="/products" className="btn btn-secondary">
@@ -457,5 +458,39 @@ function Confirmation({ done }: { done: Done }) {
         </div>
       </motion.div>
     </div>
+  );
+}
+
+/** Pops up once the order is placed: the paid amount does not include delivery, which Lyra quotes afterwards. */
+function DeliveryChargeNotice({ orderRef }: { orderRef: string }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="delivery-notice-title"
+      className="w-[calc(100%-2rem)] max-w-md rounded-[24px] border border-line bg-surface p-0 text-left text-body shadow-2xl backdrop:bg-black/60"
+    >
+      <div className="p-6 sm:p-7">
+        <h2 id="delivery-notice-title" className="text-lg font-semibold tracking-tight text-ink">
+          Delivery charges are separate
+        </h2>
+        <p className="mt-3 text-[15px] leading-relaxed">
+          Your payment covers the products and GST only. The shipping cost depends on your location, and Lyra will
+          inform you of it after your order is placed. Delivery is paid separately.
+        </p>
+        <p className="mt-3 text-sm text-muted">
+          Our team will call you within one working day about order <strong className="font-mono text-ink">{orderRef}</strong>.
+        </p>
+        <form method="dialog" className="mt-6">
+          <button type="submit" className="btn btn-primary w-full" autoFocus>
+            OK, understood
+          </button>
+        </form>
+      </div>
+    </dialog>
   );
 }

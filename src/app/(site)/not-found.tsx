@@ -53,7 +53,7 @@ export default function NotFound() {
 
         <p className="mt-10 text-sm text-gray-400">
           Need help? Call{" "}
-          <a href={`tel:${SITE.phone}`} className="text-primary-600 hover:underline">
+          <a href={`tel:${SITE.phone.replace(/-/g, "")}`} className="text-primary-600 hover:underline">
             {SITE.phoneDisplay}
           </a>
         </p>

@@ -44,7 +44,7 @@ export default function ProductPicks({ items, columns = 4 }: { items: Pick[]; co
               {desc && <p className="mt-3 flex-1 text-[13.5px] leading-relaxed text-body">{desc}</p>}
               <div className="mt-5 grid gap-2">
                 <AddToCartButton slug={p.slug} name={p.fullName} price={p.price} qty={stepFor(p.category)} variant="block" />
-                <Link href={`/products/${p.slug}#enquiry`} className="py-1.5 text-center text-[13px] font-semibold text-brand hover:underline">
+                <Link href={`/products/${p.slug}#enquiry`} aria-label={`Details & formal quote: ${p.fullName}`} className="py-1.5 text-center text-[13px] font-semibold text-brand hover:underline">
                   Details &amp; formal quote →
                 </Link>
               </div>

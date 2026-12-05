@@ -81,11 +81,11 @@ const schema = {
 
 const YesNo = ({ v }: { v?: string }) =>
   v === "Yes" ? (
-    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" aria-label="Yes">
+    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" role="img" aria-label="Yes">
       <IconCheck className="h-3.5 w-3.5" strokeWidth={2.4} />
     </span>
   ) : v === "No" ? (
-    <span className="text-muted" aria-label="No">—</span>
+    <span className="text-muted" role="img" aria-label="No">—</span>
   ) : (
     <>{v ?? "—"}</>
   );

@@ -28,14 +28,14 @@ export default function StickyBar({ price }: { price: number }) {
             <div className="hidden sm:block">
               <p className="text-[11px] text-gray-400 uppercase font-semibold tracking-wide">Combo Offer</p>
               <p className="text-xl font-bold text-gray-900">
-                ₹{price.toLocaleString("en-IN")} <span className="text-xs font-medium text-gray-400">+ GST · Free delivery</span>
+                ₹{price.toLocaleString("en-IN")} <span className="text-xs font-medium text-gray-400">+ GST · delivery extra</span>
               </p>
             </div>
             <p className="sm:hidden text-lg font-bold text-gray-900">
               ₹{price.toLocaleString("en-IN")}
             </p>
             <WhatsAppCTA
-              text="Hi! I'm interested in the Push Button Vending Machine + Lyra Micro Incinerator combo offer at ₹19,999 + GST with free delivery. Please share more details."
+              text="Hi! I'm interested in the Push Button Vending Machine + Lyra Micro Incinerator combo offer at ₹19,999 + GST, plus delivery charged by location. Please share more details."
               className="flex-1 sm:flex-none text-center px-6 py-3 bg-gradient-to-r from-primary-600 to-blue-500 text-white font-bold rounded-full shadow-lg hover:-translate-y-0.5 transition-all duration-200 text-sm"
             />
           </div>

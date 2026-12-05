@@ -41,6 +41,13 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      {
+        // Static images are cached for a year. When replacing an image, give it a new file name
+        // (or a ?v= query), otherwise browsers and the image optimiser keep serving the old one.
+        // /_next/static is already served immutable by Next.js.
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
   async redirects() {

@@ -50,7 +50,7 @@ export default function CategoryProductCard({ p, priority = false }: { p: Produc
           <div className="flex items-end justify-between gap-3">
             <p>
               <span className="font-display text-2xl font-semibold tracking-tight text-ink tabular">{formatINR(p.price)}</span>
-              <span className="block text-[11.5px] text-muted">+ 18% GST · free delivery</span>
+              <span className="block text-[11.5px] text-muted">+ 18% GST · delivery extra</span>
             </p>
             <div className="flex gap-3 text-[13px] font-semibold">
               <Link href={`/products/${p.slug}`} className="py-2 text-brand hover:underline">

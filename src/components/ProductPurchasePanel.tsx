@@ -187,7 +187,7 @@ export default function ProductPurchasePanel({ product }: ProductPurchasePanelPr
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-300">Product</p>
           <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">{product.name}</h3>
           <p className="mt-2 text-sm text-white/75">{product.fullName}</p>
-          <p className="mt-1 text-xs font-mono text-white/40">{product.code}</p>
+          <p className="mt-1 text-xs font-mono text-white/60">{product.code}</p>
 
           <div className="mt-8 space-y-3 text-sm">
             <div className="flex items-center gap-3 text-white/80">
@@ -213,7 +213,7 @@ export default function ProductPurchasePanel({ product }: ProductPurchasePanelPr
           </div>
 
           <div className="mt-8 border-t border-white/10 pt-6">
-            <p className="text-xs text-white/40 mb-3">Or contact us directly</p>
+            <p className="text-xs text-white/60 mb-3">Or contact us directly</p>
             <a
               href="https://wa.me/918122378860"
               onClick={() => trackLead("whatsapp", `product-${product.slug}`)}

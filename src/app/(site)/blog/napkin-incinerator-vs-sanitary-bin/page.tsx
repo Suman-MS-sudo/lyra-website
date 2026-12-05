@@ -84,7 +84,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How much does a sanitary napkin incinerator cost?",
-    a: "Lyra incinerators cost ₹13,000 (Micro), ₹16,000 (Mini) and ₹40,000 (Maxi), ex-GST, with free delivery across India. The only running cost is electricity while a cycle runs.",
+    a: "Lyra incinerators cost ₹13,000 (Micro), ₹16,000 (Mini) and ₹40,000 (Maxi), ex-GST, plus delivery charged by location. The only running cost is electricity while a cycle runs.",
   },
 ];
 
@@ -222,7 +222,7 @@ export default function BlogPost3() {
             <p className="text-sm text-gray-600 mb-4">Micro, Mini and Maxi — all CPCB & SWM compliant.</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/products/sanitary-napkin-incinerators" className="px-5 py-2.5 bg-gradient-to-r from-primary-600 to-blue-500 text-white font-bold rounded-full text-sm">View Incinerators</Link>
-              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-green-500 text-white font-bold rounded-full text-sm">WhatsApp Us</Link>
+              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-[#15803d] text-white font-bold rounded-full text-sm">WhatsApp Us</Link>
             </div>
           </div>
         </article>

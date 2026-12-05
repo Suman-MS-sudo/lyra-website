@@ -5,7 +5,7 @@
 export const homeFaqs: { q: string; a: string }[] = [
   {
     q: "What is the price of a sanitary napkin vending machine in India?",
-    a: "Lyra Enterprises machines start at ₹12,000 for the Push Button model, then ₹13,500 Solo Coin, ₹15,500 Solo Multi-Coin, ₹16,000 Solo RFID, ₹19,500 Solo QR (UPI), ₹23,000 Solo Wave, ₹24,500 Solo WiFi and ₹26,500 Solo Ethernet. Prices exclude 18% GST, and delivery is free across India.",
+    a: "Lyra Enterprises machines start at ₹12,000 for the Push Button model, then ₹13,500 Solo Coin, ₹15,500 Solo Multi-Coin, ₹16,000 Solo RFID, ₹19,500 Solo QR (UPI), ₹23,000 Solo Wave, ₹24,500 Solo WiFi and ₹26,500 Solo Ethernet. Prices exclude 18% GST, and delivery is charged extra based on location.",
   },
   {
     q: "Can I rent a sanitary napkin vending machine instead of buying one?",
@@ -37,7 +37,7 @@ export const homeFaqs: { q: string; a: string }[] = [
   },
   {
     q: "What does a sanitary napkin incinerator cost?",
-    a: "Lyra incinerators cost ₹13,000 for the Micro (1–5 napkins/cycle), ₹16,000 for the Mini (5–15 napkins/cycle) and ₹40,000 for the Maxi (25–50 napkins/cycle), plus GST, with free delivery across India.",
+    a: "Lyra incinerators cost ₹13,000 for the Micro (1–5 napkins/cycle), ₹16,000 for the Mini (5–15 napkins/cycle) and ₹40,000 for the Maxi (25–50 napkins/cycle), plus GST, plus delivery charged by location.",
   },
   {
     q: "Where can I buy a sanitary napkin vending machine in India?",

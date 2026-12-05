@@ -27,14 +27,14 @@ const returnTerms = {
 /**
  * Shared schema.org Offer fields (price validity, shipping, returns) so every Product
  * snippet on the site states the same terms as the policy pages and the Merchant Center feed.
- * Delivery is free across India (from 5 December 2026), so shippingRate is 0 INR.
+ * Delivery is charged by location and paid separately, so no fixed shippingRate is published:
+ * the charge for each pincode is quoted when the order is confirmed.
  */
 export const offerPolicies = {
   // Date the current pricelist took effect.
   validFrom: "2026-09-25",
   shippingDetails: {
     "@type": "OfferShippingDetails",
-    shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "INR" },
     shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
     deliveryTime: {
       "@type": "ShippingDeliveryTime",

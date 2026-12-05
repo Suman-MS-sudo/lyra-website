@@ -163,7 +163,7 @@ export default function SolutionsHub() {
             <div className="mt-16">
               <p className="kicker">Quick pick</p>
               <h2 className="mt-3 text-[1.85rem] font-semibold tracking-tight text-ink sm:text-4xl">Quick pick: recommended setup by sector</h2>
-              <p className="mt-2 text-sm text-muted">Prices ex-GST, with free delivery across India.</p>
+              <p className="mt-2 text-sm text-muted">Prices ex-GST; delivery is charged extra by location.</p>
               <p className="table-hint">Swipe sideways to see every column →</p>
               <div className="table-scroll mt-6 overflow-x-auto rounded-[20px] border border-line bg-surface">
                 <table className="w-full min-w-[640px] text-sm">

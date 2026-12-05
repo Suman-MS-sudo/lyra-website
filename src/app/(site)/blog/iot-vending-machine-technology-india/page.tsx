@@ -172,7 +172,7 @@ export default function IoTTechnologyPost() {
             <p className="text-sm text-gray-600 mb-4">Full specs, FAQs and pricing for Solo WiFi, Ethernet and RFID.</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/products/solo-wifi-vending-machine" className="px-5 py-2.5 bg-gradient-to-r from-primary-600 to-blue-500 text-white font-bold rounded-full text-sm">View Solo WiFi</Link>
-              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-green-500 text-white font-bold rounded-full text-sm">Ask Our Team</Link>
+              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-[#15803d] text-white font-bold rounded-full text-sm">Ask Our Team</Link>
             </div>
           </div>
         </article>

@@ -196,7 +196,7 @@ export default function BlogPost1() {
             <p className="text-sm text-gray-600 mb-4">Pan-India delivery. 1-year warranty.</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/products/push-button-vending-machine" className="px-5 py-2.5 bg-gradient-to-r from-primary-600 to-blue-500 text-white font-bold rounded-full text-sm">View School Models</Link>
-              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-green-500 text-white font-bold rounded-full text-sm">WhatsApp Us</Link>
+              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-[#15803d] text-white font-bold rounded-full text-sm">WhatsApp Us</Link>
             </div>
           </div>
         </article>

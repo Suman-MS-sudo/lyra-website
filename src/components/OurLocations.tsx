@@ -69,6 +69,7 @@ export default function OurLocations() {
               )}
               <Link
                 href={loc.mapUrl}
+                aria-label={`View on Google Maps: ${loc.name}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-gray-500 hover:text-primary-600 transition-colors"

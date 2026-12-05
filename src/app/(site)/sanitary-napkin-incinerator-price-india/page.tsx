@@ -25,7 +25,7 @@ const mini = bySlug("lyra-mini-incinerator");
 const maxi = bySlug("lyra-maxi-incinerator");
 
 const TITLE = `Sanitary Napkin Incinerator Price List 2026 | From ${formatINR(lowest)}`;
-const DESC = `Sanitary napkin incinerator price in India: Lyra Micro ${formatINR(micro.price)}, Mini ${formatINR(mini.price)} and Maxi ${formatINR(maxi.price)} + 18% GST, with capacity per cycle and free delivery across India.`;
+const DESC = `Sanitary napkin incinerator price in India: Lyra Micro ${formatINR(micro.price)}, Mini ${formatINR(mini.price)} and Maxi ${formatINR(maxi.price)} + 18% GST, with capacity per cycle and delivery charged by location.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -60,7 +60,7 @@ const rows = incinerators.map((p) => ({
 const faqs = [
   {
     q: "What is the price of a sanitary napkin incinerator in India?",
-    a: `Lyra sanitary napkin incinerators cost ${formatINR(lowest)} to ${formatINR(highest)} before GST: the Micro is ${formatINR(micro.price)}, the Mini ${formatINR(mini.price)} and the Maxi ${formatINR(maxi.price)}. Including 18% GST, that is ${formatINR(priceInclGst(lowest))} to ${formatINR(priceInclGst(highest))}. Delivery is free across India.`,
+    a: `Lyra sanitary napkin incinerators cost ${formatINR(lowest)} to ${formatINR(highest)} before GST: the Micro is ${formatINR(micro.price)}, the Mini ${formatINR(mini.price)} and the Maxi ${formatINR(maxi.price)}. Including 18% GST, that is ${formatINR(priceInclGst(lowest))} to ${formatINR(priceInclGst(highest))}. Delivery is charged extra based on location.`,
   },
   {
     q: "Which is the cheapest sanitary napkin incinerator?",
@@ -160,7 +160,7 @@ export default function IncineratorPricePage() {
                   Lyra&apos;s 3 models cost <strong>{formatINR(lowest)} to {formatINR(highest)}</strong>.
                 </p>
                 <p className="mt-2 text-body">
-                  GST is not included: add 18%, which makes {formatINR(priceInclGst(lowest))} to {formatINR(priceInclGst(highest))}. Delivery is free across India.
+                  GST is not included: add 18%, which makes {formatINR(priceInclGst(lowest))} to {formatINR(priceInclGst(highest))}. Delivery is charged extra based on location.
                 </p>
               </div>
               <p>
@@ -216,7 +216,7 @@ export default function IncineratorPricePage() {
           <div className="mt-8">
             <Callout
               title="Combo: vending machine + incinerator"
-              body="Push Button vending machine with Lyra Micro incinerator for ₹19,999 + GST, with free delivery."
+              body="Push Button vending machine with Lyra Micro incinerator for ₹19,999 + GST, plus delivery charged by location."
               href="/offers/push-button-micro-combo"
               label="See the combo offer →"
             />
@@ -231,7 +231,7 @@ export default function IncineratorPricePage() {
               ["IoT module", "The Mini and Maxi take an optional WiFi module for remote temperature logging, priced on request."],
               ["Electricity", `The only running cost. Each model draws ${spec(micro, "Power Consumption")} while a cycle runs, and a start-up timer saves power.`],
               ["Quantity", "Volume pricing applies from 5 units. Schools, CSR and government buyers can also order through GeM."],
-              ["Delivery", `Free to any pincode in India. Dispatch takes ${HANDLING_DAYS.min}–${HANDLING_DAYS.max} business days and transit ${TRANSIT_DAYS.min}–${TRANSIT_DAYS.max} business days.`],
+              ["Delivery", `Charged extra based on your location and paid separately. Dispatch takes ${HANDLING_DAYS.min}–${HANDLING_DAYS.max} business days and transit ${TRANSIT_DAYS.min}–${TRANSIT_DAYS.max} business days.`],
             ].map(([t, b]) => (
               <div key={t} className="rounded-[20px] border border-line bg-surface p-6">
                 <h3 className="font-display text-base font-semibold text-ink">{t}</h3>

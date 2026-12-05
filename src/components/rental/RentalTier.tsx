@@ -50,7 +50,7 @@ export function TierToggle({ tier, setTier, className = "" }: TierState & { clas
             }`}
           >
             <span className="block text-sm font-semibold">{t.id === "rfid" ? "RFID machine" : "IoT machine"}</span>
-            <span className={`block text-[11.5px] ${on ? "text-white/80" : "text-muted"}`}>{TIER_NOTES[t.id]}</span>
+            <span className={`block text-[11.5px] ${on ? "text-white" : "text-muted"}`}>{TIER_NOTES[t.id]}</span>
           </button>
         );
       })}

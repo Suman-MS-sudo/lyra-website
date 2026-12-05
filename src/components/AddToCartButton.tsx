@@ -65,9 +65,12 @@ export default function AddToCartButton({ slug, name, price, variant = "block", 
   const wrap = variant === "compact" ? `inline-flex ${className}` : `w-full ${className}`;
 
   if (count === 0) {
+    // The accessible name starts with the visible text (WCAG 2.5.3) and adds the product,
+    // so every "Add to cart" button on a page has a unique name.
+    const visible = qty > 1 ? (variant === "compact" ? `Add ${fmt(qty)}` : `Add ${fmt(qty)} to cart`) : "Add to cart";
     return (
       <div className={wrap}>
-        <button type="button" onClick={() => inc(true)} className={addBtn[variant]} aria-label={`Add ${name} to cart`}>
+        <button type="button" onClick={() => inc(true)} className={addBtn[variant]} aria-label={`${visible}: ${name}`}>
           <IconBag className={variant === "compact" ? "h-3.5 w-3.5 max-[359px]:hidden" : "h-[18px] w-[18px]"} />
           {qty > 1 ? (variant === "compact" ? `Add ${fmt(qty)}` : <>Add {fmt(qty)}<span className="max-md:hidden"> to cart</span></>) : "Add to cart"}
         </button>

@@ -23,7 +23,7 @@ const highestVending = Math.max(...vendingMachines.map((p) => p.price));
 const lowestIncinerator = Math.min(...incinerators.map((p) => p.price));
 const TITLE = `Sanitary Napkin Vending Machine Price in India 2026 | ${formatINR(lowestVending)}–${formatINR(highestVending)}`;
 // Listed prices are ex-GST; the table also shows each GST-inclusive total.
-const DESC = `Pad vending machine price 2026: 8 sanitary napkin vending machines from ${formatINR(lowestVending)} to ${formatINR(highestVending)} + 18% GST, free delivery across India. Incinerators from ${formatINR(lowestIncinerator)}.`;
+const DESC = `Pad vending machine price 2026: 8 sanitary napkin vending machines from ${formatINR(lowestVending)} to ${formatINR(highestVending)} + 18% GST, delivery extra by location. Incinerators from ${formatINR(lowestIncinerator)}.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -78,7 +78,7 @@ const incHigh = Math.max(...incinerators.map((p) => p.price));
 const faqs = [
   {
     q: "What is the price of a sanitary napkin vending machine in India?",
-    a: `Lyra Enterprises sanitary napkin vending machines cost ${formatINR(lowest)} to ${formatINR(highest)} ex-GST. The Push Button model starts at ${formatINR(lowest)} and the Solo Ethernet IoT model is ${formatINR(highest)}. GST at 18% is extra, and delivery is free across India.`,
+    a: `Lyra Enterprises sanitary napkin vending machines cost ${formatINR(lowest)} to ${formatINR(highest)} ex-GST. The Push Button model starts at ${formatINR(lowest)} and the Solo Ethernet IoT model is ${formatINR(highest)}. GST at 18% is extra, and delivery is charged extra based on location.`,
   },
   {
     q: "What is the monthly rent for a sanitary napkin vending machine?",
@@ -90,7 +90,7 @@ const faqs = [
   },
   {
     q: "Does the price include delivery and installation?",
-    a: "Delivery is included: it is free to any pincode in India, and machines dispatch from our Chennai facility. Installation guidance and remote support are included, and on-site installation is available across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana.",
+    a: "Delivery is not included: it is charged extra based on your location and paid separately, and we confirm the charge when we confirm your order. Machines dispatch from our Chennai facility. Installation guidance and remote support are included, and on-site installation is available across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana.",
   },
   {
     q: "What is the cheapest sanitary napkin vending machine?",
@@ -110,13 +110,13 @@ const faqs = [
   },
   {
     q: "Is there a combo price for a vending machine and incinerator?",
-    a: `Yes. The Push Button vending machine plus Lyra Micro incinerator combo is ₹19,999 + GST with free delivery (${formatINR(priceInclGst(19999))} including 18% GST), which covers both dispensing and SWM Rules 2016-compliant disposal in one order.`,
+    a: `Yes. The Push Button vending machine plus Lyra Micro incinerator combo is ₹19,999 + GST, plus delivery charged by location (${formatINR(priceInclGst(19999))} including 18% GST), which covers both dispensing and SWM Rules 2016-compliant disposal in one order.`,
   },
   // The next three answer follow-up questions that show up verbatim in Search
   // Console ("with gst price", "how many years does it last", "how to use").
   {
     q: "What is the price of a sanitary napkin vending machine including GST?",
-    a: `Including 18% GST, Lyra vending machines cost ${formatINR(priceInclGst(lowest))} (Push Button) to ${formatINR(priceInclGst(highest))} (Solo Ethernet). For example, the UPI QR model is ${formatINR(19500)} + ${formatINR(19500 * 0.18)} GST = ${formatINR(priceInclGst(19500))}. Delivery is free across India.`,
+    a: `Including 18% GST, Lyra vending machines cost ${formatINR(priceInclGst(lowest))} (Push Button) to ${formatINR(priceInclGst(highest))} (Solo Ethernet). For example, the UPI QR model is ${formatINR(19500)} + ${formatINR(19500 * 0.18)} GST = ${formatINR(priceInclGst(19500))}. Delivery is charged extra based on location.`,
   },
   {
     q: "How long does a sanitary napkin vending machine last?",
@@ -237,7 +237,7 @@ export default function PricePage() {
                   <strong>{formatINR(lowest)}</strong>. All 8 models cost <strong>{formatINR(lowest)} to {formatINR(highest)}</strong>.
                 </p>
                 <p className="mt-2 text-body">
-                  GST is not included: add 18%, which makes {formatINR(priceInclGst(lowest))} to {formatINR(priceInclGst(highest))}. Delivery is free across India.
+                  GST is not included: add 18%, which makes {formatINR(priceInclGst(lowest))} to {formatINR(priceInclGst(highest))}. Delivery is charged extra based on location.
                 </p>
               </div>
               <p>
@@ -246,7 +246,7 @@ export default function PricePage() {
                 <strong className="text-ink">{formatINR(incLow)}</strong> to <strong className="text-ink">{formatINR(incHigh)}</strong>. Manufactured in Chennai and
                 supplied across India.
               </p>
-              <p className="mt-3 text-sm text-muted">Prices are ex-GST pricelist MRP. GST at 18% is extra; delivery is free across India.</p>
+              <p className="mt-3 text-sm text-muted">Prices are ex-GST pricelist MRP. GST at 18% is extra; delivery is charged extra based on location.</p>
               <p className="mt-1 text-sm text-muted">
                 Last updated: <time dateTime="2026-12">December 2026</time>
               </p>
@@ -348,7 +348,7 @@ export default function PricePage() {
           <div className="mt-8">
             <Callout
               title="Combo: vending machine + incinerator"
-              body="Push Button vending machine with Lyra Micro incinerator for ₹19,999 + GST, with free delivery."
+              body="Push Button vending machine with Lyra Micro incinerator for ₹19,999 + GST, plus delivery charged by location."
               href="/offers/push-button-micro-combo"
               label="See the combo offer →"
             />
@@ -359,7 +359,7 @@ export default function PricePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[
               ["GST", "18% is added to every listed price at billing."],
-              ["Delivery", "free to any pincode in India. Machines dispatch from Chennai and take about 3–7 business days."],
+              ["Delivery", "charged extra based on your location (pincode) and paid separately. Machines dispatch from Chennai and take about 3–7 business days to arrive."],
               ["Running cost", "the Push Button, coin, multi-coin, wave, WiFi and Ethernet models need no SIM. The Solo QR uses a SIM whose monthly recharge you manage."],
               ["Quantity", "volume pricing applies from 5 units. CSR, school and government purchases can also go through GeM."],
               ["Add-ons", "some incinerators support an optional WiFi IoT module for remote temperature logging."],

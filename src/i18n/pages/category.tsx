@@ -73,11 +73,11 @@ export default function LocalizedCategoryPage({ code }: { code: TranslatedLocale
       label: t.ui.cloudReports,
       value: (s) =>
         vendingMachines.find((p) => p.slug === s)?.compare?.cloudReports === "Yes" ? (
-          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" aria-label={t.ui.yes}>
+          <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" role="img" aria-label={t.ui.yes}>
             <IconCheck className="h-3.5 w-3.5" strokeWidth={2.4} />
           </span>
         ) : (
-          <span className="text-muted" aria-label={t.ui.no}>—</span>
+          <span className="text-muted" role="img" aria-label={t.ui.no}>—</span>
         ),
     },
     { label: t.ui.priceExGst, value: (s) => <span className="font-semibold text-ink tabular">{formatINR(vendingMachines.find((p) => p.slug === s)!.price)}</span> },

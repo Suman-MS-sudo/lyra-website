@@ -220,6 +220,7 @@ export default function CategoryRail() {
               <li key={label}>
                 <Link
                   href={href}
+                  aria-label={`${label}: show all ${label.toLowerCase()} models`}
                   className="group inline-flex h-10 items-center gap-2 rounded-full border border-line bg-canvas px-4 text-sm font-medium text-ink transition-colors hover:border-primary-600 hover:bg-primary-600 hover:text-white"
                 >
                   <Icon className="h-4 w-4 text-brand transition-colors group-hover:text-white" />

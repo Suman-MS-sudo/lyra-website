@@ -151,7 +151,7 @@ export default function CartDrawer() {
                       <dd className="tabular">{inr(totals.total)}</dd>
                     </div>
                   </dl>
-                  <p className="mt-1.5 text-xs text-muted">Delivery is free across India.</p>
+                  <p className="mt-1.5 text-xs text-muted">Delivery is charged separately, based on your location.</p>
                   <div className="mt-4 grid grid-cols-[auto_1fr] gap-2">
                     <Link href="/cart" onClick={closeCart} className="btn btn-secondary">
                       View cart

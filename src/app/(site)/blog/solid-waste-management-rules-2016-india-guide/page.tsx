@@ -214,7 +214,7 @@ export default function SWMRulesBlog() {
             <p className="font-bold text-gray-900 text-lg mb-2">Need help achieving SWM Rules 2016 compliance?</p>
             <p className="text-gray-600 text-sm mb-5">Our team advises institutions across India on the right equipment, installation, and compliance documentation.</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/products/vending-incinerator-bundle" className="px-5 py-2.5 bg-green-600 text-white font-semibold rounded-full text-sm hover:bg-green-700 transition-colors">
+              <Link href="/products/vending-incinerator-bundle" className="px-5 py-2.5 bg-[#15803d] text-white font-semibold rounded-full text-sm hover:bg-[#166534] transition-colors">
                 View Compliance Bundle
               </Link>
               <Link href="tel:+918122378860" className="px-5 py-2.5 border border-green-300 text-green-700 font-semibold rounded-full text-sm hover:bg-green-50 transition-colors">

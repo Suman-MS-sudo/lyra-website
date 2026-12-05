@@ -41,7 +41,19 @@ export default function Products() {
             <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">
               vending machine price
             </Link>{" "}
-            list.
+            list, read our guides on{" "}
+            <Link href="/blog/manual-vs-automatic-napkin-vending-machine" className="font-medium text-brand hover:underline">
+              manual vs automatic napkin vending machines
+            </Link>{" "}
+            and{" "}
+            <Link href="/blog/upi-vs-coin-vending-machine" className="font-medium text-brand hover:underline">
+              UPI vs coin vending machines
+            </Link>
+            , or buy both halves of a washroom setup in the{" "}
+            <Link href="/products/vending-incinerator-bundle" className="font-medium text-brand hover:underline">
+              vending machine and incinerator bundle
+            </Link>
+            .
           </p>
         </div>
 
@@ -80,7 +92,8 @@ export default function Products() {
           </Link>
         </div>
 
-        <motion.ul id="range-grid" role="tabpanel" layout className="m-rail mt-8 grid grid-cols-2 gap-3 max-md:mt-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+        <div id="range-grid" role="tabpanel" aria-label="Products">
+        <motion.ul layout className="m-rail mt-8 grid grid-cols-2 gap-3 max-md:mt-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
           <AnimatePresence mode="popLayout" initial={false}>
             {shown.map((p, k) => (
               <motion.li
@@ -96,6 +109,7 @@ export default function Products() {
             ))}
           </AnimatePresence>
         </motion.ul>
+        </div>
       </div>
     </section>
   );

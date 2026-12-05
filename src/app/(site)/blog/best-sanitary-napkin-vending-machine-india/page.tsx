@@ -150,7 +150,7 @@ export default function BestVendingMachineIndiaPost() {
                 </tbody>
               </table>
             </div>
-            <p className="text-sm text-gray-500">Prices are exclusive of 18% GST. Delivery is free across India.</p>
+            <p className="text-sm text-gray-500">Prices are exclusive of 18% GST. Delivery is charged extra based on location.</p>
 
             <h2 className="text-2xl font-bold text-gray-900">What makes a vending machine genuinely &ldquo;the best&rdquo;</h2>
             <p>Beyond price, the machines that hold up in real institutional use across India share a few traits:</p>
@@ -192,7 +192,7 @@ export default function BestVendingMachineIndiaPost() {
             <p className="text-sm text-gray-600 mb-4">Full specs, prices and comparison table for all 8 machines.</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/products/sanitary-napkin-vending-machines" className="px-5 py-2.5 bg-gradient-to-r from-primary-600 to-blue-500 text-white font-bold rounded-full text-sm">Compare All Models</Link>
-              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-green-500 text-white font-bold rounded-full text-sm">Ask Our Team</Link>
+              <Link href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-5 py-2.5 bg-[#15803d] text-white font-bold rounded-full text-sm">Ask Our Team</Link>
             </div>
           </div>
         </article>

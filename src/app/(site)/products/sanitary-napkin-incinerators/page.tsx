@@ -131,8 +131,8 @@ export default function IncineratorsPage() {
 
         <section id="models" className="scroll-mt-36 border-y border-line bg-subtle py-14 sm:py-20">
           <div className="lyra-container grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {incinerators.map((p, k) => (
-              <CategoryProductCard key={p.slug} p={p} priority={k < 3} />
+            {incinerators.map((p) => (
+              <CategoryProductCard key={p.slug} p={p} />
             ))}
           </div>
         </section>
@@ -141,7 +141,9 @@ export default function IncineratorsPage() {
           <div className="flex flex-col gap-6 rounded-[24px] border border-line bg-surface p-7 sm:flex-row sm:items-center sm:justify-between sm:p-9">
             <div className="max-w-2xl">
               <h2 className="font-display text-2xl font-semibold text-ink">Also see: Vending Machines</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-body">Many institutions pair incinerators with vending machines for a complete menstrual hygiene solution — one machine dispenses, the other safely disposes.</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-body">Many institutions pair incinerators with vending machines for a complete menstrual hygiene solution — one machine dispenses, the other safely disposes. Order both together in the{" "}
+                <Link href="/products/vending-incinerator-bundle" className="font-medium text-brand hover:underline">vending machine and incinerator bundle</Link>, or read how{" "}
+                <Link href="/about" className="font-medium text-brand hover:underline">Lyra Enterprises builds every unit in Chennai</Link>.</p>
             </div>
             <Link href="/products/sanitary-napkin-vending-machines" className="btn btn-ink h-12 flex-none px-6">
               Browse Vending Machines <IconArrowRight className="h-4 w-4" />

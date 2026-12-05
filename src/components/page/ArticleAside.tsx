@@ -45,7 +45,7 @@ export default function ArticleAside({ picks = PICKS }: { picks?: string[] }) {
             <a href={`tel:${SITE.phone.replace(/-/g, "")}`} className="btn btn-secondary h-10 text-sm">
               <IconPhone className="h-4 w-4" /> {SITE.phoneDisplay}
             </a>
-            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn h-10 bg-[#25D366] text-sm text-white hover:bg-[#1fb457]">
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn h-10 bg-[#15803d] text-sm text-white hover:bg-[#166534]">
               <IconWhatsApp className="h-4 w-4" /> WhatsApp us
             </a>
           </div>

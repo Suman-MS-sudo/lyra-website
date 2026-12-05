@@ -15,6 +15,7 @@ import FaqList from "@/components/page/FaqList";
 import { CtaBand } from "@/components/page/Blocks";
 import ProductCard from "@/components/store/ProductCard";
 import { toCatalogItem } from "@/lib/catalog";
+import { relatedPosts } from "@/lib/related-posts";
 import { products, vendingMachines, getProductBySlug, SITE, GST_RATE, priceInclGst, formatINR } from "@/lib/data";
 import { offerPolicies } from "@/lib/offer-schema";
 import { galleryLabel } from "@/lib/gallery";
@@ -76,7 +77,7 @@ function getFaqs(slug: string) {
     { q: "Do you provide installation support?", a: "Yes — Lyra Enterprises provides free installation guidance and remote support for all machines. On-site installation is available in Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana." },
     { q: "What is the warranty period?", a: "All Lyra machines come with a 1-year manufacturer warranty covering defects in parts and workmanship." },
     { q: "Can I get a bulk order discount?", a: "Yes. We offer volume pricing for orders of 5 or more units. Contact us on +91-8122378860 or WhatsApp to get a bulk quote." },
-    { q: "Do you deliver across India?", a: "Yes. We deliver pan-India. Machines are securely packed and dispatched from our Chennai facility. Transit time is typically 3–7 business days." },
+    { q: "Do you deliver across India?", a: "Yes. We deliver pan-India. Machines are securely packed and dispatched from our Chennai facility, and transit typically takes 3–7 business days. Delivery is charged extra based on your location and paid separately; we confirm the charge when we confirm your order." },
   ];
 
   const productFaqs: Record<string, { q: string; a: string }[]> = {
@@ -221,7 +222,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       : getFaqs(product.slug);
   const isNapkin = product.category === "napkin";
 
-  /* Pricing — pricelist MRP is ex-GST; GST 18% extra, delivery free across India */
+  /* Pricing — pricelist MRP is ex-GST; GST 18% extra, delivery charged by location */
   const priceExGst = product.price;
   const priceGstInc = priceInclGst(priceExGst);
   const priceValidUntil = `${new Date().getFullYear() + 1}-12-31`;
@@ -377,12 +378,13 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 hover:underline"
-                  aria-label={`Lyra Enterprises is rated ${SITE.googleReviews.rating.toFixed(1)} out of 5 from ${SITE.googleReviews.count} Google reviews`}
                 >
+                  <span className="sr-only">Lyra Enterprises is rated</span>
                   <span className="flex text-amber-400" aria-hidden>
                     {[0, 1, 2, 3, 4].map((k) => <IconStar key={k} className="h-4 w-4" />)}
                   </span>
                   <span className="font-semibold text-ink">{SITE.googleReviews.rating.toFixed(1)}</span>
+                  <span className="sr-only">out of 5 from</span>
                   <span className="text-muted">· {SITE.googleReviews.count} Google reviews</span>
                 </a>
                 <span className="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">Model {product.code}</span>
@@ -400,7 +402,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 </div>
                 {!isNapkin && (
                   <p className="mt-1 text-sm text-body">
-                    {formatINR(priceGstInc)} inclusive of GST · free delivery
+                    {formatINR(priceGstInc)} inclusive of GST · delivery extra
                   </p>
                 )}
                 {isNapkin && (
@@ -409,7 +411,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   </p>
                 )}
                 <p className="mt-1 text-xs text-muted">
-                  Includes free delivery across India. Price as per current Lyra pricelist and subject to revision. See every model on our{" "}
+                  Delivery is charged extra based on your location and paid separately. Price as per current Lyra pricelist and subject to revision. See every model on our{" "}
                   <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">
                     vending machine price
                   </Link>{" "}
@@ -435,7 +437,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                       href={`https://wa.me/918122378860?text=Hi%21%20I%27m%20interested%20in%20${encodeURIComponent(product.fullName)}.%20Please%20share%20pricing%20and%20delivery%20details.`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn h-11 bg-[#25D366] text-sm text-white hover:bg-[#1fb457]"
+                      className="btn h-11 bg-[#15803d] text-sm text-white hover:bg-[#166534]"
                     >
                       <IconWhatsApp className="h-4 w-4" /> WhatsApp
                     </Link>
@@ -471,7 +473,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               <ul className="mt-5 grid grid-cols-2 gap-3 text-sm text-body">
                 {[
                   { t: "1-year manufacturer warranty", I: IconShield },
-                  { t: "Free pan-India delivery", I: IconTruck },
+                  { t: "Pan-India delivery, charged by location", I: IconTruck },
                   { t: "Free installation support", I: IconHeadset },
                   { t: "GST invoice on every order", I: IconReceipt },
                 ].map(({ t, I }) => (
@@ -510,7 +512,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               {isNapkin ? `${formatINR(priceExGst)} / napkin` : formatINR(priceExGst)}
             </p>
             <p className="truncate text-[11px] text-muted">
-              {isNapkin ? "Sold in 100s · free delivery" : `+${Math.round(GST_RATE * 100)}% GST · free delivery`}
+              {isNapkin ? "Sold in 100s · delivery extra" : `+${Math.round(GST_RATE * 100)}% GST · delivery extra`}
             </p>
           </div>
           <AddToCartButton slug={product.slug} name={product.fullName} price={product.price} variant="compact" qty={isNapkin ? 100 : 1} className="flex-none" />
@@ -560,7 +562,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 <div className="relative mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {product.differentiators.map((d, k) => (
                     <div key={d.title} className="rounded-[20px] border border-white/10 bg-white/[0.04] p-6">
-                      <span className="font-mono text-xs text-white/40">{String(k + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-xs text-white/60">{String(k + 1).padStart(2, "0")}</span>
                       <p className="mt-3 font-display text-base font-semibold text-white">{d.title}</p>
                       <p className="mt-2 text-[13.5px] leading-relaxed text-white/65">{d.detail}</p>
                     </div>
@@ -717,11 +719,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                           return (
                             <td key={p.slug} className={`px-4 py-3.5 text-center ${isActive ? "bg-primary-50/60 font-medium text-primary-800" : "text-body"}`}>
                               {val === "Yes" ? (
-                                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" aria-label="Yes">
+                                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700" role="img" aria-label="Yes">
                                   <IconCheck className="h-3.5 w-3.5" strokeWidth={2.4} />
                                 </span>
                               ) : val === "No" ? (
-                                <span className="text-muted" aria-label="No">—</span>
+                                <span className="text-muted" role="img" aria-label="No">—</span>
                               ) : (
                                 val
                               )}
@@ -757,36 +759,29 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           </div>
         </section>
 
-        {/* ── Related reading (internal links to guides) ───── */}
-        {product.category !== "napkin" && (
-          <section className="border-t border-line bg-canvas py-14">
-            <div className="lyra-container">
-              <h2 className="font-display text-xl font-semibold text-ink">Related Reading</h2>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {(isVM
-                  ? [
-                      ["/blog/upi-vs-coin-vending-machine", "UPI vs coin vending machines: which to choose →"],
-                      ["/blog/manual-vs-automatic-napkin-vending-machine", "Manual vs automatic napkin vending machines →"],
-                      ["/sanitary-napkin-vending-machine-price-india", "Sanitary napkin vending machine price in India →"],
-                      ["/government-schemes-menstrual-hygiene", "Government schemes that fund vending machines →"],
-                    ]
-                  : [
-                      ["/blog/napkin-incinerator-vs-sanitary-bin", "Napkin incinerator vs sanitary bin →"],
-                      ["/blog/solid-waste-management-rules-2016-india-guide", "SWM Rules 2016: sanitary waste disposal rules →"],
-                      ["/government-schemes-menstrual-hygiene", "Government schemes that fund incinerators →"],
-                      ["/solutions/schools-colleges", "Menstrual hygiene setup for schools & colleges →"],
-                    ]
-                ).map(([href, label]) => (
-                  <li key={href}>
-                    <Link href={href} className="flex h-full items-center rounded-2xl border border-line bg-surface px-5 py-4 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-brand">
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
+        {/* ── Related articles (2–3 guides per product) and key pages ───── */}
+        <section className="border-t border-line bg-canvas py-14" aria-labelledby="related-articles">
+          <div className="lyra-container">
+            <h2 id="related-articles" className="font-display text-xl font-semibold text-ink">Related articles</h2>
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
+              {relatedPosts(product.slug).map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/blog/${post.slug}`} className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-muted">{post.category} · {post.readTime}</span>
+                    <span className="mt-2 font-display text-base font-semibold leading-snug text-ink">{post.title}</span>
+                    <span className="mt-2 text-sm leading-relaxed text-body">{post.excerpt}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              <Link href="/sanitary-napkin-vending-machine-price-india" className="font-semibold text-brand hover:underline">All vending machine and incinerator prices →</Link>
+              <Link href="/products/vending-incinerator-bundle" className="font-semibold text-brand hover:underline">Vending machine + incinerator bundle →</Link>
+              <Link href="/government-schemes-menstrual-hygiene" className="font-semibold text-brand hover:underline">Government schemes that fund these machines →</Link>
+              <Link href="/about" className="font-semibold text-brand hover:underline">About Lyra Enterprises, the Chennai manufacturer →</Link>
+            </p>
+          </div>
+        </section>
 
         {/* ── Customer reviews (real Google reviews, linked back) ── */}
         <div id="reviews" className="scroll-mt-44 border-t border-line">

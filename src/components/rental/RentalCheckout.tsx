@@ -537,7 +537,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
             <button type="button" onClick={requestCallback} disabled={busy} className="btn btn-secondary h-11 flex-1 text-sm">
               <IconPhone className="h-4 w-4" /> {phase === "calling" ? "Sending…" : "Talk first: request a callback"}
             </button>
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn h-11 bg-[#25D366] px-5 text-sm text-white hover:bg-[#1fb457]">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn h-11 bg-[#15803d] px-5 text-sm text-white hover:bg-[#166534]">
               <IconWhatsApp className="h-4 w-4" /> WhatsApp
             </a>
           </div>

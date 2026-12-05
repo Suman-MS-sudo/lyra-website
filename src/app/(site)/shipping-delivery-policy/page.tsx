@@ -7,7 +7,7 @@ import { SITE } from "@/lib/data";
 const PAGE_URL = `${SITE.url}/shipping-delivery-policy`;
 const PAGE_TITLE = "Shipping and Delivery Policy | Lyra Enterprises";
 const PAGE_DESCRIPTION =
-  "Lyra Enterprises shipping policy: free delivery on all orders across India, dispatch within 1 to 2 business days and 3 to 7 business days in transit.";
+  "Lyra Enterprises shipping policy: delivery across India, charged by location and paid separately; dispatch within 1 to 2 business days and 3 to 7 business days in transit.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: "Is shipping included in the product price?",
-    a: "Yes. Shipping is free on all orders delivered anywhere in India. The product price includes delivery, so there are no extra shipping charges.",
+    a: "No. Delivery is charged extra based on your location and is paid separately from the product price. We confirm the delivery charge for your pincode when we confirm your order.",
   },
 ];
 
@@ -96,7 +96,7 @@ const sections = [
   {
     id: "shipping-charges",
     title: "Shipping Charges",
-    body: "Shipping is free on all orders across India. Product prices listed on our website and product pages include delivery to your address, so no shipping charges are added at checkout, in your quotation or on your invoice.",
+    body: "Delivery charges are extra. They depend on the delivery location (pincode), order size and weight, and are paid separately from the product price, which covers the product and GST only. We confirm the delivery charge for your location when we confirm your order, and it is shown separately on your quotation and invoice.",
   },
 ];
 
@@ -108,7 +108,7 @@ export default function ShippingDeliveryPolicyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <StaticInfoPage
         title="Shipping and Delivery Policy"
-        description="This Shipping and Delivery Policy explains dispatch timelines, transit expectations, free shipping and delivery conditions for Lyra Enterprises product orders."
+        description="This Shipping and Delivery Policy explains dispatch timelines, transit expectations, delivery charges and delivery conditions for Lyra Enterprises product orders."
         crumbs={[{ label: "Home", href: "/" }, { label: "Shipping and Delivery Policy" }]}
       >
         <p><strong>Effective date:</strong> December 5, 2026</p>
