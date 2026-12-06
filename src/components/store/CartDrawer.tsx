@@ -147,11 +147,11 @@ export default function CartDrawer() {
                       <dd className="tabular">{inr(totals.gst)}</dd>
                     </div>
                     <div className="flex justify-between pt-1.5 text-base font-semibold text-ink">
-                      <dt>Total</dt>
+                      <dt>Total (before delivery)</dt>
                       <dd className="tabular">{inr(totals.total)}</dd>
                     </div>
                   </dl>
-                  <p className="mt-1.5 text-xs text-muted">Delivery is charged separately, based on your location.</p>
+                  <p className="mt-1.5 text-xs text-muted">Delivery is calculated at checkout from your pincode.</p>
                   <div className="mt-4 grid grid-cols-[auto_1fr] gap-2">
                     <Link href="/cart" onClick={closeCart} className="btn btn-secondary">
                       View cart

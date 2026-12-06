@@ -200,7 +200,7 @@ export default function ComparePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ["Lowest cost, no connectivity", "Push Button, Solo Coin or Solo Multi."],
-              ["Cashless payment", "Solo QR for UPI on a SIM, or Solo WiFi and Solo Ethernet for UPI plus coin with cloud reports."],
+              ["Cashless payment", "Solo QR for UPI only over WiFi, or Solo WiFi and Solo Ethernet for UPI plus coin with cloud reports."],
               ["Hostels and controlled access", "Solo RFID card access."],
               ["Free-issue, touch-free dispensing", "Solo Wave."],
             ].map(([t, b]) => (

@@ -7,7 +7,7 @@ import { SITE } from "@/lib/data";
 const PAGE_URL = `${SITE.url}/shipping-delivery-policy`;
 const PAGE_TITLE = "Shipping and Delivery Policy | Lyra Enterprises";
 const PAGE_DESCRIPTION =
-  "Lyra Enterprises shipping policy: delivery across India, charged by location and paid separately; dispatch within 1 to 2 business days and 3 to 7 business days in transit.";
+  "Lyra Enterprises shipping policy: delivery across India, charged by courier rate for your pincode and shown at checkout; dispatch within 1 to 2 business days and 3 to 7 business days in transit.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },
@@ -63,7 +63,7 @@ const faqs = [
   },
   {
     q: "Is shipping included in the product price?",
-    a: "No. Delivery is charged extra based on your location and is paid separately from the product price. We confirm the delivery charge for your pincode when we confirm your order.",
+    a: "No. Delivery is charged extra based on your pincode and the weight of your order. At checkout you enter your pincode, choose a delivery option (for example economy by road or express by air) from live courier rates, and that charge is added to your payment. If no instant rate is available for your pincode, we confirm the delivery charge when we confirm your order and it is paid separately.",
   },
 ];
 
@@ -96,7 +96,7 @@ const sections = [
   {
     id: "shipping-charges",
     title: "Shipping Charges",
-    body: "Delivery charges are extra. They depend on the delivery location (pincode), order size and weight, and are paid separately from the product price, which covers the product and GST only. We confirm the delivery charge for your location when we confirm your order, and it is shown separately on your quotation and invoice.",
+    body: "Delivery charges are extra. They depend on the delivery location (pincode), order size and weight, and the delivery option you choose. At checkout we show live courier options and prices from our Chennai factory to your pincode; the option you choose is added to your payment and shown separately on your invoice. Where no instant rate is available, we confirm the delivery charge when we confirm your order and it is paid separately.",
   },
 ];
 

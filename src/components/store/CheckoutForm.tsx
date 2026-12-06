@@ -14,7 +14,8 @@ import { useCartLines } from "@/components/store/CartDrawer";
 import { OrderSummary } from "@/components/store/CartView";
 import CheckoutSteps from "@/components/store/CheckoutSteps";
 import GoogleCustomerReviewsOptIn from "@/components/GoogleCustomerReviewsOptIn";
-import { IconCheck, IconLock, IconWhatsApp } from "@/components/store/icons";
+import { IconCheck, IconLock, IconTruck, IconWhatsApp } from "@/components/store/icons";
+import { courierDisplayName, etaText, type ShippingOption } from "@/lib/shipping-types";
 
 type Fields = {
   name: string;
@@ -31,7 +32,11 @@ type Fields = {
 };
 
 /** verifying: Razorpay reported success, server check in flight; verified: server confirmed; unverified: server check failed (payment still exists in Razorpay). */
-type Done = { ref: string; email: string; summary: string; amount: number; paymentId: string; status: "verifying" | "verified" | "unverified" };
+type Done = { ref: string; email: string; summary: string; amount: number; paymentId: string; status: "verifying" | "verified" | "unverified"; shipped: boolean };
+
+/** Delivery choices for the entered pincode. live: Shiprocket rates; quote: no instant rate, delivery is quoted after the order. */
+type Rates = { status: "idle" } | { status: "loading" } | { status: "quote" } | { status: "live"; options: ShippingOption[] } | { status: "error"; message: string };
+type Quote = { live?: boolean; options?: ShippingOption[]; error?: string };
 
 const DRAFT_KEY = "lyra_checkout_details_v1";
 
@@ -42,6 +47,8 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
   const busy = phase !== "idle";
   const [serverError, setServerError] = useState("");
   const [done, setDone] = useState<Done | null>(null);
+  const [rates, setRates] = useState<Rates>({ status: "idle" });
+  const [shipId, setShipId] = useState("");
 
   const {
     register,
@@ -94,6 +101,65 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
   }, [lines, totals.total]);
 
   const items = lines.map(({ p, qty }) => ({ slug: p.slug, qty }));
+  const itemsKey = JSON.stringify(items);
+  const pincode = (watch("pincode") ?? "").trim();
+
+  const applyQuote = (q: Quote) => {
+    const options = q.live ? (q.options ?? []) : [];
+    if (!options.length) {
+      setRates({ status: "quote" });
+      return;
+    }
+    setRates({ status: "live", options });
+    // Keep the buyer's choice if it is still offered, otherwise default to the cheapest.
+    setShipId((prev) => (options.some((o) => o.id === prev) ? prev : options[0].id));
+  };
+
+  // Live delivery options from Shiprocket whenever the pincode or the cart changes.
+  useEffect(() => {
+    if (!/^\d{6}$/.test(pincode) || itemsKey === "[]") {
+      setRates({ status: "idle" });
+      return;
+    }
+    const ctrl = new AbortController();
+    setRates({ status: "loading" });
+    const t = setTimeout(async () => {
+      try {
+        const res = await fetch("/api/shipping/rates", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pincode, items: JSON.parse(itemsKey) }),
+          signal: ctrl.signal,
+        });
+        const q = (await res.json().catch(() => ({}))) as Quote;
+        if (!res.ok) setRates({ status: "error", message: q.error ?? "Couldn't check delivery options. Please try again." });
+        else applyQuote(q);
+      } catch {
+        if (!ctrl.signal.aborted) setRates({ status: "quote" });
+      }
+    }, 350);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pincode, itemsKey]);
+
+  const chosenShip = rates.status === "live" ? (rates.options.find((o) => o.id === shipId) ?? null) : null;
+  const payTotal = totals.total + (chosenShip?.amount ?? 0);
+  const delivery =
+    chosenShip
+      ? { amount: chosenShip.amount, label: `${chosenShip.label} · ${courierDisplayName(chosenShip.courier)}` }
+      : {
+          text:
+            rates.status === "loading"
+              ? "Checking couriers…"
+              : rates.status === "quote"
+                ? "Quoted after your order (paid separately)"
+                : rates.status === "live"
+                  ? "Choose a delivery option"
+                  : "Enter your pincode to calculate",
+        };
   const summary = lines.map(({ p, qty }) => `${qty} x ${p.fullName}`).join(", ");
   const gaItems = lines.map(({ p, qty }) => ({ item_id: p.slug, item_name: p.fullName, price: p.price, quantity: qty }));
 
@@ -109,7 +175,7 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
   };
 
   const payOnline = async (data: Fields) => {
-    const res = await fetch("/api/checkout/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, items }) });
+    const res = await fetch("/api/checkout/create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, items, shipping: chosenShip?.id ?? "" }) });
     const order = (await res.json().catch(() => ({}))) as {
       keyId?: string;
       orderId?: string;
@@ -118,7 +184,10 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
       reference?: string;
       error?: string;
       code?: string;
+      shipping?: Quote;
     };
+    // Rates changed between showing and paying: show the fresh options and ask again.
+    if (order.code === "shipping" && order.shipping) applyQuote(order.shipping);
     if (!res.ok || !order.orderId) throw new Error(order.error || "Could not start the payment. Please try again or call us.");
     if (!(await loadRazorpay()) || !window.Razorpay) throw new Error("Couldn't load the payment window. Check your connection and try again.");
 
@@ -130,8 +199,8 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
       const succeed = (paymentId: string, status: Done["status"], ref?: string, amount?: number) => {
         if (settled) return;
         settled = true;
-        sendEvent("purchase", { transaction_id: ref ?? order.reference, currency: "INR", value: amount ?? totals.total, tax: totals.gst, items: gaItems });
-        finish({ ref: ref ?? order.reference ?? "", email: data.email, summary, amount: amount ?? totals.total, paymentId, status });
+        sendEvent("purchase", { transaction_id: ref ?? order.reference, currency: "INR", value: amount ?? payTotal, tax: totals.gst, shipping: chosenShip?.amount ?? 0, items: gaItems });
+        finish({ ref: ref ?? order.reference ?? "", email: data.email, summary, amount: amount ?? payTotal, paymentId, status, shipped: Boolean(chosenShip) });
         resolve();
       };
 
@@ -191,6 +260,19 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
   const onSubmit = async (data: Fields) => {
     if (lines.length === 0) {
       setServerError("Your cart is empty.");
+      return;
+    }
+    if (rates.status === "loading") {
+      setServerError("Still checking delivery options for your pincode. Please try again in a moment.");
+      return;
+    }
+    if (rates.status === "error") {
+      setServerError(rates.message);
+      setFocus("pincode");
+      return;
+    }
+    if (rates.status === "live" && !chosenShip) {
+      setServerError("Please choose a delivery option.");
       return;
     }
     setPhase("opening");
@@ -321,6 +403,12 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
             </div>
           </fieldset>
 
+          <fieldset className="rounded-[24px] border border-line bg-surface p-5 sm:p-7">
+            <legend className="float-left mb-1 w-full font-display text-lg font-semibold text-ink">Delivery option</legend>
+            <p className="clear-both mb-5 text-sm text-muted">Shipped from our factory in Chennai to your pincode. Rates are live courier prices.</p>
+            <DeliveryOptions rates={rates} pincode={pincode} shipId={shipId} onChoose={setShipId} />
+          </fieldset>
+
           <section aria-labelledby="pay-heading" className="rounded-[24px] border border-primary-200 bg-primary-50 p-5 sm:p-7">
             <div className="flex items-start gap-4">
               <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-primary-600 text-white">
@@ -357,7 +445,7 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
           </AnimatePresence>
         </div>
 
-        <OrderSummary totals={totals} itemCount={lines.length} title="Your order">
+        <OrderSummary totals={totals} itemCount={lines.length} title="Your order" delivery={delivery}>
           <ul className="mt-5 space-y-3 border-t border-line pt-5">
             {lines.map(({ p, qty }) => (
               <li key={p.slug} className="flex items-center gap-3">
@@ -380,7 +468,7 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
               </>
             ) : (
               <>
-                <IconLock className="h-4 w-4" /> Pay {inr(totals.total)}
+                <IconLock className="h-4 w-4" /> Pay {inr(payTotal)}
               </>
             )}
           </button>
@@ -405,7 +493,7 @@ function Confirmation({ done }: { done: Done }) {
   const wa = `https://wa.me/918122378860?text=${encodeURIComponent(`Hi! I just placed order ${done.ref} on your website: ${done.summary}.`)}`;
   return (
     <div>
-      <DeliveryChargeNotice orderRef={done.ref} />
+      {!done.shipped && <DeliveryChargeNotice orderRef={done.ref} />}
       <CheckoutSteps current={2} />
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -430,7 +518,10 @@ function Confirmation({ done }: { done: Done }) {
           · Payment <span className="font-mono">{done.paymentId}</span>
         </p>
         <p className="mt-5 text-[15px] leading-relaxed text-body">
-          We received {inr(done.amount)}. Our team will call you within one working day to confirm the dispatch date and the delivery charge for your location, which is paid separately.
+          We received {inr(done.amount)}.{" "}
+          {done.shipped
+            ? "Delivery is included. Our team will call you within one working day to confirm the dispatch date."
+            : "Our team will call you within one working day to confirm the dispatch date and the delivery charge for your location, which is paid separately."}
         </p>
         <p
           aria-live="polite"
@@ -492,5 +583,59 @@ function DeliveryChargeNotice({ orderRef }: { orderRef: string }) {
         </form>
       </div>
     </dialog>
+  );
+}
+
+/** The delivery choices for the entered pincode, as radio cards. */
+function DeliveryOptions({ rates, pincode, shipId, onChoose }: { rates: Rates; pincode: string; shipId: string; onChoose: (id: string) => void }) {
+  if (rates.status === "idle") return <p className="text-sm text-body">Enter your 6-digit pincode above to see delivery options and charges.</p>;
+  if (rates.status === "loading")
+    return (
+      <p aria-live="polite" className="flex items-center gap-2.5 text-sm text-body">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-line-strong border-t-brand" aria-hidden />
+        Checking couriers for {pincode}…
+      </p>
+    );
+  if (rates.status === "error")
+    return (
+      <p role="alert" className="text-sm font-medium text-red-600">
+        {rates.message}
+      </p>
+    );
+  if (rates.status === "quote")
+    return (
+      <p aria-live="polite" className="rounded-2xl bg-subtle px-4 py-3 text-sm leading-relaxed text-body">
+        We couldn&apos;t get an instant courier rate for {pincode}. You can still place your order: our team will confirm the delivery charge for your location, which
+        is paid separately.
+      </p>
+    );
+  return (
+    <div role="radiogroup" aria-label="Delivery option" className="grid gap-2.5">
+      {rates.options.map((o) => {
+        const on = o.id === shipId;
+        const eta = etaText(o);
+        return (
+          <label
+            key={o.id}
+            className={`flex cursor-pointer items-center gap-4 rounded-2xl border px-4 py-3.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 ${
+              on ? "border-primary-500 bg-brand-soft" : "border-line hover:border-line-strong"
+            }`}
+          >
+            <input type="radio" name="shipping" value={o.id} checked={on} onChange={() => onChoose(o.id)} className="h-4 w-4 flex-none accent-primary-600" />
+            <IconTruck className="h-5 w-5 flex-none text-brand" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-ink">
+                {o.label} <span className="font-normal text-muted">· {o.mode === "air" ? "Air" : "Surface"}</span>
+              </span>
+              <span className="block text-xs text-muted">
+                {courierDisplayName(o.courier)}
+                {eta ? ` · ${eta}` : ""}
+              </span>
+            </span>
+            <span className="flex-none font-display text-base font-semibold text-ink tabular">{inr(o.amount)}</span>
+          </label>
+        );
+      })}
+    </div>
   );
 }

@@ -1,5 +1,5 @@
 import { products, vendingMachines, incinerators, formatINR, priceInclGst, SITE } from "@/lib/data";
-import { RENTAL_DEPOSIT, RENTAL_MIN_YEARS, RENTAL_PLANS } from "@/lib/rental";
+import { RENTAL_ADVANCE_MONTHS, RENTAL_MIN_YEARS, RENTAL_PLANS } from "@/lib/rental";
 import type { TranslatedLocale } from "@/i18n/locales";
 import hi from "./content/hi.json";
 import ta from "./content/ta.json";
@@ -37,7 +37,7 @@ const VALUES: Record<string, string> = {
   email: "sales@lyraenterprise.co.in",
   rentRfid: formatINR(min(RENTAL_PLANS.map((p) => p.prices.rfid))),
   rentIot: formatINR(min(RENTAL_PLANS.map((p) => p.prices.iot))),
-  deposit: formatINR(RENTAL_DEPOSIT),
+  advanceMonths: String(RENTAL_ADVANCE_MONTHS),
   minYears: String(RENTAL_MIN_YEARS),
   combo: formatINR(COMBO_PRICE),
   comboGst: formatINR(priceInclGst(COMBO_PRICE)),

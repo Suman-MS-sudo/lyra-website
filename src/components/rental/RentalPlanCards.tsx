@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import {
-  RENTAL_DEPOSIT,
+  RENTAL_ADVANCE_MONTHS,
   RENTAL_MIN_YEARS,
   RENTAL_PATH,
   RENTAL_PLANS,
   rentWithGst,
   rupees,
   signingCharge,
-  signingOption,
 } from "@/lib/rental";
 import { IconArrowRight, IconCheck } from "@/components/store/icons";
 import { TIER_MODEL, TierToggle, useRentalTier } from "@/components/rental/RentalTier";
@@ -37,8 +36,6 @@ function CapacityMeter({ capacity }: { capacity: number }) {
 export default function RentalPlanCards({ hrefBase = RENTAL_PATH, headingLevel = "h3" }: { hrefBase?: string; headingLevel?: "h2" | "h3" }) {
   const { tier, setTier } = useRentalTier();
   const Heading = headingLevel;
-  const save6 = signingOption("deposit6").discountPct;
-  const save12 = signingOption("deposit12").discountPct;
 
   return (
     <div>
@@ -50,7 +47,7 @@ export default function RentalPlanCards({ hrefBase = RENTAL_PATH, headingLevel =
       <ul className="m-rail m-rail-wide grid gap-4 md:grid-cols-3 lg:gap-5">
         {RENTAL_PLANS.map((p) => {
           const rent = p.prices[tier];
-          const today = signingCharge(rent, 1, "deposit").total;
+          const today = signingCharge(rent, 1).total;
           return (
             <li
               key={p.id}
@@ -80,7 +77,7 @@ export default function RentalPlanCards({ hrefBase = RENTAL_PATH, headingLevel =
               <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-subtle px-4 py-3">
                 <span className="text-[13px] leading-tight text-body">
                   <span className="block font-semibold text-ink">Pay today</span>
-                  Deposit + 1st month, with GST
+                  Refundable {RENTAL_ADVANCE_MONTHS}-month advance, with GST
                 </span>
                 <span className="whitespace-nowrap font-display text-lg font-semibold text-ink tabular">{rupees(today)}</span>
               </div>
@@ -106,8 +103,8 @@ export default function RentalPlanCards({ hrefBase = RENTAL_PATH, headingLevel =
       </ul>
 
       <p className="mt-6 text-sm leading-relaxed text-muted">
-        Per machine, ex-GST. {RENTAL_MIN_YEARS}-year agreement; the {rupees(RENTAL_DEPOSIT)} deposit is refunded at the end. Pay 6 months upfront to save{" "}
-        {save6}% or a year to save {save12}%. Napkin refills are bought from Lyra.
+        Per machine, ex-GST. {RENTAL_MIN_YEARS}-year agreement; the refundable advance of {RENTAL_ADVANCE_MONTHS} months&apos; rent is paid at signing and returned at the end. Rent
+        is paid from installation: monthly, quarterly (5% off) or yearly (10% off). Napkin refills are bought from Lyra.
       </p>
     </div>
   );

@@ -74,13 +74,23 @@ export function totalsFor(lines: Line[]): Totals {
   return computeTotals(lines.map((l) => ({ price: l.unit, qty: l.qty, category: l.napkin ? "napkin" : "vending-machine" })));
 }
 
+/** Delivery included in a paid order, read from the Razorpay order notes written by /api/checkout/create. */
+export type ShipInfo = { amount: number; text: string } | null;
+
+export function shipFromNotes(notes: Record<string, string> | undefined): ShipInfo {
+  const amount = Number(notes?.ship_amt);
+  return Number.isFinite(amount) && amount > 0 ? { amount, text: notes?.ship ?? "" } : null;
+}
+
 /** Compact item summary that fits Razorpay's 256-character note limit. */
 export function compactItems(lines: Line[]): string {
   return lines.map((l) => `${l.qty}x ${l.code}`).join(", ").slice(0, 250);
 }
 
-export function itemsTableHtml(lines: Line[], opts: { paid?: boolean } = {}): string {
+export function itemsTableHtml(lines: Line[], opts: { paid?: boolean; ship?: ShipInfo } = {}): string {
   const t = totalsFor(lines);
+  const ship = opts.ship ?? null;
+  const total = t.total + (ship?.amount ?? 0);
   const hasNapkins = lines.some((l) => l.napkin);
   const rows = lines
     .map(
@@ -99,10 +109,13 @@ export function itemsTableHtml(lines: Line[], opts: { paid?: boolean } = {}): st
         ${rows}
         <tr><td colspan="3" align="right" style="padding:8px 6px;color:#6b7280;">Subtotal (ex-GST)</td><td align="right" style="padding:8px 6px;">${formatINR(t.subtotal)}</td></tr>
         <tr><td colspan="3" align="right" style="padding:4px 6px;color:#6b7280;">GST ${Math.round(GST_RATE * 100)}% (machines &amp; incinerators)</td><td align="right" style="padding:4px 6px;">${formatINR(t.gst)}</td></tr>
-        <tr><td colspan="3" align="right" style="padding:8px 6px;font-weight:700;color:#111827;">${opts.paid ? "Amount paid" : "Estimated total"}</td><td align="right" style="padding:8px 6px;font-weight:800;color:#111827;">${formatINR(t.total)}</td></tr>
+        ${ship ? `<tr><td colspan="3" align="right" style="padding:4px 6px;color:#6b7280;">Delivery${ship.text ? ` (${esc(ship.text)})` : ""}</td><td align="right" style="padding:4px 6px;">${formatINR(ship.amount)}</td></tr>` : ""}
+        <tr><td colspan="3" align="right" style="padding:8px 6px;font-weight:700;color:#111827;">${opts.paid ? "Amount paid" : "Estimated total"}</td><td align="right" style="padding:8px 6px;font-weight:800;color:#111827;">${formatINR(total)}</td></tr>
       </table>
       <p style="font-size:11px;color:#9ca3af;margin:8px 0 0;">${
-        opts.paid
+        ship
+          ? `Delivery from our Chennai factory is included${hasNapkins ? ". Sanitary napkins are GST-exempt" : ""}.`
+          : opts.paid
           ? `Delivery is charged separately based on your location; we will confirm the charge with you${hasNapkins ? ". Sanitary napkins are GST-exempt" : ""}.`
           : `Estimate only: delivery is charged separately based on your location${hasNapkins ? ", and sanitary napkins are GST-exempt" : ""}. No payment has been taken.`
       }</p>`;
@@ -112,7 +125,7 @@ const row = (k: string, v: string) =>
   `<tr><td style="padding:6px 0;font-weight:600;color:#6b7280;width:130px;vertical-align:top;">${k}</td><td style="padding:6px 0;">${v}</td></tr>`;
 
 /** Internal notification to the Lyra team. */
-export function teamEmailHtml(o: { ref: string; heading: string; badge: string; customer: Customer; lines: Line[]; paid?: boolean; extraRows?: [string, string][] }): string {
+export function teamEmailHtml(o: { ref: string; heading: string; badge: string; customer: Customer; lines: Line[]; paid?: boolean; ship?: ShipInfo; extraRows?: [string, string][] }): string {
   const c = o.customer;
   const when = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
@@ -136,7 +149,7 @@ export function teamEmailHtml(o: { ref: string; heading: string; badge: string; 
       ${(o.extraRows ?? []).map(([k, v]) => row(k, v)).join("")}
     </table>
     <div style="margin:22px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#6b7280;font-weight:700;">Items</div>
-    ${itemsTableHtml(o.lines, { paid: o.paid })}
+    ${itemsTableHtml(o.lines, { paid: o.paid, ship: o.ship })}
     <div style="margin-top:22px;text-align:center;">
       <a href="tel:+91${c.phone}" style="display:inline-block;background:#111827;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:11px 22px;border-radius:50px;margin:4px;">Call ${esc(c.name.split(" ")[0])}</a>
       <a href="https://wa.me/91${c.phone}" style="display:inline-block;background:#16a34a;color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:11px 22px;border-radius:50px;margin:4px;">WhatsApp</a>
@@ -148,7 +161,7 @@ export function teamEmailHtml(o: { ref: string; heading: string; badge: string; 
 }
 
 /** Confirmation to the buyer. */
-export function customerEmailHtml(o: { ref: string; title: string; intro: string; customer: Customer; lines: Line[]; paid?: boolean }): string {
+export function customerEmailHtml(o: { ref: string; title: string; intro: string; customer: Customer; lines: Line[]; paid?: boolean; ship?: ShipInfo }): string {
   const c = o.customer;
   return `<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
 <body style="margin:0;padding:0;background:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
@@ -162,7 +175,7 @@ export function customerEmailHtml(o: { ref: string; title: string; intro: string
   </td></tr>
   <tr><td style="background:#fff;padding:28px 36px;">
     <p style="font-size:15px;color:#374151;line-height:1.7;margin:0 0 16px;">${o.intro}</p>
-    ${itemsTableHtml(o.lines, { paid: o.paid })}
+    ${itemsTableHtml(o.lines, { paid: o.paid, ship: o.ship })}
     <div style="margin:22px 0 0;padding:16px;background:#eff6ff;border-radius:12px;border-left:4px solid #1d4ed8;font-size:13px;color:#374151;line-height:1.8;">
       <strong>Delivery to:</strong> ${esc(c.name)}${c.organisation ? `, ${esc(c.organisation)}` : ""}<br>${esc(c.address)}, ${esc(c.city)}, ${esc(c.state)} – ${esc(c.pincode)}<br><strong>Phone:</strong> +91 ${c.phone}
     </div>

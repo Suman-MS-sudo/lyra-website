@@ -261,8 +261,8 @@ const vendingMachineProducts = [
     slug: "solo-qr-vending-machine",
     image: "solo-qr.png",
     description:
-      "UPI QR code sanitary napkin vending machine. SIM-based connectivity managed by customer. 25-napkin capacity. Ideal for campuses and offices.",
-    keywords: "upi qr vending machine india, sim based napkin vending machine, qr code napkin machine",
+      "UPI QR code sanitary napkin vending machine. Connects over 2.4 GHz WiFi, no SIM card needed. 25-napkin capacity. Ideal for campuses and offices.",
+    keywords: "upi qr vending machine india, wifi upi napkin vending machine, qr code napkin machine",
   },
   {
     name: "Solo Wave Sensor Sanitary Napkin Vending Machine",

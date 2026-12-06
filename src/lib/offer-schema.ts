@@ -27,8 +27,8 @@ const returnTerms = {
 /**
  * Shared schema.org Offer fields (price validity, shipping, returns) so every Product
  * snippet on the site states the same terms as the policy pages and the Merchant Center feed.
- * Delivery is charged by location and paid separately, so no fixed shippingRate is published:
- * the charge for each pincode is quoted when the order is confirmed.
+ * Delivery is charged by location (live courier rate for the buyer's pincode, chosen at checkout),
+ * so no fixed shippingRate is published.
  */
 export const offerPolicies = {
   // Date the current pricelist took effect.

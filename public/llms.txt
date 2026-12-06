@@ -19,20 +19,20 @@
 - [Price list (India)](https://lyraenterprise.co.in/sanitary-napkin-vending-machine-price-india): every model's price in one table
 - [Compare vending machines](https://lyraenterprise.co.in/compare-sanitary-napkin-vending-machines): payment, connectivity and features side by side
 - [Government schemes & funding](https://lyraenterprise.co.in/government-schemes-menstrual-hygiene): MHS, Swachh Bharat, CSR and GeM routes
-- [Sanitary napkin vending machines](https://lyraenterprise.co.in/products/sanitary-napkin-vending-machines): 8 models, ₹12,000 to ₹26,500 (ex-GST, free delivery across India)
+- [Sanitary napkin vending machines](https://lyraenterprise.co.in/products/sanitary-napkin-vending-machines): 8 models, ₹12,000 to ₹26,500 (ex-GST; delivery across India charged by pincode at checkout)
 - [Sanitary napkin incinerators](https://lyraenterprise.co.in/products/sanitary-napkin-incinerators): Micro ₹13,000, Mini ₹16,000, Maxi ₹40,000 (ex-GST)
 - [Vending machine + incinerator bundle](https://lyraenterprise.co.in/products/vending-incinerator-bundle)
 - [Push-button + Micro incinerator combo offer](https://lyraenterprise.co.in/offers/push-button-micro-combo): ₹19,999
 - [Service areas across India](https://lyraenterprise.co.in/service-areas)
 - [Contact](https://lyraenterprise.co.in/contact)
 
-## Vending machine models (prices ex-GST, free delivery across India)
+## Vending machine models (prices ex-GST; delivery charged by pincode, calculated at checkout)
 
 - [Push Button](https://lyraenterprise.co.in/products/push-button-vending-machine): ₹12,000 — free-vend, offline usage log, 25 napkins
 - [Solo Coin](https://lyraenterprise.co.in/products/solo-coin-vending-machine): ₹13,500 — ₹5 coin, no internet, 25 napkins
 - [Solo Multi-Coin](https://lyraenterprise.co.in/products/solo-multi-coin-vending-machine): ₹15,500 — ₹1/₹2/₹5 coins, configurable price
 - [Solo RFID](https://lyraenterprise.co.in/products/solo-rfid-vending-machine): ₹16,000 — RFID card/tag, prepaid/postpaid, wired network, cloud dashboard
-- [Solo QR](https://lyraenterprise.co.in/products/solo-qr-vending-machine): ₹19,500 — UPI QR only, SIM-based, no coin acceptor
+- [Solo QR](https://lyraenterprise.co.in/products/solo-qr-vending-machine): ₹19,500 — UPI QR only, 2.4 GHz WiFi (no SIM), no coin acceptor
 - [Solo Wave](https://lyraenterprise.co.in/products/solo-wave-vending-machine): ₹23,000 — touchless wave sensor, stainless steel, up to 35 napkins, free issue
 - [Solo WiFi](https://lyraenterprise.co.in/products/solo-wifi-vending-machine): ₹24,500 — UPI QR + ₹5 coin, WiFi, display, cloud dashboard, offline queue
 - [Solo Ethernet](https://lyraenterprise.co.in/products/solo-ethernet-vending-machine): ₹26,500 — as Solo WiFi but wired LAN
@@ -52,8 +52,8 @@ Lyra Enterprises rents sanitary napkin vending machines across India as a comple
 - Included in the rent: installation, regular servicing, breakdown repairs, replacement of parts, over-the-air software updates, online monitoring dashboard, low-stock and fault alerts
 - Not included: napkins, which are bought from Lyra (XL 280 mm, XXL 320 mm); loss or damage from misuse, vandalism, theft, fire or water (charged, capped at the machine's list price)
 - Minimum agreement: 3 years. Early exit: 30 days' notice plus 3 months' rent + GST per machine
-- At signing (per machine): refundable ₹4,999 deposit plus rent for 1 month, 6 months (5% off rent) or 1 year (10% off rent), plus GST. Bookings of 50 or more machines may instead pay 3 months' rent in advance plus GST with no deposit. Payable online by UPI, card or net banking
-- Recharge plans after that: Monthly; Quarterly (3 months, 5% off rent); Yearly (12 months, 10% off rent), at https://lyraenterprise.co.in/rental/recharge
+- At signing (per machine): only a refundable advance of 6 months' rent, plus GST, whatever the number of machines. There is no other deposit; the advance does not pay rent and is refunded at the end of the agreement. Payable online by UPI, card or net banking
+- Rent is paid from installation by recharge: Monthly; Quarterly (3 months, 5% off rent); Yearly (12 months, 10% off rent), at https://lyraenterprise.co.in/rental/recharge
 - Reminders 7 days and 1 day before rent runs out; 7-day grace period; then UPI and RFID vending pauses until rent is recharged
 - Written agreement: https://lyraenterprise.co.in/rental-agreement (executed copy emailed as a PDF after payment)
 - Guide: https://lyraenterprise.co.in/blog/sanitary-napkin-vending-machine-rental-guide
@@ -63,7 +63,7 @@ Lyra Enterprises rents sanitary napkin vending machines across India as a comple
 - Q: Can I rent a sanitary napkin vending machine in India instead of buying one? A: Yes. Lyra Enterprises (Chennai) rents RFID machines from ₹999 per month and IoT WiFi / Ethernet machines from ₹1,249 per month (+ GST) across India as an all-inclusive bundle.
 - Q: Who maintains a rented sanitary napkin vending machine? A: Lyra does: servicing, repairs and parts are included in the rent for the whole agreement.
 - Q: What does the customer do? A: Only refill napkins when the low-stock alert arrives. Napkins are supplied by Lyra.
-- Q: What is the cheapest way to start? A: The 25-napkin RFID plan at ₹999 per month + GST; at signing ₹4,999 deposit + ₹999 first month, plus GST (₹7,077.64 in total).
+- Q: What is the cheapest way to start? A: The 25-napkin RFID plan at ₹999 per month + GST; at signing a refundable advance of 6 × ₹999 = ₹5,994, plus GST (₹7,072.92 in total); rent is then paid from installation.
 
 ## Incinerator models (prices ex-GST)
 

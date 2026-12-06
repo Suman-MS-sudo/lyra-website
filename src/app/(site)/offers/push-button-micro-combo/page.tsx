@@ -95,7 +95,7 @@ const faqs = [
   },
   {
     q: "Is delivery included?",
-    a: "No. Delivery is charged extra based on your location and is paid separately. We confirm the delivery charge for your address when we confirm your order.",
+    a: "No. Delivery is charged extra based on your pincode and order weight. Checkout shows live courier options and prices, and the one you choose is added to your payment.",
   },
 ];
 

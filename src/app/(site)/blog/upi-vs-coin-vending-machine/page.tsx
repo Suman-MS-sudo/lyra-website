@@ -76,7 +76,7 @@ const breadcrumbSchema = {
 const faqs: Faq[] = [
   {
     q: "What is the difference between a UPI and a coin sanitary napkin vending machine?",
-    a: "A coin machine such as the Lyra Solo Coin (₹13,500) accepts ₹5 coins and needs no internet. A UPI machine such as the Lyra Solo QR (₹19,500) accepts payment from any UPI app over a SIM connection and has no coin slot. The Solo WiFi (₹24,500) accepts both UPI and coins and adds a live cloud dashboard. Prices are ex-GST, plus delivery charged by location.",
+    a: "A coin machine such as the Lyra Solo Coin (₹13,500) accepts ₹5 coins and needs no internet. A UPI machine such as the Lyra Solo QR (₹19,500) accepts payment from any UPI app over WiFi and has no coin slot. The Solo WiFi (₹24,500) accepts both UPI and coins and adds a live cloud dashboard. Prices are ex-GST, plus delivery charged by location.",
   },
   {
     q: "Does a coin-operated napkin vending machine need internet?",
@@ -129,7 +129,7 @@ export default function BlogPost2() {
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Coin machine (Solo Coin)</strong> — accepts a coin. No internet. No app. Simple mechanical + electronic operation.</li>
-              <li><strong><Link href="/products/solo-qr-vending-machine" className="text-primary-600 hover:underline">UPI QR machine (Solo QR)</Link></strong> — accepts UPI QR scan only (PhonePe, Google Pay, Paytm, any UPI app). SIM-based connectivity, no coin acceptor needed. The lowest-cost way to go fully cashless at ₹19,500.</li>
+              <li><strong><Link href="/products/solo-qr-vending-machine" className="text-primary-600 hover:underline">UPI QR machine (Solo QR)</Link></strong> — accepts UPI QR scan only (PhonePe, Google Pay, Paytm, any UPI app). Connects over 2.4 GHz WiFi (no SIM), no coin acceptor needed. The lowest-cost way to go fully cashless at ₹19,500.</li>
               <li><strong>UPI WiFi machine (Solo WiFi)</strong> — accepts UPI QR scan AND coin. WiFi connected. Cloud dashboard. Remote monitoring. For facilities that want both payment options plus live reporting.</li>
             </ul>
             <p>

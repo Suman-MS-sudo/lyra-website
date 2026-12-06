@@ -77,7 +77,7 @@ function getFaqs(slug: string) {
     { q: "Do you provide installation support?", a: "Yes — Lyra Enterprises provides free installation guidance and remote support for all machines. On-site installation is available in Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana." },
     { q: "What is the warranty period?", a: "All Lyra machines come with a 1-year manufacturer warranty covering defects in parts and workmanship." },
     { q: "Can I get a bulk order discount?", a: "Yes. We offer volume pricing for orders of 5 or more units. Contact us on +91-8122378860 or WhatsApp to get a bulk quote." },
-    { q: "Do you deliver across India?", a: "Yes. We deliver pan-India. Machines are securely packed and dispatched from our Chennai facility, and transit typically takes 3–7 business days. Delivery is charged extra based on your location and paid separately; we confirm the charge when we confirm your order." },
+    { q: "Do you deliver across India?", a: "Yes. We deliver pan-India. Machines are securely packed and dispatched from our Chennai facility, and transit typically takes 3–7 business days. Delivery is charged extra based on your pincode and order weight: checkout shows live courier options and prices, and the one you choose is added to your payment." },
   ];
 
   const productFaqs: Record<string, { q: string; a: string }[]> = {
@@ -151,7 +151,7 @@ function getFaqs(slug: string) {
 function UpiHowItWorks() {
   const steps = [
     ["Scan", "Open any UPI app (GPay, PhonePe, Paytm, BHIM) and scan the QR code on the machine."],
-    ["Pay", "Pay the per-napkin price in the app. The machine confirms the UPI payment over its SIM connection."],
+    ["Pay", "Pay the per-napkin price in the app. The machine confirms the UPI payment over WiFi."],
     ["Collect", "One napkin is dispensed into the collect tray. No coins, cash or card are needed."],
   ];
   return (
@@ -169,7 +169,7 @@ function UpiHowItWorks() {
           ))}
         </ol>
         <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-body">
-          The machine stays online through a SIM card, and you manage its monthly recharge. It needs no WiFi. If you want UPI with a live cloud dashboard
+          The machine connects to your site&apos;s 2.4 GHz WiFi, so there is no SIM card and no monthly recharge. If you want UPI with a live cloud dashboard
           and a ₹5 coin backup, see the{" "}
           <Link href="/products/solo-wifi-vending-machine" className="font-medium text-brand hover:underline">Solo WiFi</Link> or{" "}
           <Link href="/products/solo-ethernet-vending-machine" className="font-medium text-brand hover:underline">Solo Ethernet</Link>, or compare them in our{" "}
@@ -411,7 +411,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                   </p>
                 )}
                 <p className="mt-1 text-xs text-muted">
-                  Delivery is charged extra based on your location and paid separately. Price as per current Lyra pricelist and subject to revision. See every model on our{" "}
+                  Delivery is charged extra based on your pincode, calculated at checkout. Price as per current Lyra pricelist and subject to revision. See every model on our{" "}
                   <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">
                     vending machine price
                   </Link>{" "}

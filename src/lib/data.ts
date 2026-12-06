@@ -437,22 +437,22 @@ export const products: Product[] = [
     badge: "UPI / QR",
     tagline: "Fully cashless UPI dispensing — scan, pay, dispense",
     description:
-      "QR-based sanitary napkin vending machine with UPI QR code payment. Accepts GPay, PhonePe and all UPI apps. SIM connectivity managed by customer.",
+      "QR-based sanitary napkin vending machine with UPI QR code payment. Accepts GPay, PhonePe and all UPI apps. Connects over 2.4 GHz WiFi — no SIM card needed.",
     longDescription:
-      "The Lyra Solo QR sanitary napkin vending machine delivers fully cashless dispensing via UPI QR code — compatible with GPay, PhonePe and all major UPI apps. The SIM-based connectivity keeps the machine online for payment processing; the monthly SIM recharge is managed by the customer. A compact 700×160×160 mm sheet metal cabinet with view panel and vertical loading makes it easy to install and restock in any washroom.",
+      "The Lyra Solo QR sanitary napkin vending machine delivers fully cashless dispensing via UPI QR code — compatible with GPay, PhonePe and all major UPI apps. The machine connects to your site's 2.4 GHz WiFi to confirm each UPI payment, so there is no SIM card and no monthly recharge. A compact 700×160×160 mm sheet metal cabinet with view panel and vertical loading makes it easy to install and restock in any washroom.",
     features: [
       "UPI QR code payment",
       "GPay & PhonePe compatible",
       "25 napkins capacity",
       "Transparent view panel",
-      "SIM-based connectivity",
+      "2.4 GHz WiFi connectivity — no SIM card",
       "Wall-mountable design",
     ],
     specs: [
       { label: "Dimensions", value: "700 × 160 × 160 mm" },
       { label: "Capacity", value: "25 napkins (varies with thickness)" },
       { label: "Payment", value: "UPI QR scanner — GPay, PhonePe etc." },
-      { label: "Connectivity", value: "SIM-based (monthly recharge by customer)" },
+      { label: "Connectivity", value: "2.4 GHz WiFi — no SIM card needed" },
       { label: "No. of Selection", value: "One" },
       { label: "Weight", value: "10 kg" },
       { label: "Housing", value: "Sheet metal cabinet, epoxy coated" },
@@ -471,7 +471,7 @@ export const products: Product[] = [
     image: "/images/products/solo-qr.png",
     gallery: [{ src: "/images/products/gallery/solo-qr-vending-machine-2.webp", width: 768, height: 1342 }, { src: "/images/products/gallery/solo-qr-vending-machine-3.webp", width: 1200, height: 1200, kind: "photo" }, { src: "/images/products/gallery/solo-qr-vending-machine-4.webp", width: 1200, height: 1200, kind: "size" }, { src: "/images/products/gallery/solo-qr-vending-machine-5.webp", width: 1200, height: 1200, kind: "callouts" }, { src: "/images/products/gallery/solo-qr-vending-machine-6.webp", width: 1200, height: 1200, kind: "steps" }, { src: "/images/products/gallery/solo-qr-vending-machine-7.webp", width: 1200, height: 1200, kind: "specs" }],
     weightKg: 10,
-    compare: { payment: "UPI QR", connectivity: "SIM-based", cloudReports: "No", iotMonitoring: "No" },
+    compare: { payment: "UPI QR", connectivity: "WiFi 2.4GHz", cloudReports: "No", iotMonitoring: "No" },
     keywords: [
       "qr code sanitary napkin vending machine india",
       "upi sanitary napkin machine india",
@@ -479,13 +479,13 @@ export const products: Product[] = [
       "cashless napkin dispenser india",
       "sanitary napkin vending machine price india",
       "digital payment napkin vending machine",
-      "sim based napkin vending machine india",
+      "wifi upi napkin vending machine india",
       "qr napkin machine for offices india",
     ],
     metaTitle: "UPI Vending Machine India for Sanitary Pads ₹19,500 | Lyra",
     h1: "UPI Vending Machine India: Solo QR Sanitary Napkin Vending Machine",
     metaDescription:
-      "UPI vending machine for sanitary napkins, ₹19,500 + GST. Lyra Solo QR accepts GPay, PhonePe and all UPI apps, SIM-based, 25-pad capacity. Chennai manufacturer.",
+      "UPI vending machine for sanitary napkins, ₹19,500 + GST. Lyra Solo QR accepts GPay, PhonePe and all UPI apps over WiFi, no SIM, 25-pad capacity. Chennai manufacturer.",
   },
   {
     slug: "solo-wave-vending-machine",

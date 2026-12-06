@@ -151,7 +151,7 @@ export default function ManualVsAutomaticBlog() {
             <ul className="list-disc pl-5 space-y-1">
               <li><Link href="/products/push-button-vending-machine" className="text-primary-600 hover:underline">Push Button</Link> — Simple push-button dispense, no payment required</li>
               <li><Link href="/products/solo-coin-vending-machine" className="text-primary-600 hover:underline">Solo Coin</Link> — Coin-operated, self-funding</li>
-              <li><Link href="/products/solo-qr-vending-machine" className="text-primary-600 hover:underline">Solo QR</Link> — UPI QR payment via SIM (no coin acceptor)</li>
+              <li><Link href="/products/solo-qr-vending-machine" className="text-primary-600 hover:underline">Solo QR</Link> — UPI QR payment over WiFi (no coin acceptor)</li>
               <li><Link href="/products/solo-rfid-vending-machine" className="text-primary-600 hover:underline">Solo RFID</Link> — RFID card access for employee/student ID integration</li>
               <li><Link href="/products/solo-wifi-vending-machine" className="text-primary-600 hover:underline">Solo WiFi UPI</Link> — UPI QR payment with remote monitoring</li>
               <li><Link href="/products/solo-ethernet-vending-machine" className="text-primary-600 hover:underline">Solo Ethernet</Link> — Wired IoT monitoring for enterprise campuses</li>
@@ -227,7 +227,7 @@ export default function ManualVsAutomaticBlog() {
 
             <h2 className="text-2xl font-bold text-gray-900">What about the Solo QR machine?</h2>
             <p>
-              The <Link href="/products/solo-qr-vending-machine" className="text-primary-600 hover:underline">Solo QR vending machine</Link> bridges the gap between coin and WiFi. It accepts UPI QR payments from any UPI app over a SIM-based connection — no WiFi setup and no coin handling needed. Ideal for schools and offices that want cashless UPI payments without the complexity of a cloud-connected smart machine.
+              The <Link href="/products/solo-qr-vending-machine" className="text-primary-600 hover:underline">Solo QR vending machine</Link> is the simplest way to go cashless. It accepts UPI QR payments from any UPI app over your site&apos;s 2.4 GHz WiFi — no SIM card and no coin handling needed. Ideal for schools and offices that want cashless UPI payments without the complexity of a cloud-connected smart machine.
             </p>
 
             <h2 className="text-2xl font-bold text-gray-900">Our recommendation</h2>

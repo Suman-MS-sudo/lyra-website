@@ -1,6 +1,6 @@
 import { formatINR } from "@/lib/data";
 import { describeMailError, esc, missingMailSettings, sendToCustomer, sendToTeam } from "@/lib/mail";
-import { customerEmailHtml, teamEmailHtml, totalsFor, type Customer, type Line } from "@/lib/order-core";
+import { customerEmailHtml, shipFromNotes, teamEmailHtml, totalsFor, type Customer, type Line } from "@/lib/order-core";
 import { addOrderNotes, type RazorpayOrder } from "@/lib/razorpay";
 
 /**
@@ -22,11 +22,13 @@ export async function notifyPaidOrder(o: { ref: string; order: RazorpayOrder; pa
     return;
   }
   const paid = formatINR(order.amount / 100);
-  const { total } = totalsFor(lines);
+  const ship = shipFromNotes(order.notes);
+  const total = totalsFor(lines).total + (ship?.amount ?? 0);
   const extraRows: [string, string][] = [
     ["Payment", `<strong style="color:#15803d;">Paid ${paid}</strong> via Razorpay`],
     ["Payment ID", esc(paymentId)],
     ["Razorpay order", esc(order.id)],
+    ["Delivery", ship ? `${formatINR(ship.amount)} paid: ${esc(ship.text)}. Book this courier on Shiprocket.` : "Not included: quote the delivery charge to the customer"],
   ];
   if (total * 100 !== order.amount) {
     extraRows.push([
@@ -39,7 +41,7 @@ export async function notifyPaidOrder(o: { ref: string; order: RazorpayOrder; pa
   const team = sendToTeam({
     replyTo: customer.email || undefined,
     subject: `PAID order ${ref}: ${customer.name || order.notes?.name} – ${paid}`,
-    html: teamEmailHtml({ ref, heading: "New paid order", badge: `Paid ${paid}`, customer, lines, paid: true, extraRows }),
+    html: teamEmailHtml({ ref, heading: "New paid order", badge: `Paid ${paid}`, customer, lines, paid: true, ship, extraRows }),
   }).catch((e) => console.error("Paid order team email error:", describeMailError(e)));
 
   const buyer = !customer.email
@@ -50,10 +52,11 @@ export async function notifyPaidOrder(o: { ref: string; order: RazorpayOrder; pa
         html: customerEmailHtml({
           ref,
           title: "Payment received, order confirmed",
-          intro: `We have received your payment of <strong>${paid}</strong> (Razorpay ID ${esc(paymentId)}). Our team will call you within one working day to confirm the dispatch date and the delivery charge for your location, which is paid separately. Your GST invoice is issued when the order is dispatched.`,
+          intro: `We have received your payment of <strong>${paid}</strong> (Razorpay ID ${esc(paymentId)}). ${ship ? "Delivery is included in this payment. Our team will call you within one working day to confirm the dispatch date." : "Our team will call you within one working day to confirm the dispatch date and the delivery charge for your location, which is paid separately."} Your GST invoice is issued when the order is dispatched.`,
           customer,
           lines,
           paid: true,
+          ship,
         }),
       }).catch((e) => console.error("Paid order confirmation email error:", describeMailError(e)));
 

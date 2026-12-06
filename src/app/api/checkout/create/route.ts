@@ -2,12 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { clean, rateLimited } from "@/lib/mail";
 import { buildLines, compactItems, parseCustomer, reference, totalsFor } from "@/lib/order-core";
 import { createOrder, razorpayConfigured, razorpayKeyId } from "@/lib/razorpay";
+import { quoteShipping } from "@/lib/shipping";
+import { etaText as shipEta, type ShippingOption } from "@/lib/shipping-types";
 
 export const runtime = "nodejs";
 
 /**
  * Step 1 of online payment: validate the cart + buyer, price it from the catalogue and open a
- * Razorpay order for exactly that amount. The browser then opens Razorpay Checkout with it.
+ * Razorpay order for exactly that amount (products + GST + the chosen delivery option). The browser then
+ * opens Razorpay Checkout with it.
  */
 export async function POST(req: NextRequest) {
   if (!razorpayConfigured()) {
@@ -31,9 +34,23 @@ export async function POST(req: NextRequest) {
     if (lines.length === 0) errors.push("items");
     if (errors.length) return NextResponse.json({ error: "Please check your details.", fields: errors }, { status: 400 });
 
-    const { total } = totalsFor(lines);
-    const ref = reference();
     const c = customer;
+    const { total: goods } = totalsFor(lines);
+
+    // Delivery: re-priced here from Shiprocket; the browser only sends the option id it chose.
+    const quote = await quoteShipping(lines, c.pincode, goods);
+    let ship: ShippingOption | null = null;
+    if (quote.live) {
+      ship = quote.options.find((o) => o.id === clean(body.shipping, 40)) ?? null;
+      if (!ship) {
+        return NextResponse.json(
+          { error: "Delivery options for your pincode have changed. Please choose a delivery option again.", fields: ["shipping"], code: "shipping", shipping: quote },
+          { status: 409 },
+        );
+      }
+    }
+    const total = goods + (ship?.amount ?? 0);
+    const ref = reference();
 
     // Notes travel with the payment, so the webhook can still identify the order if the tab is closed.
     const order = await createOrder({
@@ -48,6 +65,10 @@ export async function POST(req: NextRequest) {
         gstin: c.gstin,
         address: `${c.address}, ${c.city}, ${c.state} - ${c.pincode}`.slice(0, 250),
         items: compactItems(lines),
+        // Delivery included in the amount (read back by the order emails); absent = quoted after the order.
+        ...(ship
+          ? { ship_amt: String(ship.amount), ship: `${ship.label} (${ship.mode}) via ${ship.courier}, ${quote.weightKg} kg, ${shipEta(ship)}`.slice(0, 250) }
+          : {}),
       },
     });
 

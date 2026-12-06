@@ -46,8 +46,8 @@
     },
     "solo-qr-vending-machine": {
       "payment": "UPI QR",
-      "connectivity": "SIM-ভিত্তিক",
-      "note": "GPay, PhonePe বা যেকোনো UPI অ্যাপে QR স্ক্যান করে পেমেন্ট। SIM-এর মাসিক রিচার্জ আপনার দায়িত্ব।"
+      "connectivity": "2.4 GHz WiFi",
+      "note": "GPay, PhonePe বা যেকোনো UPI অ্যাপে QR স্ক্যান করে পেমেন্ট। WiFi-তে যুক্ত হয়, SIM লাগে না।"
     },
     "solo-wave-vending-machine": {
       "payment": "হাত নাড়ান (বিনামূল্যে)",
@@ -133,7 +133,7 @@
       }
     ],
     "rentalH2": "ভাড়ায় ভেন্ডিং মেশিন",
-    "rentalP": "মাসিক খরচ হিসেবে চান? RFID মেশিন মাসে {rentRfid} থেকে আর IoT (WiFi বা Ethernet) মেশিন মাসে {rentIot} থেকে ভাড়ায় পাওয়া যায়, + 18% GST। ইনস্টলেশন, সার্ভিস, মেরামত ও মনিটরিং Lyra করে; আপনাকে শুধু ন্যাপকিন ভরতে হয়, যা Lyra থেকেই কেনা হয়। কমপক্ষে {minYears} বছরের চুক্তি, আর প্রতি মেশিনে {deposit} ফেরতযোগ্য জমা।",
+    "rentalP": "মাসিক খরচ হিসেবে চান? RFID মেশিন মাসে {rentRfid} থেকে আর IoT (WiFi বা Ethernet) মেশিন মাসে {rentIot} থেকে ভাড়ায় পাওয়া যায়, + 18% GST। ইনস্টলেশন, সার্ভিস, মেরামত ও মনিটরিং Lyra করে; আপনাকে শুধু ন্যাপকিন ভরতে হয়, যা Lyra থেকেই কেনা হয়। কমপক্ষে {minYears} বছরের চুক্তি, আর প্রতি মেশিনে {advanceMonths} মাসের ভাড়া ফেরতযোগ্য অগ্রিম হিসেবে (+ GST)।",
     "rentalLink": "ভাড়ার সম্পূর্ণ শর্তাবলি",
     "incH2": "স্যানিটারি ন্যাপকিন ইনসিনারেটরের দাম",
     "comboTitle": "কম্বো: ভেন্ডিং মেশিন + ইনসিনারেটর",
@@ -151,7 +151,7 @@
       ],
       [
         "চালানোর খরচ",
-        "Push Button, কয়েন মেশিন, Wave, WiFi ও Ethernet-এ SIM লাগে না। Solo QR-এ SIM লাগে, যার মাসিক রিচার্জ আপনার দায়িত্ব।"
+        "কোনো Lyra মেশিনে SIM বা ডেটা প্ল্যান লাগে না। Solo QR ও Solo WiFi আপনার WiFi-তে চলে।"
       ],
       [
         "সংখ্যা",
@@ -230,7 +230,7 @@
       },
       {
         "q": "মেশিনে কি ইন্টারনেট লাগে?",
-        "a": "Push Button, Solo Coin, Solo Multi ও Solo Wave ইন্টারনেট ছাড়াই চলে। Solo QR চলে SIM-এ। Solo WiFi, Solo Ethernet ও Solo RFID নেটওয়ার্কে যুক্ত হয়ে ক্লাউড ড্যাশবোর্ডে স্টক ও বিক্রি দেখায়।"
+        "a": "Push Button, Solo Coin, Solo Multi ও Solo Wave ইন্টারনেট ছাড়াই চলে। Solo QR আপনার WiFi-তে UPI পেমেন্ট যাচাই করে। Solo WiFi, Solo Ethernet ও Solo RFID নেটওয়ার্কে যুক্ত হয়ে ক্লাউড ড্যাশবোর্ডে স্টক ও বিক্রি দেখায়।"
       },
       {
         "q": "একটি মেশিনে কতগুলি প্যাড রাখা যায়?",

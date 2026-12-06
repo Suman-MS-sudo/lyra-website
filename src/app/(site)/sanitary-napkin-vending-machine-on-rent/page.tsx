@@ -21,11 +21,8 @@ import { NAPKIN_QUALITY_ANSWER } from "@/lib/napkin-quality";
 import { AGREEMENT_PATH, AGREEMENT_TITLE, AGREEMENT_VERSION, EARLY_TERMINATION_MONTHS, NOTICE_DAYS } from "@/lib/rental-agreement";
 import {
   RENTAL_ADVANCE_MONTHS,
-  RENTAL_DEPOSIT,
   RENTAL_FROM,
-  RENTAL_ADVANCE_MIN_QTY,
-  DEPOSIT_OPTIONS,
-  signingOption,
+  advanceFor,
   RENTAL_IOT_FROM,
   RENTAL_TIERS,
   RENTAL_MIN_YEARS,
@@ -133,7 +130,7 @@ const faqs = [
   },
   {
     q: "Is there a deposit to rent a sanitary napkin vending machine?",
-    a: `Yes. Rent starts from month 1, so at signing you pay a refundable security deposit of ${rupees(RENTAL_DEPOSIT)} per machine plus rent for the first month, 6 months (${signingOption("deposit6").discountPct}% off rent) or 1 year (${signingOption("deposit12").discountPct}% off rent), plus 18% GST. On the 25-napkin plan, deposit + 1 month is ${rupees(signingCharge(p25.prices.rfid, 1, "deposit").total)} per RFID machine and ${rupees(signingCharge(p25.prices.iot, 1, "deposit").total)} per IoT machine, including GST. Bookings of ${RENTAL_ADVANCE_MIN_QTY} or more machines may instead pay ${RENTAL_ADVANCE_MONTHS} months' rent in advance with no deposit.`,
+    a: `Yes. At signing you pay only a refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent per machine, plus 18% GST, whatever the number of machines. There is no other deposit. On the 25-napkin plan that is ${rupees(advanceFor(p25.prices.rfid))} + GST (${rupees(signingCharge(p25.prices.rfid, 1).total)}) per RFID machine and ${rupees(advanceFor(p25.prices.iot))} + GST (${rupees(signingCharge(p25.prices.iot, 1).total)}) per IoT machine. The advance is held as security and refunded at the end of the agreement; rent is paid separately, monthly, quarterly or yearly, from installation.`,
   },
   {
     q: "What is the minimum rental period?",
@@ -187,11 +184,11 @@ const faqs = [
   },
   {
     q: "How do I start renting a vending machine?",
-    a: `Book online on this page: choose a plan, machine and quantity, enter the installation address, and pay the ${rupees(RENTAL_DEPOSIT)} refundable deposit with 1 month's, 6 months' or 1 year's rent (or, for ${RENTAL_ADVANCE_MIN_QTY}+ machines, ${RENTAL_ADVANCE_MONTHS} months' advance rent with no deposit), plus GST, securely by UPI, card or net banking via Razorpay. Your executed ${RENTAL_MIN_YEARS}-year rental agreement is emailed to you as a PDF straight away, and our team calls within one working day to fix the installation date. Prefer to talk first? Request a callback or WhatsApp ${SITE.phoneDisplay}.`,
+    a: `Book online on this page: choose a plan, machine and quantity, enter the installation address, and pay the refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent per machine, plus GST, securely by UPI, card or net banking via Razorpay. Your executed ${RENTAL_MIN_YEARS}-year rental agreement is emailed to you as a PDF straight away, and our team calls within one working day to fix the installation date. Prefer to talk first? Request a callback or WhatsApp ${SITE.phoneDisplay}.`,
   },
   {
-    q: "Can I pay the rental deposit online?",
-    a: `Yes. The signing amount, the ${rupees(RENTAL_DEPOSIT)} refundable deposit with 1 month's, 6 months' or 1 year's rent (or, for ${RENTAL_ADVANCE_MIN_QTY}+ machines, ${RENTAL_ADVANCE_MONTHS} months' advance rent with no deposit), plus 18% GST, can be paid online on this page by UPI, credit or debit card, or net banking through Razorpay. You get an emailed receipt straight away.`,
+    q: "Can I pay the rental advance online?",
+    a: `Yes. The signing amount, a refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent per machine plus 18% GST, can be paid online on this page by UPI, credit or debit card, or net banking through Razorpay. You get an emailed receipt straight away.`,
   },
 ];
 
@@ -282,7 +279,7 @@ const steps = [
   { title: "Pick a machine", body: "IoT WiFi, IoT Ethernet or RFID card, depending on your network and how users should pay or access." },
   {
     title: "Book and pay online",
-    body: `Pay the ${rupees(RENTAL_DEPOSIT)} refundable deposit with 1, 6 or 12 months' rent (6 and 12 months at a discount), plus GST, by UPI, card or net banking. Your executed ${RENTAL_MIN_YEARS}-year agreement is emailed to you instantly.`,
+    body: `Pay a refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent per machine, plus GST, by UPI, card or net banking. Your executed ${RENTAL_MIN_YEARS}-year agreement is emailed to you instantly.`,
   },
   { title: "We install and look after it", body: "Lyra installs the machine, services it, replaces parts and gives you a monitoring login. Order napkin refills from Lyra." },
 ];
@@ -411,18 +408,10 @@ export default function RentalPage() {
             </div>
             <div className="rounded-[22px] border border-primary-500/40 bg-brand-soft p-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">To start</p>
-              <p className="mt-3 font-display text-3xl font-semibold text-ink tabular">{rupees(RENTAL_DEPOSIT)}</p>
-              <p className="text-sm font-medium text-ink">refundable deposit, plus your first rent:</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {DEPOSIT_OPTIONS.map((o) => (
-                  <li key={o.id} className="rounded-full border border-line bg-surface px-3 py-1.5 text-[13px] font-semibold text-ink">
-                    {o.short}
-                    {o.discountPct > 0 && <span className="ml-1.5 text-emerald-700 dark:text-emerald-300">save {o.discountPct}%</span>}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-3 font-display text-3xl font-semibold text-ink tabular">{RENTAL_ADVANCE_MONTHS} months&apos; rent</p>
+              <p className="text-sm font-medium text-ink">refundable advance, per machine, + GST</p>
               <p className="mt-3 text-xs leading-relaxed text-muted">
-                + GST, per machine. Booking {RENTAL_ADVANCE_MIN_QTY}+ machines? Pay {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance instead, with no deposit.
+                Same for any number of machines, and returned at the end of the agreement. Rent is paid separately from installation.
               </p>
             </div>
             <div className="rounded-[22px] border border-line bg-surface p-6">
@@ -515,7 +504,7 @@ export default function RentalPage() {
                 {[
                   [
                     "Upfront cost",
-                    `${rupees(RENTAL_DEPOSIT)} refundable deposit + 1, 6 or 12 months' rent (plus GST); ${RENTAL_ADVANCE_MIN_QTY}+ machines may pay ${RENTAL_ADVANCE_MONTHS} months in advance instead`,
+                    `Refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent per machine (plus GST), returned at the end`,
                     models.length
                       ? `${formatINR(Math.min(...models.map((m) => m.product.price)))} to ${formatINR(Math.max(...models.map((m) => m.product.price)))} + GST for these models`
                       : "Full machine price",
@@ -574,7 +563,7 @@ export default function RentalPage() {
           id="enquire"
           kicker="Book online"
           title="Book your rental machine"
-          lead="Choose a plan, machine and quantity, add the installation address, and pay the deposit with 1, 6 or 12 months' rent, securely online."
+          lead={`Choose a plan, machine and quantity, add the installation address, and pay the refundable ${RENTAL_ADVANCE_MONTHS}-month advance securely online.`}
         >
           <Suspense fallback={<div className="h-[760px] rounded-[24px] border border-line bg-surface" />}>
             <RentalCheckout states={STATES} />

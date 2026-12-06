@@ -1,18 +1,14 @@
 import {
   RECHARGE_PLANS,
   RENTAL_ADVANCE_MONTHS,
-  RENTAL_DEPOSIT,
   RENTAL_GRACE_DAYS,
   RENTAL_INCLUDED,
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PLANS,
-  RENTAL_ADVANCE_MIN_QTY,
   rentFor,
   rupees,
-  signingCharge,
-  signingOption,
-  type Upfront,
+  advanceFor,
 } from "@/lib/rental";
 
 /**
@@ -25,8 +21,8 @@ import {
  * Client-safe: plain data and string helpers only.
  */
 
-export const AGREEMENT_VERSION = "LYR-RA v1.1";
-export const AGREEMENT_DATE = "26 November 2026";
+export const AGREEMENT_VERSION = "LYR-RA v1.2";
+export const AGREEMENT_DATE = "7 December 2026";
 export const AGREEMENT_PATH = "/rental-agreement";
 export const AGREEMENT_TITLE = "Equipment Rental Agreement";
 
@@ -34,7 +30,7 @@ export const AGREEMENT_TITLE = "Equipment Rental Agreement";
 export const EARLY_TERMINATION_MONTHS = 3;
 /** Notice period (days) for termination by either party. */
 export const NOTICE_DAYS = 30;
-/** Days within which the deposit is refunded after the Equipment is returned and dues are settled. */
+/** Days within which the refundable advance (security deposit) is refunded after the Equipment is returned and dues are settled. */
 export const DEPOSIT_REFUND_DAYS = 30;
 /** Days after the Grace Period ends with dues unpaid before Lyra may terminate. */
 export const NONPAYMENT_TERMINATION_DAYS = 30;
@@ -114,18 +110,11 @@ export function agreementSections(): AgreementSection[] {
       ],
     },
     {
-      title: "Signing Amount and Security Deposit",
+      title: "Signing Amount: Refundable Advance",
       clauses: [
-        {
-          text: "On the Effective Date the Customer shall pay, for each item of Equipment, one of the following (as selected in Schedule A):",
-          items: [
-            `Option A: a refundable security deposit of ${rupees(RENTAL_DEPOSIT)} plus Monthly Rent for the first one (1) month, six (6) months (less a ${signingOption("deposit6").discountPct}% prepayment discount on that Rent) or twelve (12) months (less a ${signingOption("deposit12").discountPct}% prepayment discount on that Rent), together with GST; or`,
-            `Option B, available only where the Customer rents ${RENTAL_ADVANCE_MIN_QTY} (${RENTAL_ADVANCE_MIN_QTY === 50 ? "fifty" : RENTAL_ADVANCE_MIN_QTY}) or more items of Equipment under the same booking: ${RENTAL_ADVANCE_MONTHS} (${RENTAL_ADVANCE_MONTHS === 3 ? "three" : RENTAL_ADVANCE_MONTHS}) months' Monthly Rent in advance, together with GST, without a security deposit.`,
-          ],
-        },
-        "The Rent included in the Signing Amount is credited towards the corresponding number of months (one, six or twelve under Option A, or three under Option B) from the Commencement Date.",
-        "The security deposit is interest-free and is held as security for the Customer's obligations. It is not an advance against Rent and the Customer may not set it off against Rent during the term.",
-        `Within ${DEPOSIT_REFUND_DAYS} (${DEPOSIT_REFUND_DAYS === 30 ? "thirty" : DEPOSIT_REFUND_DAYS}) days after the Equipment is returned to Lyra and all amounts due are settled, Lyra shall refund the security deposit, after deducting any Rent, early-termination fee, damage charges or other amounts due from the Customer. GST charged on the deposit shall be refunded or adjusted in accordance with applicable GST law, including by credit note.`,
+        `On the Effective Date the Customer shall pay, for each item of Equipment and whatever the number of items rented, a refundable advance equal to ${RENTAL_ADVANCE_MONTHS} (${RENTAL_ADVANCE_MONTHS === 6 ? "six" : RENTAL_ADVANCE_MONTHS}) months' Monthly Rent, together with GST (the "Refundable Advance"). No other amount is payable at signing.`,
+        "The Refundable Advance is interest-free and is held as security for the Customer's obligations. It does not pay for any period of Rent: Rent is payable by Recharge from the Commencement Date under Clause 4, and the Customer may not set the Refundable Advance off against Rent during the term.",
+        `Within ${DEPOSIT_REFUND_DAYS} (${DEPOSIT_REFUND_DAYS === 30 ? "thirty" : DEPOSIT_REFUND_DAYS}) days after the Equipment is returned to Lyra and all amounts due are settled, Lyra shall refund the Refundable Advance, after deducting any Rent, early-termination fee, damage charges or other amounts due from the Customer. GST charged on the Refundable Advance shall be refunded or adjusted in accordance with applicable GST law, including by credit note.`,
       ],
     },
     {
@@ -269,7 +258,7 @@ export function agreementSections(): AgreementSection[] {
         },
         "Lyra may also terminate this Agreement by written notice if continued performance becomes unlawful or the Equipment model is discontinued and cannot be replaced with an equivalent unit, in which case no early-termination fee is payable and Clause 18.6 applies.",
         "On termination for any reason, the Customer shall pay all Rent and other amounts accrued up to the termination date, and shall give Lyra access to de-install and collect the Equipment within seven (7) days. Lyra shall bear the cost of collection, except where termination results from the Customer's breach, in which case the Customer shall reimburse Lyra's reasonable costs of recovery.",
-        "Rent paid in advance for any period after the termination date shall be adjusted against amounts due to Lyra and any balance refunded with the security deposit under Clause 5.4. Where a discounted Quarterly or Yearly Recharge is only partly used, the used portion shall be recalculated at the Monthly rate before the balance is determined.",
+        "Rent paid in advance for any period after the termination date shall be adjusted against amounts due to Lyra and any balance refunded with the Refundable Advance under Clause 5.3. Where a discounted Quarterly or Yearly Recharge is only partly used, the used portion shall be recalculated at the Monthly rate before the balance is determined.",
         "Termination does not affect rights and obligations accrued before termination. Clauses 5, 11, 12, 13.4, 16, 17, 18, 20, 22 and 23 survive termination.",
       ],
     },
@@ -351,7 +340,6 @@ export type AgreementParties = {
   planId: string;
   modelSlug: string;
   qty: number;
-  upfront: Upfront;
   signingTotal: number;
   /** Consent record captured at booking. */
   acceptedAt: string;
@@ -369,7 +357,7 @@ export function scheduleA(p?: AgreementParties): [string, string][] {
       ["Site", "Installation address entered at booking"],
       ["Equipment", `${modelList}, as selected at booking`],
       ["Capacity and Monthly Rent", RENTAL_PLANS.map((x) => `${x.capacity} napkins: ${rupees(x.prices.rfid)} (RFID) or ${rupees(x.prices.iot)} (IoT WiFi / Ethernet)`).join("; ") + " per machine per month, plus GST"],
-      ["Signing Amount", `Option A: ${rupees(RENTAL_DEPOSIT)} refundable deposit + 1, 6 (${signingOption("deposit6").discountPct}% off) or 12 (${signingOption("deposit12").discountPct}% off) months' Rent, plus GST; or Option B (${RENTAL_ADVANCE_MIN_QTY}+ machines only): ${RENTAL_ADVANCE_MONTHS} months' Rent in advance, plus GST`],
+      ["Signing Amount", `Refundable advance of ${RENTAL_ADVANCE_MONTHS} months' Monthly Rent per machine, plus GST, whatever the number of machines; no rent is included`],
       ["Recharge plans", recharges],
       ["Minimum Term", `${RENTAL_MIN_YEARS * 12} months from the Commencement Date`],
       ["Grace Period", `${RENTAL_GRACE_DAYS} days after the Paid-Until Date`],
@@ -390,15 +378,7 @@ export function scheduleA(p?: AgreementParties): [string, string][] {
     ["Equipment", `${p.qty} × Lyra ${model?.name ?? p.modelSlug} (${model?.tech ?? ""})`],
     ["Napkin capacity", `${plan?.capacity ?? "—"} napkins per fill (${plan?.name ?? ""} plan)`],
     ["Monthly Rent", `${rupees(rent)} per machine per month, plus GST (total ${rupees(rent * p.qty)} plus GST)`],
-    [
-      "Signing Amount option",
-      (() => {
-        const o = signingOption(p.upfront), c = signingCharge(rent, 1, p.upfront);
-        return o.deposit
-          ? `Option A: refundable deposit ${rupees(RENTAL_DEPOSIT)} + ${o.short} of Rent ${rupees(c.rent)}${c.discount ? ` less ${o.discountPct}% (${rupees(c.discount)})` : ""}, per machine, plus GST`
-          : `Option B: ${RENTAL_ADVANCE_MONTHS} months' Rent in advance (${rupees(c.rent)} per machine), plus GST`;
-      })(),
-    ],
+    ["Refundable Advance", `${rupees(advanceFor(rent))} per machine (${RENTAL_ADVANCE_MONTHS} months' Monthly Rent), total ${rupees(advanceFor(rent) * p.qty)}, plus GST; refundable under Clause 5.3`],
     ["Signing Amount paid", `${rupees(p.signingTotal)} including GST`],
     ["Recharge plans", recharges],
     ["Minimum Term", `${RENTAL_MIN_YEARS * 12} months from the Commencement Date (date of installation)`],

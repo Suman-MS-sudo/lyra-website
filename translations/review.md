@@ -69,8 +69,8 @@ Pages:
 | `solo-rfid-vending-machine.connectivity` | वायर्ड नेटवर्क, ऑफ़लाइन भी चलता है |
 | `solo-rfid-vending-machine.note` | कार्ड टैप करते ही पैड मिलता है। हर कार्ड की रिपोर्ट और लाइव क्लाउड डैशबोर्ड। |
 | `solo-qr-vending-machine.payment` | UPI QR |
-| `solo-qr-vending-machine.connectivity` | SIM आधारित |
-| `solo-qr-vending-machine.note` | GPay, PhonePe या किसी भी UPI ऐप से QR स्कैन करके भुगतान। SIM का मासिक रिचार्ज आप करते हैं। |
+| `solo-qr-vending-machine.connectivity` | 2.4 GHz WiFi |
+| `solo-qr-vending-machine.note` | GPay, PhonePe या किसी भी UPI ऐप से QR स्कैन करके भुगतान। WiFi से जुड़ती है, SIM की ज़रूरत नहीं। |
 | `solo-wave-vending-machine.payment` | हाथ हिलाएँ (मुफ़्त) |
 | `solo-wave-vending-machine.connectivity` | नहीं |
 | `solo-wave-vending-machine.note` | बिना छुए, हाथ हिलाते ही पैड। स्टेनलेस स्टील बॉडी, 35 पैड तक। |
@@ -133,7 +133,7 @@ English original: https://lyraenterprise.co.in/sanitary-napkin-vending-machine-p
 | `costs[2][1]` | डिलीवरी |
 | `costs[2][2]` | डिलीवरी चार्ज आपकी जगह (पिनकोड) के हिसाब से लगता है और अलग से देना होता है। ऑर्डर कन्फ़र्म करते समय हम आपको यह चार्ज बता देते हैं। मशीनें चेन्नई से भेजी जाती हैं और लगभग 3–7 कामकाजी दिनों में पहुँचती हैं। |
 | `costs[3][1]` | चलाने का खर्च |
-| `costs[3][2]` | Push Button, सिक्के वाली, Wave, WiFi और Ethernet मशीन में SIM नहीं लगता। Solo QR में SIM लगता है, जिसका मासिक रिचार्ज आप करते हैं। |
+| `costs[3][2]` | किसी भी Lyra मशीन में SIM या डेटा प्लान नहीं लगता। Solo QR और Solo WiFi आपके WiFi से चलती हैं। |
 | `costs[4][1]` | संख्या |
 | `costs[4][2]` | 5 या उससे ज़्यादा मशीनों पर वॉल्यूम कीमत मिलती है। CSR, स्कूल और सरकारी खरीद GeM से भी हो सकती है। |
 | `costs[5][1]` | ऐड-ऑन |
@@ -183,7 +183,7 @@ English original: https://lyraenterprise.co.in/products/sanitary-napkin-vending-
 | `faqs[1].q` | स्कूल के लिए कौन-सी वेंडिंग मशीन ठीक है? |
 | `faqs[1].a` | अगर स्कूल पैड मुफ़्त देता है, तो Push Button (₹12,000 + GST) सबसे सस्ता विकल्प है। अगर पैड के पैसे लेने हैं, तो सिक्के वाली Solo Coin (₹13,500) या UPI वाली Solo QR (₹19,500) चुनें। |
 | `faqs[2].q` | क्या मशीन को इंटरनेट की ज़रूरत होती है? |
-| `faqs[2].a` | Push Button, Solo Coin, Solo Multi और Solo Wave बिना इंटरनेट के चलती हैं। Solo QR SIM से चलती है। Solo WiFi, Solo Ethernet और Solo RFID नेटवर्क से जुड़कर क्लाउड डैशबोर्ड पर स्टॉक और बिक्री दिखाती हैं। |
+| `faqs[2].a` | Push Button, Solo Coin, Solo Multi और Solo Wave बिना इंटरनेट के चलती हैं। Solo QR आपके WiFi से UPI भुगतान की पुष्टि करती है। Solo WiFi, Solo Ethernet और Solo RFID नेटवर्क से जुड़कर क्लाउड डैशबोर्ड पर स्टॉक और बिक्री दिखाती हैं। |
 | `faqs[3].q` | एक मशीन में कितने पैड आते हैं? |
 | `faqs[3].a` | ज़्यादातर मॉडल में एक बार में 25 पैड आते हैं। Solo Wave में 35 तक पैड आते हैं (पैड की मोटाई पर निर्भर)। |
 | `faqs[4].q` | वारंटी और इंस्टॉलेशन का क्या? |
@@ -387,8 +387,8 @@ Pages:
 | `solo-rfid-vending-machine.connectivity` | வயர்டு நெட்வொர்க், ஆஃப்லைனிலும் இயங்கும் |
 | `solo-rfid-vending-machine.note` | அட்டையைத் தொட்டவுடன் பேட் கிடைக்கும். ஒவ்வொரு அட்டைக்கும் ரிப்போர்ட், நேரலை கிளவுட் டாஷ்போர்டு. |
 | `solo-qr-vending-machine.payment` | UPI QR |
-| `solo-qr-vending-machine.connectivity` | SIM அடிப்படையிலானது |
-| `solo-qr-vending-machine.note` | GPay, PhonePe அல்லது எந்த UPI ஆப்பிலும் QR-ஐ ஸ்கேன் செய்து பணம் செலுத்தலாம். SIM-இன் மாதாந்திர ரீசார்ஜ் உங்கள் பொறுப்பு. |
+| `solo-qr-vending-machine.connectivity` | 2.4 GHz WiFi |
+| `solo-qr-vending-machine.note` | GPay, PhonePe அல்லது எந்த UPI ஆப்பிலும் QR-ஐ ஸ்கேன் செய்து பணம் செலுத்தலாம். WiFi மூலம் இணையும், SIM தேவையில்லை. |
 | `solo-wave-vending-machine.payment` | கையை அசைத்தல் (இலவசம்) |
 | `solo-wave-vending-machine.connectivity` | இல்லை |
 | `solo-wave-vending-machine.note` | தொடாமலேயே, கையை அசைத்தால் பேட் வரும். ஸ்டெயின்லெஸ் ஸ்டீல் உடல், 35 பேடுகள் வரை. |
@@ -451,7 +451,7 @@ English original: https://lyraenterprise.co.in/sanitary-napkin-vending-machine-p
 | `costs[2][1]` | டெலிவரி |
 | `costs[2][2]` | டெலிவரி கட்டணம் உங்கள் இடத்தை (பின்கோடு) பொறுத்தது, அதைத் தனியாகச் செலுத்த வேண்டும். ஆர்டரை உறுதிசெய்யும்போது கட்டணத்தைச் சொல்வோம். மெஷின்கள் சென்னையிலிருந்து அனுப்பப்பட்டு சுமார் 3–7 வேலை நாட்களில் வந்து சேரும். |
 | `costs[3][1]` | இயக்கச் செலவு |
-| `costs[3][2]` | Push Button, நாணய மெஷின்கள், Wave, WiFi, Ethernet ஆகியவற்றுக்கு SIM தேவையில்லை. Solo QR-க்கு SIM தேவை; அதன் மாதாந்திர ரீசார்ஜ் உங்கள் பொறுப்பு. |
+| `costs[3][2]` | எந்த Lyra மெஷினுக்கும் SIM அல்லது டேட்டா பிளான் தேவையில்லை. Solo QR, Solo WiFi உங்கள் WiFi மூலம் இயங்கும். |
 | `costs[4][1]` | எண்ணிக்கை |
 | `costs[4][2]` | 5 அல்லது அதற்கு மேற்பட்ட மெஷின்களுக்கு மொத்த விலைச் சலுகை உண்டு. CSR, பள்ளி, அரசு வாங்குதல்களை GeM வழியாகவும் செய்யலாம். |
 | `costs[5][1]` | கூடுதல் வசதி |
@@ -501,7 +501,7 @@ English original: https://lyraenterprise.co.in/products/sanitary-napkin-vending-
 | `faqs[1].q` | பள்ளிக்கு எந்த வெண்டிங் மெஷின் ஏற்றது? |
 | `faqs[1].a` | பள்ளி நாப்கின்களை இலவசமாகக் கொடுத்தால், Push Button (₹12,000 + GST) மிகக் குறைந்த விலைத் தேர்வு. கட்டணம் வசூலிக்க வேண்டுமென்றால், நாணயத்தில் இயங்கும் Solo Coin (₹13,500) அல்லது UPI-ல் இயங்கும் Solo QR (₹19,500) தேர்வு செய்யுங்கள். |
 | `faqs[2].q` | மெஷினுக்கு இணையம் தேவையா? |
-| `faqs[2].a` | Push Button, Solo Coin, Solo Multi, Solo Wave இணையம் இல்லாமல் இயங்கும். Solo QR SIM மூலம் இயங்கும். Solo WiFi, Solo Ethernet, Solo RFID நெட்வொர்க்கில் இணைந்து கிளவுட் டாஷ்போர்டில் ஸ்டாக், விற்பனையைக் காட்டும். |
+| `faqs[2].a` | Push Button, Solo Coin, Solo Multi, Solo Wave இணையம் இல்லாமல் இயங்கும். Solo QR உங்கள் WiFi மூலம் UPI பணம் செலுத்தலை உறுதி செய்யும். Solo WiFi, Solo Ethernet, Solo RFID நெட்வொர்க்கில் இணைந்து கிளவுட் டாஷ்போர்டில் ஸ்டாக், விற்பனையைக் காட்டும். |
 | `faqs[3].q` | ஒரு மெஷினில் எத்தனை நாப்கின்கள் வைக்கலாம்? |
 | `faqs[3].a` | பெரும்பாலான மாடல்களில் ஒரு முறைக்கு 25 நாப்கின்கள். Solo Wave-ல் 35 வரை (நாப்கினின் தடிமனைப் பொறுத்து). |
 | `faqs[4].q` | வாரண்டியும் நிறுவுதலும் எப்படி? |
@@ -705,8 +705,8 @@ Pages:
 | `solo-rfid-vending-machine.connectivity` | তারযুক্ত নেটওয়ার্ক, অফলাইনেও চলে |
 | `solo-rfid-vending-machine.note` | কার্ড ছোঁয়ালেই প্যাড। প্রতিটি কার্ডের রিপোর্ট ও লাইভ ক্লাউড ড্যাশবোর্ড। |
 | `solo-qr-vending-machine.payment` | UPI QR |
-| `solo-qr-vending-machine.connectivity` | SIM-ভিত্তিক |
-| `solo-qr-vending-machine.note` | GPay, PhonePe বা যেকোনো UPI অ্যাপে QR স্ক্যান করে পেমেন্ট। SIM-এর মাসিক রিচার্জ আপনার দায়িত্ব। |
+| `solo-qr-vending-machine.connectivity` | 2.4 GHz WiFi |
+| `solo-qr-vending-machine.note` | GPay, PhonePe বা যেকোনো UPI অ্যাপে QR স্ক্যান করে পেমেন্ট। WiFi-তে যুক্ত হয়, SIM লাগে না। |
 | `solo-wave-vending-machine.payment` | হাত নাড়ান (বিনামূল্যে) |
 | `solo-wave-vending-machine.connectivity` | না |
 | `solo-wave-vending-machine.note` | না ছুঁয়েই, হাত নাড়ালেই প্যাড। স্টেইনলেস স্টিলের বডি, 35টি প্যাড পর্যন্ত। |
@@ -769,7 +769,7 @@ English original: https://lyraenterprise.co.in/sanitary-napkin-vending-machine-p
 | `costs[2][1]` | ডেলিভারি |
 | `costs[2][2]` | ডেলিভারি চার্জ আপনার জায়গা (পিনকোড) অনুযায়ী হয় এবং আলাদা করে দিতে হয়। অর্ডার নিশ্চিত করার সময় আমরা চার্জটা জানিয়ে দিই। মেশিন চেন্নাই থেকে পাঠানো হয় এবং প্রায় 3–7 কর্মদিবসে পৌঁছায়। |
 | `costs[3][1]` | চালানোর খরচ |
-| `costs[3][2]` | Push Button, কয়েন মেশিন, Wave, WiFi ও Ethernet-এ SIM লাগে না। Solo QR-এ SIM লাগে, যার মাসিক রিচার্জ আপনার দায়িত্ব। |
+| `costs[3][2]` | কোনো Lyra মেশিনে SIM বা ডেটা প্ল্যান লাগে না। Solo QR ও Solo WiFi আপনার WiFi-তে চলে। |
 | `costs[4][1]` | সংখ্যা |
 | `costs[4][2]` | 5টি বা তার বেশি মেশিনে ভলিউম দাম পাওয়া যায়। CSR, স্কুল ও সরকারি ক্রয় GeM-এর মাধ্যমেও করা যায়। |
 | `costs[5][1]` | অ্যাড-অন |
@@ -819,7 +819,7 @@ English original: https://lyraenterprise.co.in/products/sanitary-napkin-vending-
 | `faqs[1].q` | স্কুলের জন্য কোন ভেন্ডিং মেশিন ভালো? |
 | `faqs[1].a` | স্কুল যদি বিনামূল্যে প্যাড দেয়, তাহলে Push Button (₹12,000 + GST) সবচেয়ে সস্তা বিকল্প। দাম নিতে চাইলে কয়েনে চলা Solo Coin (₹13,500) বা UPI-তে চলা Solo QR (₹19,500) বেছে নিন। |
 | `faqs[2].q` | মেশিনে কি ইন্টারনেট লাগে? |
-| `faqs[2].a` | Push Button, Solo Coin, Solo Multi ও Solo Wave ইন্টারনেট ছাড়াই চলে। Solo QR চলে SIM-এ। Solo WiFi, Solo Ethernet ও Solo RFID নেটওয়ার্কে যুক্ত হয়ে ক্লাউড ড্যাশবোর্ডে স্টক ও বিক্রি দেখায়। |
+| `faqs[2].a` | Push Button, Solo Coin, Solo Multi ও Solo Wave ইন্টারনেট ছাড়াই চলে। Solo QR আপনার WiFi-তে UPI পেমেন্ট যাচাই করে। Solo WiFi, Solo Ethernet ও Solo RFID নেটওয়ার্কে যুক্ত হয়ে ক্লাউড ড্যাশবোর্ডে স্টক ও বিক্রি দেখায়। |
 | `faqs[3].q` | একটি মেশিনে কতগুলি প্যাড রাখা যায়? |
 | `faqs[3].a` | বেশিরভাগ মডেলে একবারে 25টি প্যাড। Solo Wave-এ 35টি পর্যন্ত (প্যাডের পুরুত্বের উপর নির্ভর করে)। |
 | `faqs[4].q` | ওয়ারেন্টি আর ইনস্টলেশন কেমন? |
@@ -1023,8 +1023,8 @@ Pages:
 | `solo-rfid-vending-machine.connectivity` | వైర్డ్ నెట్‌వర్క్, ఆఫ్‌లైన్‌లో కూడా పనిచేస్తుంది |
 | `solo-rfid-vending-machine.note` | కార్డ్ తాకిస్తే ప్యాడ్. ప్రతి కార్డ్‌కు రిపోర్టు, లైవ్ క్లౌడ్ డాష్‌బోర్డ్. |
 | `solo-qr-vending-machine.payment` | UPI QR |
-| `solo-qr-vending-machine.connectivity` | SIM ఆధారితం |
-| `solo-qr-vending-machine.note` | GPay, PhonePe లేదా ఏ UPI యాప్‌తోనైనా QR స్కాన్ చేసి చెల్లించవచ్చు. SIM నెలవారీ రీఛార్జ్ మీ బాధ్యత. |
+| `solo-qr-vending-machine.connectivity` | 2.4 GHz WiFi |
+| `solo-qr-vending-machine.note` | GPay, PhonePe లేదా ఏ UPI యాప్‌తోనైనా QR స్కాన్ చేసి చెల్లించవచ్చు. WiFi తో కనెక్ట్ అవుతుంది, SIM అవసరం లేదు. |
 | `solo-wave-vending-machine.payment` | చేయి ఊపండి (ఉచితం) |
 | `solo-wave-vending-machine.connectivity` | లేదు |
 | `solo-wave-vending-machine.note` | తాకకుండానే, చేయి ఊపితే ప్యాడ్. స్టెయిన్‌లెస్ స్టీల్ బాడీ, 35 ప్యాడ్ల వరకు. |
@@ -1087,7 +1087,7 @@ English original: https://lyraenterprise.co.in/sanitary-napkin-vending-machine-p
 | `costs[2][1]` | డెలివరీ |
 | `costs[2][2]` | డెలివరీ ఛార్జీ మీ ప్రాంతం (పిన్‌కోడ్) ఆధారంగా ఉంటుంది, దాన్ని విడిగా చెల్లించాలి. ఆర్డర్ ఖరారు చేసేటప్పుడు ఛార్జీ తెలియజేస్తాం. మెషిన్లు చెన్నై నుంచి పంపబడతాయి, సుమారు 3–7 పని దినాల్లో చేరతాయి. |
 | `costs[3][1]` | నడిపే ఖర్చు |
-| `costs[3][2]` | Push Button, నాణెం మెషిన్లు, Wave, WiFi, Ethernet లకు SIM అవసరం లేదు. Solo QR కి SIM కావాలి, దాని నెలవారీ రీఛార్జ్ మీ బాధ్యత. |
+| `costs[3][2]` | ఏ Lyra మెషిన్‌కూ SIM లేదా డేటా ప్లాన్ అవసరం లేదు. Solo QR, Solo WiFi మీ WiFi తో పనిచేస్తాయి. |
 | `costs[4][1]` | సంఖ్య |
 | `costs[4][2]` | 5 లేదా అంతకంటే ఎక్కువ మెషిన్లకు వాల్యూమ్ ధర లభిస్తుంది. CSR, పాఠశాలలు, ప్రభుత్వ కొనుగోళ్లు GeM ద్వారా కూడా చేయవచ్చు. |
 | `costs[5][1]` | యాడ్-ఆన్ |
@@ -1137,7 +1137,7 @@ English original: https://lyraenterprise.co.in/products/sanitary-napkin-vending-
 | `faqs[1].q` | పాఠశాలకు ఏ వెండింగ్ మెషిన్ మంచిది? |
 | `faqs[1].a` | పాఠశాల ప్యాడ్లను ఉచితంగా ఇస్తే Push Button (₹12,000 + GST) అత్యంత చవకైన ఎంపిక. డబ్బు వసూలు చేయాలంటే నాణెంతో పనిచేసే Solo Coin (₹13,500) లేదా UPI తో పనిచేసే Solo QR (₹19,500) ఎంచుకోండి. |
 | `faqs[2].q` | మెషిన్‌కు ఇంటర్నెట్ అవసరమా? |
-| `faqs[2].a` | Push Button, Solo Coin, Solo Multi, Solo Wave ఇంటర్నెట్ లేకుండానే పనిచేస్తాయి. Solo QR SIM తో పనిచేస్తుంది. Solo WiFi, Solo Ethernet, Solo RFID నెట్‌వర్క్‌కు కనెక్ట్ అయి క్లౌడ్ డాష్‌బోర్డ్‌లో స్టాక్, అమ్మకాలు చూపిస్తాయి. |
+| `faqs[2].a` | Push Button, Solo Coin, Solo Multi, Solo Wave ఇంటర్నెట్ లేకుండానే పనిచేస్తాయి. Solo QR మీ WiFi ద్వారా UPI చెల్లింపును నిర్ధారిస్తుంది. Solo WiFi, Solo Ethernet, Solo RFID నెట్‌వర్క్‌కు కనెక్ట్ అయి క్లౌడ్ డాష్‌బోర్డ్‌లో స్టాక్, అమ్మకాలు చూపిస్తాయి. |
 | `faqs[3].q` | ఒక మెషిన్‌లో ఎన్ని ప్యాడ్లు పడతాయి? |
 | `faqs[3].a` | చాలా మోడళ్లలో ఒకేసారి 25 ప్యాడ్లు. Solo Wave లో 35 వరకు (ప్యాడ్ మందాన్ని బట్టి). |
 | `faqs[4].q` | వారంటీ, ఇన్‌స్టాలేషన్ ఎలా? |
@@ -1341,8 +1341,8 @@ Pages:
 | `solo-rfid-vending-machine.connectivity` | ವೈರ್ಡ್ ನೆಟ್‌ವರ್ಕ್, ಆಫ್‌ಲೈನ್‌ನಲ್ಲೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ |
 | `solo-rfid-vending-machine.note` | ಕಾರ್ಡ್ ತಾಗಿಸಿದರೆ ಪ್ಯಾಡ್. ಪ್ರತಿ ಕಾರ್ಡ್‌ಗೆ ವರದಿ ಮತ್ತು ಲೈವ್ ಕ್ಲೌಡ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್. |
 | `solo-qr-vending-machine.payment` | UPI QR |
-| `solo-qr-vending-machine.connectivity` | SIM ಆಧಾರಿತ |
-| `solo-qr-vending-machine.note` | GPay, PhonePe ಅಥವಾ ಯಾವುದೇ UPI ಆ್ಯಪ್‌ನಲ್ಲಿ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿಸಬಹುದು. SIM ನ ಮಾಸಿಕ ರೀಚಾರ್ಜ್ ನಿಮ್ಮ ಜವಾಬ್ದಾರಿ. |
+| `solo-qr-vending-machine.connectivity` | 2.4 GHz WiFi |
+| `solo-qr-vending-machine.note` | GPay, PhonePe ಅಥವಾ ಯಾವುದೇ UPI ಆ್ಯಪ್‌ನಲ್ಲಿ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಪಾವತಿಸಬಹುದು. WiFi ಮೂಲಕ ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತದೆ, SIM ಬೇಕಿಲ್ಲ. |
 | `solo-wave-vending-machine.payment` | ಕೈ ಬೀಸಿ (ಉಚಿತ) |
 | `solo-wave-vending-machine.connectivity` | ಇಲ್ಲ |
 | `solo-wave-vending-machine.note` | ಮುಟ್ಟದೆಯೇ, ಕೈ ಬೀಸಿದರೆ ಪ್ಯಾಡ್. ಸ್ಟೇನ್‌ಲೆಸ್ ಸ್ಟೀಲ್ ಬಾಡಿ, 35 ಪ್ಯಾಡ್‌ಗಳವರೆಗೆ. |
@@ -1405,7 +1405,7 @@ English original: https://lyraenterprise.co.in/sanitary-napkin-vending-machine-p
 | `costs[2][1]` | ಡೆಲಿವರಿ |
 | `costs[2][2]` | ಡೆಲಿವರಿ ಶುಲ್ಕ ನಿಮ್ಮ ಸ್ಥಳವನ್ನು (ಪಿನ್‌ಕೋಡ್) ಅವಲಂಬಿಸಿರುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಪಾವತಿಸಬೇಕು. ಆರ್ಡರ್ ಖಚಿತಪಡಿಸುವಾಗ ಶುಲ್ಕವನ್ನು ತಿಳಿಸುತ್ತೇವೆ. ಮೆಷಿನ್‌ಗಳನ್ನು ಚೆನ್ನೈನಿಂದ ಕಳುಹಿಸಲಾಗುತ್ತದೆ, ಸುಮಾರು 3–7 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ತಲುಪುತ್ತವೆ. |
 | `costs[3][1]` | ನಡೆಸುವ ವೆಚ್ಚ |
-| `costs[3][2]` | Push Button, ನಾಣ್ಯ ಮೆಷಿನ್‌ಗಳು, Wave, WiFi ಮತ್ತು Ethernet ಗೆ SIM ಬೇಕಿಲ್ಲ. Solo QR ಗೆ SIM ಬೇಕು, ಅದರ ಮಾಸಿಕ ರೀಚಾರ್ಜ್ ನಿಮ್ಮ ಜವಾಬ್ದಾರಿ. |
+| `costs[3][2]` | ಯಾವುದೇ Lyra ಮೆಷಿನ್‌ಗೆ SIM ಅಥವಾ ಡೇಟಾ ಪ್ಲಾನ್ ಬೇಕಿಲ್ಲ. Solo QR ಮತ್ತು Solo WiFi ನಿಮ್ಮ WiFi ಮೂಲಕ ಕೆಲಸ ಮಾಡುತ್ತವೆ. |
 | `costs[4][1]` | ಸಂಖ್ಯೆ |
 | `costs[4][2]` | 5 ಅಥವಾ ಹೆಚ್ಚು ಮೆಷಿನ್‌ಗಳಿಗೆ ವಾಲ್ಯೂಮ್ ಬೆಲೆ ಸಿಗುತ್ತದೆ. CSR, ಶಾಲೆಗಳು ಮತ್ತು ಸರ್ಕಾರಿ ಖರೀದಿಯನ್ನು GeM ಮೂಲಕವೂ ಮಾಡಬಹುದು. |
 | `costs[5][1]` | ಆಡ್-ಆನ್ |
@@ -1455,7 +1455,7 @@ English original: https://lyraenterprise.co.in/products/sanitary-napkin-vending-
 | `faqs[1].q` | ಶಾಲೆಗೆ ಯಾವ ವೆಂಡಿಂಗ್ ಮೆಷಿನ್ ಉತ್ತಮ? |
 | `faqs[1].a` | ಶಾಲೆ ಪ್ಯಾಡ್‌ಗಳನ್ನು ಉಚಿತವಾಗಿ ಕೊಡುವುದಾದರೆ Push Button (₹12,000 + GST) ಅತ್ಯಂತ ಅಗ್ಗದ ಆಯ್ಕೆ. ಹಣ ಸಂಗ್ರಹಿಸಬೇಕಾದರೆ ನಾಣ್ಯದಿಂದ ಕೆಲಸ ಮಾಡುವ Solo Coin (₹13,500) ಅಥವಾ UPI ಯಿಂದ ಕೆಲಸ ಮಾಡುವ Solo QR (₹19,500) ಆಯ್ಕೆಮಾಡಿ. |
 | `faqs[2].q` | ಮೆಷಿನ್‌ಗೆ ಇಂಟರ್ನೆಟ್ ಬೇಕೇ? |
-| `faqs[2].a` | Push Button, Solo Coin, Solo Multi ಮತ್ತು Solo Wave ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ. Solo QR SIM ನಿಂದ ಕೆಲಸ ಮಾಡುತ್ತದೆ. Solo WiFi, Solo Ethernet ಮತ್ತು Solo RFID ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸಂಪರ್ಕಗೊಂಡು ಕ್ಲೌಡ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಸ್ಟಾಕ್ ಮತ್ತು ಮಾರಾಟ ತೋರಿಸುತ್ತವೆ. |
+| `faqs[2].a` | Push Button, Solo Coin, Solo Multi ಮತ್ತು Solo Wave ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತವೆ. Solo QR ನಿಮ್ಮ WiFi ಮೂಲಕ UPI ಪಾವತಿಯನ್ನು ದೃಢೀಕರಿಸುತ್ತದೆ. Solo WiFi, Solo Ethernet ಮತ್ತು Solo RFID ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸಂಪರ್ಕಗೊಂಡು ಕ್ಲೌಡ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ನಲ್ಲಿ ಸ್ಟಾಕ್ ಮತ್ತು ಮಾರಾಟ ತೋರಿಸುತ್ತವೆ. |
 | `faqs[3].q` | ಒಂದು ಮೆಷಿನ್‌ನಲ್ಲಿ ಎಷ್ಟು ಪ್ಯಾಡ್‌ಗಳು ಹಿಡಿಸುತ್ತವೆ? |
 | `faqs[3].a` | ಹೆಚ್ಚಿನ ಮಾದರಿಗಳಲ್ಲಿ ಒಮ್ಮೆಗೆ 25 ಪ್ಯಾಡ್‌ಗಳು. Solo Wave ನಲ್ಲಿ 35 ವರೆಗೆ (ಪ್ಯಾಡ್‌ನ ದಪ್ಪವನ್ನು ಅವಲಂಬಿಸಿ). |
 | `faqs[4].q` | ವಾರಂಟಿ ಮತ್ತು ಅಳವಡಿಕೆ ಹೇಗೆ? |

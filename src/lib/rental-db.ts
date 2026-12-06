@@ -7,8 +7,6 @@ import {
   RENTAL_MODELS,
   RENTAL_PLANS,
   rentFor,
-  parseUpfront,
-  signingOption,
   rechargeCharge,
   signingCharge,
   type RechargeCharge,
@@ -87,7 +85,7 @@ export function paidUntilAfter(a: Pick<Agreement, "start_date" | "paid_until">, 
 /* ─── Signup (first payment on the rental page) ─── */
 
 /**
- * Creates one agreement per machine plus its paid signup recharge, from the Razorpay order notes
+ * Creates one agreement per machine, holding its refundable advance, from the Razorpay order notes
  * (written by our own /api/rental/create, so they are trusted). Idempotent: safe to call from
  * verify, status and the webhook for the same order. Returns the rental codes.
  */
@@ -96,11 +94,10 @@ export async function recordRentalSignup(order: RazorpayOrder, paymentId: string
   const plan = RENTAL_PLANS.find((p) => p.id === n.plan);
   const model = RENTAL_MODELS.find((m) => m.slug === n.model);
   const qty = Math.floor(Number(n.qty));
-  const upfront = parseUpfront(n.upfront) ?? "deposit";
   const ref = n.ref || order.receipt;
   if (!plan || !model || !ref || !(qty >= 1)) throw new Error(`Rental order ${order.id} is missing plan details in its notes`);
   const rent = rentFor(plan, model);
-  const per = signingCharge(rent, 1, upfront);
+  const per = signingCharge(rent, 1);
 
   const rows = Array.from({ length: qty }, (_, k) => ({
     rental_code: `${ref}-${k + 1}`,
@@ -112,37 +109,24 @@ export async function recordRentalSignup(order: RazorpayOrder, paymentId: string
     model_slug: model.slug,
     model_name: model.name,
     min_term_months: RENTAL_MIN_YEARS * 12,
-    deposit_amount: per.deposit,
-    deposit_status: per.deposit ? "held" : "none",
+    // The refundable advance (ex-GST) is held as the security deposit.
+    deposit_amount: per.advance,
+    deposit_status: "held",
     customer_name: n.name ?? "",
     customer_phone: n.phone ?? "",
     customer_email: n.email ?? "",
     organisation: n.organisation || null,
     gstin: n.gstin || null,
     site_address: n.address || null,
+    notes: `Refundable advance paid: Razorpay ${paymentId} (order ${order.id})`,
   }));
   await insert("rental_agreements", rows, { onConflict: "booking_ref,machine_index" });
   const agreements = await select<Agreement>("rental_agreements", `select=*&booking_ref=${eq(ref)}&order=machine_index`);
 
-  await insert(
-    "rental_recharges",
-    agreements.map((a) => ({
-      agreement_id: a.id,
-      kind: "signup",
-      months: per.months,
-      rent_amount: per.rent,
-      discount_pct: signingOption(upfront).discountPct,
-      discount_amount: per.discount,
-      deposit_amount: per.deposit,
-      gst_amount: per.gst,
-      total_amount: per.total,
-      source: "website",
-      razorpay_order_id: order.id,
-    })),
-    { onConflict: "agreement_id,razorpay_order_id" },
-  );
-  const recharges = await select<{ id: string }>("rental_recharges", `select=id&razorpay_order_id=${eq(order.id)}`);
-  for (const r of recharges) await rpc("apply_rental_recharge", { p_recharge: r.id, p_payment_id: paymentId });
+  // The signup payment is only the refundable advance, so no rent months are banked and there is no
+  // signup recharge (rental_recharges.months must be > 0). Rent starts with the customer's first
+  // recharge; start_rental sets paid_until to the day before installation, so the machine locks
+  // RENTAL_GRACE_DAYS after installation unless rent is recharged.
   return agreements.map((a) => a.rental_code);
 }
 

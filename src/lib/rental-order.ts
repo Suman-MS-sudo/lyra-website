@@ -11,15 +11,12 @@ import {
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PLANS,
-  parseUpfront,
-  signingOption,
   rentFor,
   RECHARGE_PATH,
   rupees,
   signingCharge,
   type RentalPlan,
   type SigningCharge,
-  type Upfront,
 } from "@/lib/rental";
 
 /**
@@ -31,7 +28,6 @@ export type RentalSelection = {
   plan: RentalPlan;
   model: (typeof RENTAL_MODELS)[number];
   qty: number;
-  upfront: Upfront;
 };
 
 export type RentalCharge = SigningCharge & {
@@ -41,21 +37,18 @@ export type RentalCharge = SigningCharge & {
 
 export const MAX_RENTAL_QTY = 50;
 
-/** Parses {plan, model, qty, upfront} from the request; null if anything is invalid. */
+/** Parses {plan, model, qty} from the request; null if anything is invalid. */
 export function parseRental(body: Record<string, unknown>): RentalSelection | null {
   const plan = RENTAL_PLANS.find((p) => p.id === body.plan);
   const model = RENTAL_MODELS.find((m) => m.slug === body.model);
   const qty = Math.floor(Number(body.qty));
-  const upfront = parseUpfront(body.upfront);
-  if (!plan || !model || !upfront || !Number.isFinite(qty) || qty < 1 || qty > MAX_RENTAL_QTY) return null;
-  // 3 months in advance (no deposit) is only for bulk bookings.
-  if (qty < signingOption(upfront).minQty) return null;
-  return { plan, model, qty, upfront };
+  if (!plan || !model || !Number.isFinite(qty) || qty < 1 || qty > MAX_RENTAL_QTY) return null;
+  return { plan, model, qty };
 }
 
-/** What is paid now, priced from lib/rental (deposit + month 1, or 3 months in advance; all plus 18% GST). */
+/** What is paid now, priced from lib/rental (the refundable 6-month advance plus 18% GST). */
 export function rentalCharge(s: RentalSelection): RentalCharge {
-  const c = signingCharge(rentFor(s.plan, s.model), s.qty, s.upfront);
+  const c = signingCharge(rentFor(s.plan, s.model), s.qty);
   return { ...c, paise: Math.round(c.total * 100) };
 }
 
@@ -65,7 +58,7 @@ export function rentalSummary(s: RentalSelection): string {
 
 /** Fits Razorpay's 256-character note limit; also read by the webhook backup email. */
 export function rentalNote(s: RentalSelection): string {
-  return `RENTAL ${s.qty}x ${s.model.name} ${s.plan.capacity}-napkin ${rupees(rentFor(s.plan, s.model))}/mo, paid ${signingOption(s.upfront).deposit ? `deposit+${signingOption(s.upfront).months}mo` : `${RENTAL_ADVANCE_MONTHS}mo advance`}`;
+  return `RENTAL ${s.qty}x ${s.model.name} ${s.plan.capacity}-napkin ${rupees(rentFor(s.plan, s.model))}/mo, paid ${RENTAL_ADVANCE_MONTHS}mo refundable advance`;
 }
 
 function chargeTableHtml(s: RentalSelection, c: RentalCharge): string {
@@ -82,7 +75,7 @@ function chargeTableHtml(s: RentalSelection, c: RentalCharge): string {
   </table>
   <p style="font-size:12px;color:#6b7280;line-height:1.7;margin:10px 0 0;">
     ${RENTAL_MIN_YEARS}-year minimum agreement. Rent covers installation, regular servicing, parts replacement, breakdown support and live monitoring with alerts.
-    Napkin refills are not included and are purchased from Lyra. This payment covers rent for months 1 to ${c.months}; from month ${c.months + 1}, recharge monthly, quarterly or yearly.${signingOption(s.upfront).deposit ? " The security deposit is refundable at the end of the agreement." : ""}
+    Napkin refills are not included and are purchased from Lyra. This payment is a refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent, held as security and refunded at the end of the agreement; it does not pay rent. Rent is paid by monthly, quarterly or yearly recharge from installation.
   </p>`;
 }
 
@@ -141,7 +134,6 @@ export function partiesFromOrder(order: RazorpayOrder, paymentId: string, codes:
     planId: n.plan,
     modelSlug: n.model,
     qty,
-    upfront: parseUpfront(n.upfront) ?? "deposit",
     signingTotal: order.amount / 100,
     acceptedAt: at,
     acceptedIp: ip,

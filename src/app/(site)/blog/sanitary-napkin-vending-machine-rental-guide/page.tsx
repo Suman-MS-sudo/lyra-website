@@ -11,7 +11,6 @@ import {
   RECHARGE_PLANS,
   RECHARGE_PATH,
   RENTAL_ANSWER,
-  RENTAL_DEPOSIT,
   RENTAL_GRACE_DAYS,
   RENTAL_MIN_YEARS,
   RENTAL_PATH,
@@ -19,9 +18,8 @@ import {
   rechargeCharge,
   rentWithGst,
   rupees,
+  advanceFor,
   signingCharge,
-  signingOption,
-  RENTAL_ADVANCE_MIN_QTY,
   RENTAL_ADVANCE_MONTHS,
 } from "@/lib/rental";
 import { AGREEMENT_PATH, EARLY_TERMINATION_MONTHS, NOTICE_DAYS } from "@/lib/rental-agreement";
@@ -73,7 +71,7 @@ const faqs: Faq[] = [
   },
   {
     q: "How much do I pay upfront to rent a napkin vending machine?",
-    a: `For one 25-napkin RFID machine, ${rupees(signingCharge(p25.prices.rfid, 1, "deposit").total)} including GST: a refundable ${rupees(RENTAL_DEPOSIT)} deposit plus the first month's rent of ${rupees(p25.prices.rfid)}, plus 18% GST (${rupees(signingCharge(p25.prices.iot, 1, "deposit").total)} for a 25-napkin IoT machine). You can instead prepay 6 months (${signingOption("deposit6").discountPct}% off rent) or 1 year (${signingOption("deposit12").discountPct}% off rent) with the deposit. Bookings of ${RENTAL_ADVANCE_MIN_QTY} or more machines may pay 3 months' rent in advance with no deposit.`,
+    a: `Only a refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent per machine, plus 18% GST, whatever the number of machines. For one 25-napkin RFID machine that is ${rupees(advanceFor(p25.prices.rfid))} + GST, or ${rupees(signingCharge(p25.prices.rfid, 1).total)} including GST (${rupees(signingCharge(p25.prices.iot, 1).total)} for a 25-napkin IoT machine). The advance is refunded at the end of the agreement; rent is paid separately from installation, monthly, quarterly or yearly.`,
   },
   {
     q: "Is it cheaper to rent or buy a sanitary napkin vending machine?",
@@ -210,18 +208,18 @@ export default function RentalGuidePost() {
 
                 <h2 className="text-2xl font-bold text-gray-900">What you pay at signing</h2>
                 <p>
-                  Rent starts from month 1. When you book, you pay a refundable {rupees(RENTAL_DEPOSIT)} deposit plus rent for 1 month, 6 months
-                  ({signingOption("deposit6").discountPct}% off rent) or 1 year ({signingOption("deposit12").discountPct}% off rent), plus 18% GST. Per machine, deposit + 1 month is:
+                  When you book, you pay only a refundable advance of {RENTAL_ADVANCE_MONTHS} months&apos; rent per machine, plus 18% GST, whatever the number of
+                  machines. It is held as security and refunded at the end of the agreement. Per machine, the advance is:
                 </p>
                 <ul className="list-disc pl-6 space-y-2">
                   {RENTAL_PLANS.map((p) => (
                     <li key={p.id}>
-                      <strong>{p.capacity} napkins:</strong> RFID {rupees(signingCharge(p.prices.rfid, 1, "deposit").total)} / IoT {rupees(signingCharge(p.prices.iot, 1, "deposit").total)}, including GST
+                      <strong>{p.capacity} napkins:</strong> RFID {rupees(signingCharge(p.prices.rfid, 1).total)} / IoT {rupees(signingCharge(p.prices.iot, 1).total)}, including GST
                     </li>
                   ))}
                 </ul>
                 <p>
-                  Booking {RENTAL_ADVANCE_MIN_QTY} or more machines? You may pay {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance instead, with no deposit.
+                  Rent itself is not part of the advance: it is paid from installation by monthly, quarterly or yearly recharge.
                 </p>
 
                 <h2 className="text-2xl font-bold text-gray-900">Rent or buy: a three-year comparison</h2>

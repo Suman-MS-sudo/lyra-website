@@ -53,8 +53,8 @@ type Row = { label: string; values: [wifi: string, ethernet: string, rfid: strin
 const ROWS: Row[] = [
   { label: "Price (ex-GST)", values: [formatINR(wifi.price), formatINR(ethernet.price), formatINR(rfid.price), formatINR(qr.price)] },
   { label: "How users pay", values: ["UPI QR + ₹5 coin", "UPI QR + ₹5 coin", "RFID card or tag (prepaid or postpaid)", "UPI QR"] },
-  { label: "Connectivity", values: ["2.4 GHz WiFi", "Wired Ethernet (LAN)", "Wired network", "SIM card (you recharge it)"] },
-  { label: "Needs a SIM", values: ["No", "No", "No", "Yes"] },
+  { label: "Connectivity", values: ["2.4 GHz WiFi", "Wired Ethernet (LAN)", "Wired network", "2.4 GHz WiFi"] },
+  { label: "Needs a SIM", values: ["No", "No", "No", "No"] },
   { label: "Live cloud dashboard", values: ["Yes", "Yes", "Yes", "No"] },
   { label: "Low-stock alerts", values: ["Yes", "Yes", "Yes", "No"] },
   { label: "Per-user usage reports", values: ["No", "No", "Yes, per card", "No"] },
@@ -67,11 +67,11 @@ const faqs = [
   },
   {
     q: "Which Lyra vending machines are IoT-enabled?",
-    a: `Three models have a live cloud dashboard: the ${wifi.name} (${formatINR(wifi.price)}), the ${ethernet.name} (${formatINR(ethernet.price)}) and the ${rfid.name} (${formatINR(rfid.price)}). The ${qr.name} (${formatINR(qr.price)}) takes cashless UPI payments over a SIM connection but has no cloud dashboard. Prices are ex-GST.`,
+    a: `Three models have a live cloud dashboard: the ${wifi.name} (${formatINR(wifi.price)}), the ${ethernet.name} (${formatINR(ethernet.price)}) and the ${rfid.name} (${formatINR(rfid.price)}). The ${qr.name} (${formatINR(qr.price)}) takes cashless UPI payments over WiFi but has no cloud dashboard. Prices are ex-GST.`,
   },
   {
     q: "Do IoT vending machines need a SIM card?",
-    a: `The ${wifi.name} uses your 2.4 GHz WiFi, and the ${ethernet.name} and ${rfid.name} use a wired network, so none of them needs a SIM. Only the ${qr.name} uses a SIM card, and you manage its monthly recharge.`,
+    a: `The ${wifi.name} uses your 2.4 GHz WiFi, and the ${ethernet.name} and ${rfid.name} use a wired network, and the ${qr.name} also uses 2.4 GHz WiFi, so none of them needs a SIM card or a monthly recharge.`,
   },
   {
     q: "What happens if the internet goes down?",
@@ -161,7 +161,7 @@ export default function IotVendingPage() {
             <>
               <p>
                 Lyra&apos;s connected vending machines take cashless payments and let you check stock and sales from any browser. Choose WiFi, wired
-                Ethernet, RFID cards or a SIM-based UPI model, from <strong className="text-ink">{formatINR(lowest)}</strong> to{" "}
+                Ethernet, RFID cards or a UPI-only WiFi model, from <strong className="text-ink">{formatINR(lowest)}</strong> to{" "}
                 <strong className="text-ink">{formatINR(highest)}</strong> + GST.
               </p>
               <p className="mt-3 text-sm text-muted">Made in Chennai. Delivery across India, charged by location. 1-year warranty.</p>
@@ -228,7 +228,7 @@ export default function IotVendingPage() {
               [wifi, "Wireless. Uses your existing 2.4 GHz WiFi, so there is no SIM or data plan. Best where the washroom has a steady WiFi signal."],
               [ethernet, "Wired LAN. A stable, low-latency link for hospitals, government buildings and campuses where WiFi is weak or restricted by IT policy."],
               [rfid, "Wired network with automatic reconnection. Users tap an RFID card or tag, and every dispense is logged against that card."],
-              [qr, "SIM-based. Takes UPI payments without WiFi or a LAN cable. It has no cloud dashboard, and you manage the SIM's monthly recharge."],
+              [qr, "UPI only, over 2.4 GHz WiFi with no SIM. It has no coin slot and no cloud dashboard — choose the Solo WiFi if you want those."],
             ].map(([p, body]) => {
               const prod = p as typeof wifi;
               return (

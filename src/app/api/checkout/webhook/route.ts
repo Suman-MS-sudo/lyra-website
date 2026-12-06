@@ -60,6 +60,7 @@ export async function POST(req: NextRequest) {
         ["GSTIN", n.gstin],
         ["Address", n.address],
         ["Items", n.items],
+        ["Delivery", n.ship_amt ? `${formatINR(Number(n.ship_amt))} included: ${n.ship ?? ""}` : n.kind ? "—" : "Not included (quote separately)"],
       ]
         .map(([k, v]) => `<tr><td style="padding:5px 12px 5px 0;color:#6b7280;font-weight:600;">${k}</td><td style="padding:5px 0;">${esc(String(v ?? "—"))}</td></tr>`)
         .join("");

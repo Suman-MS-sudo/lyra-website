@@ -8,8 +8,8 @@ import { AGREEMENT_VERSION } from "@/lib/rental-agreement";
 export const runtime = "nodejs";
 
 /**
- * Rental step 1: validate the plan + installation site, price the signing amount (deposit + 1, 6 or 12 months,
- * or 3 months in advance for 50+ machines, plus GST) from lib/rental and open a Razorpay order for exactly that amount.
+ * Rental step 1: validate the plan + installation site, price the signing amount (the refundable 6-month advance
+ * plus GST) from lib/rental and open a Razorpay order for exactly that amount.
  */
 export async function POST(req: NextRequest) {
   if (!razorpayConfigured()) {
@@ -55,7 +55,6 @@ export async function POST(req: NextRequest) {
         plan: rental.plan.id,
         model: rental.model.slug,
         qty: String(rental.qty),
-        upfront: rental.upfront,
         // Electronic acceptance record (version|time|IP), printed on the customer's agreement PDF.
         consent: `${AGREEMENT_VERSION}|${new Date().toISOString()}|${ip}`.slice(0, 250),
       },

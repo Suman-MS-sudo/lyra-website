@@ -71,10 +71,13 @@ export const planPriceText = (plan: RentalPlan) => `${rupees(plan.prices.rfid)} 
 
 /* ─── Agreement terms ─────────────────────────────────────── */
 
-/** Refundable security deposit per machine (ex-GST), paid at signing with month 1's rent (alternative: advance rent). */
-export const RENTAL_DEPOSIT = 4999;
-/** Months of rent paid in advance at signing, instead of the deposit. */
-export const RENTAL_ADVANCE_MONTHS = 3;
+/**
+ * At signing the customer pays only a refundable advance of this many months' rent per machine (plus GST),
+ * whatever the quantity. It is held as security and refunded at the end; rent is recharged from installation.
+ */
+export const RENTAL_ADVANCE_MONTHS = 6;
+/** Refundable advance (ex-GST) for one machine at this monthly rent. */
+export const advanceFor = (rent: number) => rent * RENTAL_ADVANCE_MONTHS;
 /** Minimum agreement length. */
 export const RENTAL_MIN_YEARS = 3;
 
@@ -125,60 +128,19 @@ export const rupees = (n: number) =>
 
 /* ─── What is paid at signing ─────────────────────────────── */
 
-/**
- * Signing options. "deposit" (1 month) keeps its old id so orders created before the 6/12-month options
- * existed still parse. The 3-months-advance option (no deposit) is only for bookings of
- * RENTAL_ADVANCE_MIN_QTY machines or more.
- */
-export type Upfront = "deposit" | "deposit6" | "deposit12" | "advance";
-export type SigningOption = { id: Upfront; label: string; short: string; months: number; deposit: boolean; discountPct: number; minQty: number };
-
-/** Bookings of at least this many machines may pay 3 months in advance instead of the deposit. */
-export const RENTAL_ADVANCE_MIN_QTY = 50;
-
-export const SIGNING_OPTIONS: SigningOption[] = [
-  { id: "deposit", label: "Deposit + 1 month", short: "1 month", months: 1, deposit: true, discountPct: 0, minQty: 1 },
-  { id: "deposit6", label: "Deposit + 6 months", short: "6 months", months: 6, deposit: true, discountPct: 5, minQty: 1 },
-  { id: "deposit12", label: "Deposit + 1 year", short: "1 year", months: 12, deposit: true, discountPct: 10, minQty: 1 },
-  { id: "advance", label: `${RENTAL_ADVANCE_MONTHS} months in advance`, short: `${RENTAL_ADVANCE_MONTHS} months, no deposit`, months: RENTAL_ADVANCE_MONTHS, deposit: false, discountPct: 0, minQty: RENTAL_ADVANCE_MIN_QTY },
-];
-
-/** The deposit-based options, offered on every booking. */
-export const DEPOSIT_OPTIONS = SIGNING_OPTIONS.filter((o) => o.deposit);
-
-export const signingOption = (id: Upfront) => SIGNING_OPTIONS.find((o) => o.id === id)!;
-
-/** Options a booking of `qty` machines may choose. */
-export const signingOptionsFor = (qty: number) => SIGNING_OPTIONS.filter((o) => qty >= o.minQty);
-
-/** Parses an upfront id (e.g. from Razorpay notes); null if unknown. */
-export const parseUpfront = (v: unknown): Upfront | null => (SIGNING_OPTIONS.some((o) => o.id === v) ? (v as Upfront) : null);
-
-export type SigningCharge = { lines: { label: string; amount: number }[]; months: number; rent: number; discount: number; deposit: number; base: number; gst: number; total: number };
+export type SigningCharge = { lines: { label: string; amount: number }[]; advance: number; base: number; gst: number; total: number };
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-const monthsText = (m: number) => (m === 12 ? "1 year's" : m === 1 ? "First month's" : `${m} months'`);
-
 /**
- * Amount due at signing. Rent starts from month 1, so rent is always included:
- * - deposit options: refundable deposit + 1, 6 or 12 months' rent (6 and 12 months at the quarterly / yearly
- *   recharge discount), plus 18% GST
- * - "advance" (50+ machines only): the first 3 months' rent plus 18% GST, no deposit
+ * Amount due at signing: the refundable advance of RENTAL_ADVANCE_MONTHS months' rent per machine, plus 18% GST,
+ * the same for every quantity. It pays no rent: rent is recharged monthly, quarterly or yearly from installation.
  */
-export function signingCharge(rent: number, qty: number, upfront: Upfront): SigningCharge {
-  const o = signingOption(upfront);
-  const rentTotal = rent * o.months * qty;
-  const discount = round2((rentTotal * o.discountPct) / 100);
-  const deposit = o.deposit ? RENTAL_DEPOSIT * qty : 0;
-  const lines = [
-    ...(o.deposit ? [{ label: `Refundable security deposit (${rupees(RENTAL_DEPOSIT)} × ${qty})`, amount: deposit }] : []),
-    { label: `${monthsText(o.months)} rent${o.deposit ? "" : " in advance"} (${rupees(rent)}${o.months > 1 ? ` × ${o.months}` : ""} × ${qty})`, amount: rentTotal },
-    ...(discount ? [{ label: `Prepaid discount (${o.discountPct}% off rent)`, amount: -discount }] : []),
-  ];
-  const base = round2(lines.reduce((n, l) => n + l.amount, 0));
-  const gst = round2(base * RENTAL_GST_RATE);
-  return { lines, months: o.months, rent: rentTotal, discount, deposit, base, gst, total: round2(base + gst) };
+export function signingCharge(rent: number, qty: number): SigningCharge {
+  const advance = advanceFor(rent) * qty;
+  const lines = [{ label: `Refundable advance: ${RENTAL_ADVANCE_MONTHS} months' rent (${rupees(rent)} × ${RENTAL_ADVANCE_MONTHS} × ${qty})`, amount: advance }];
+  const gst = round2(advance * RENTAL_GST_RATE);
+  return { lines, advance, base: advance, gst, total: round2(advance + gst) };
 }
 
 /* ─── Recharge plans (paying rent after signup) ───────────── */
@@ -209,9 +171,9 @@ export function rechargeCharge(monthlyRent: number, period: RechargePeriod): Rec
 }
 
 /** Plain-English description of the signing options, reused across pages. */
-export const RENTAL_SIGNING_TEXT = `a ${rupees(RENTAL_DEPOSIT)} refundable deposit per machine plus 1 month's, 6 months' (${signingOption("deposit6").discountPct}% off) or 1 year's (${signingOption("deposit12").discountPct}% off) rent, plus 18% GST; bookings of ${RENTAL_ADVANCE_MIN_QTY} or more machines may instead pay ${RENTAL_ADVANCE_MONTHS} months' rent in advance with no deposit`;
+export const RENTAL_SIGNING_TEXT = `a refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent per machine, plus 18% GST, whatever the number of machines`;
 
 /** One-line terms summary for FAQs, llms.txt-style copy and schema descriptions. */
-export const RENTAL_TERMS_TEXT = `Installation, regular servicing, parts replacement, breakdown support, live monitoring and alerts are included; napkin refills are bought from Lyra. A ${RENTAL_MIN_YEARS}-year minimum agreement applies, and rent starts from month 1: at signing you pay ${RENTAL_SIGNING_TEXT}.`;
+export const RENTAL_TERMS_TEXT = `Installation, regular servicing, parts replacement, breakdown support, live monitoring and alerts are included; napkin refills are bought from Lyra. A ${RENTAL_MIN_YEARS}-year minimum agreement applies: at signing you pay ${RENTAL_SIGNING_TEXT}, and rent is then paid by monthly, quarterly or yearly recharge from installation.`;
 
 export const RENTAL_SUMMARY = RENTAL_PLANS.map((p) => `${p.capacity}-napkin ${planPriceText(p)} per month`).join(", ");

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RENTAL_ANSWER, RENTAL_DEPOSIT, RENTAL_FROM, RENTAL_MIN_YEARS, rupees } from "@/lib/rental";
+import { RENTAL_ADVANCE_MONTHS, RENTAL_ANSWER, RENTAL_FROM, RENTAL_MIN_YEARS, rupees } from "@/lib/rental";
 import { IconArrowRight, IconClock, IconLock, IconPackage, IconPin, IconReceipt, IconSparkle, IconWifi, IconWrench } from "@/components/store/icons";
 
 const FACTS = [
@@ -10,7 +10,7 @@ const FACTS = [
   { icon: IconWrench, label: "Included", value: "Install, service, repairs, parts, monitoring" },
   { icon: IconSparkle, label: "Your only job", value: "Refill napkins (supplied by Lyra)" },
   { icon: IconClock, label: "Minimum term", value: `${RENTAL_MIN_YEARS} years` },
-  { icon: IconLock, label: "At signing", value: `${rupees(RENTAL_DEPOSIT)} deposit + 1, 6 or 12 months' rent, + GST` },
+  { icon: IconLock, label: "At signing", value: `Refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent, + GST` },
 ];
 
 /**

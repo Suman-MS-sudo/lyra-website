@@ -119,7 +119,7 @@ export function GET(): Response {
   <channel>
     <title>Lyra Enterprises — Sanitary Napkin Vending Machines &amp; Incinerators</title>
     <link>${SITE.url}</link>
-    <description>Manufacturer product feed for Google Merchant Center. Prices exclude GST (18% on machines and incinerators; sanitary napkins are GST-exempt). Delivery is charged by location and paid separately.</description>
+    <description>Manufacturer product feed for Google Merchant Center. Prices exclude GST (18% on machines and incinerators; sanitary napkins are GST-exempt). Delivery is charged by location, calculated at checkout from the buyer's pincode.</description>
     <lastBuildDate>${now}</lastBuildDate>
 ${products.map(item).join("\n")}
   </channel>

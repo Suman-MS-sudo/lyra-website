@@ -133,12 +133,16 @@ export function OrderSummary({
   itemCount,
   children,
   title = "Order summary",
+  delivery,
 }: {
   totals: { subtotal: number; gst: number; total: number };
   itemCount: number;
   children?: React.ReactNode;
   title?: string;
+  /** Checkout only: the chosen delivery charge, or a status text while there is none. */
+  delivery?: { amount: number; label: string } | { text: string };
 }) {
+  const shipAmount = delivery && "amount" in delivery ? delivery.amount : 0;
   return (
     <aside className="rounded-[24px] border border-line bg-surface p-6 lg:sticky lg:top-36">
       <h2 className="font-display text-lg font-semibold text-ink">{title}</h2>
@@ -154,12 +158,16 @@ export function OrderSummary({
           <dd className="tabular">{inr(totals.gst)}</dd>
         </div>
         <div className="flex justify-between text-body">
-          <dt>Delivery</dt>
-          <dd className="text-right text-muted">Extra, by location (paid separately)</dd>
+          <dt>Delivery{delivery && "amount" in delivery ? <span className="block text-xs text-muted">{delivery.label}</span> : null}</dt>
+          {delivery && "amount" in delivery ? (
+            <dd className="tabular">{inr(delivery.amount)}</dd>
+          ) : (
+            <dd className="text-right text-muted">{delivery?.text ?? "Calculated at checkout from your pincode"}</dd>
+          )}
         </div>
         <div className="flex items-baseline justify-between border-t border-line pt-3.5">
           <dt className="font-semibold text-ink">Total payable now</dt>
-          <dd className="font-display text-2xl font-semibold tracking-tight text-ink tabular">{inr(totals.total)}</dd>
+          <dd className="font-display text-2xl font-semibold tracking-tight text-ink tabular">{inr(totals.total + shipAmount)}</dd>
         </div>
       </dl>
       {children}

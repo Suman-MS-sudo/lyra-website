@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: "What is the monthly rent for a sanitary napkin vending machine?",
-    a: "Lyra's all-inclusive rental, available across India, is charged per machine per month plus 18% GST: RFID machines ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Installation, servicing, repairs, parts, online monitoring and napkin supply are handled by Lyra; the customer only refills napkins. A 3-year minimum agreement applies, with a refundable ₹4,999 deposit plus 1, 6 or 12 months' rent at signing (3 months in advance with no deposit for 50+ machines).",
+    a: "Lyra's all-inclusive rental, available across India, is charged per machine per month plus 18% GST: RFID machines ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Installation, servicing, repairs, parts, online monitoring and napkin supply are handled by Lyra; the customer only refills napkins. A 3-year minimum agreement applies, with a refundable advance of 6 months' rent per machine (plus GST) paid at signing, whatever the quantity; rent is then paid from installation.",
   },
   {
     q: "Are these prices inclusive of GST?",
@@ -90,7 +90,7 @@ const faqs = [
   },
   {
     q: "Does the price include delivery and installation?",
-    a: "Delivery is not included: it is charged extra based on your location and paid separately, and we confirm the charge when we confirm your order. Machines dispatch from our Chennai facility. Installation guidance and remote support are included, and on-site installation is available across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana.",
+    a: "Delivery is not included in the price: it is charged extra based on your pincode and order weight, and checkout shows live courier options so you can choose economy or express delivery and pay for it with your order. Machines dispatch from our Chennai facility. Installation guidance and remote support are included, and on-site installation is available across Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana.",
   },
   {
     q: "What is the cheapest sanitary napkin vending machine?",
@@ -359,8 +359,8 @@ export default function PricePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {[
               ["GST", "18% is added to every listed price at billing."],
-              ["Delivery", "charged extra based on your location (pincode) and paid separately. Machines dispatch from Chennai and take about 3–7 business days to arrive."],
-              ["Running cost", "the Push Button, coin, multi-coin, wave, WiFi and Ethernet models need no SIM. The Solo QR uses a SIM whose monthly recharge you manage."],
+              ["Delivery", "charged extra based on your pincode and order weight, shown at checkout with economy and express options. Machines dispatch from Chennai and take about 3–7 business days to arrive."],
+              ["Running cost", "no Lyra machine needs a SIM card or data plan. The Solo QR and Solo WiFi use your site's 2.4 GHz WiFi, and the Ethernet and RFID models use a wired network."],
               ["Quantity", "volume pricing applies from 5 units. CSR, school and government purchases can also go through GeM."],
               ["Add-ons", "some incinerators support an optional WiFi IoT module for remote temperature logging."],
             ].map(([t, b]) => (

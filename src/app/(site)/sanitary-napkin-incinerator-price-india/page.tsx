@@ -231,7 +231,7 @@ export default function IncineratorPricePage() {
               ["IoT module", "The Mini and Maxi take an optional WiFi module for remote temperature logging, priced on request."],
               ["Electricity", `The only running cost. Each model draws ${spec(micro, "Power Consumption")} while a cycle runs, and a start-up timer saves power.`],
               ["Quantity", "Volume pricing applies from 5 units. Schools, CSR and government buyers can also order through GeM."],
-              ["Delivery", `Charged extra based on your location and paid separately. Dispatch takes ${HANDLING_DAYS.min}–${HANDLING_DAYS.max} business days and transit ${TRANSIT_DAYS.min}–${TRANSIT_DAYS.max} business days.`],
+              ["Delivery", `Charged extra based on your pincode and order weight, shown at checkout with economy and express options. Dispatch takes ${HANDLING_DAYS.min}–${HANDLING_DAYS.max} business days and transit ${TRANSIT_DAYS.min}–${TRANSIT_DAYS.max} business days.`],
             ].map(([t, b]) => (
               <div key={t} className="rounded-[20px] border border-line bg-surface p-6">
                 <h3 className="font-display text-base font-semibold text-ink">{t}</h3>

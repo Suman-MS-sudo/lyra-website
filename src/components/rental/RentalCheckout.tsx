@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   RENTAL_ADVANCE_MONTHS,
-  RENTAL_DEPOSIT,
   RENTAL_MIN_YEARS,
   RENTAL_MODELS,
   RENTAL_PLANS,
@@ -12,11 +11,7 @@ import {
   rentWithGst,
   rupees,
   signingCharge,
-  signingOption,
-  signingOptionsFor,
-  RENTAL_ADVANCE_MIN_QTY,
   type RentalPlan,
-  type Upfront,
 } from "@/lib/rental";
 import { sendEvent, trackLead } from "@/lib/analytics";
 import { loadRazorpay, type RazorpayResponse } from "@/lib/razorpay-client";
@@ -32,8 +27,8 @@ const isPlanId = (v: string | null): v is RentalPlan["id"] => RENTAL_PLANS.some(
 const MAX_QTY = 50;
 
 /**
- * Rental checkout: plan, machine, quantity and upfront option, then installation-site details and
- * online payment of the refundable deposit or advance rent via Razorpay (/api/rental/*).
+ * Rental checkout: plan, machine and quantity, then installation-site details and online payment of
+ * the refundable 6-month advance via Razorpay (/api/rental/*).
  * "Request a callback" stays available for people who want to talk first.
  */
 export default function RentalCheckout({ states }: { states: string[] }) {
@@ -42,7 +37,6 @@ export default function RentalCheckout({ states }: { states: string[] }) {
   const [plan, setPlan] = useState<RentalPlan["id"]>("r50");
   const [model, setModel] = useState<string>(RENTAL_MODELS[0].slug);
   const [qty, setQty] = useState(1);
-  const [upfront, setUpfront] = useState<Upfront>("deposit");
   const [phase, setPhase] = useState<"idle" | "opening" | "confirming" | "calling">("idle");
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [serverError, setServerError] = useState("");
@@ -64,15 +58,11 @@ export default function RentalCheckout({ states }: { states: string[] }) {
   const machine = RENTAL_MODELS.find((m) => m.slug === model)!;
   const rent = rentFor(chosen, machine);
   const monthly = rent * qty;
-  const allowed = signingOptionsFor(qty);
-  // Dropping below the bulk quantity removes the no-deposit option; fall back to deposit + 1 month.
-  const chosenUpfront: Upfront = allowed.some((o) => o.id === upfront) ? upfront : "deposit";
-  const charge = signingCharge(rent, qty, chosenUpfront);
-  const upfrontOption = signingOption(chosenUpfront);
-  const upfrontText = upfrontOption.deposit ? `refundable deposit + ${upfrontOption.short} of rent` : `${RENTAL_ADVANCE_MONTHS} months' rent in advance`;
+  const charge = signingCharge(rent, qty);
+  const upfrontText = `refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent`;
   const payNow = charge.total;
   const summary = `${qty} × Lyra ${machine.name}, ${chosen.capacity}-napkin plan (${rupees(rent)}/month + GST)`;
-  const selection = { plan, model, qty, upfront: chosenUpfront };
+  const selection = { plan, model, qty };
 
   const whatsapp = `https://wa.me/918122378860?text=${encodeURIComponent(
     `Hi! I'd like to rent ${qty} Lyra ${machine.name} vending machine${qty > 1 ? "s" : ""} on the ${chosen.capacity}-napkin plan (${rupees(rent)}/month + GST).`
@@ -134,7 +124,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
         const succeed = (paymentId: string, status: Done["status"], ref?: string, amount?: number) => {
           if (settled) return;
           settled = true;
-          sendEvent("rental_payment", { transaction_id: ref ?? order.reference, currency: "INR", value: amount ?? payNow, plan: chosen.capacity, model: machine.name, upfront: chosenUpfront });
+          sendEvent("rental_payment", { transaction_id: ref ?? order.reference, currency: "INR", value: amount ?? payNow, plan: chosen.capacity, model: machine.name });
           setDone({ ref: ref ?? order.reference ?? "", email: d.email, summary, amount: amount ?? payNow, paymentId, status });
           formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
           resolve();
@@ -220,7 +210,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
           product: `Rental: ${summary}`,
           message: [
             `Monthly rent: ${rupees(monthly)} + GST (${rupees(rentWithGst(monthly))} incl. GST)`,
-            `Preferred upfront option: ${upfrontText} = ${rupees(payNow)} incl. GST`,
+            `At signing: ${upfrontText} = ${rupees(payNow)} incl. GST`,
             [d.city, d.state].filter(Boolean).length ? `Site: ${[d.city, d.state].filter(Boolean).join(", ")}` : "",
             d.notes,
           ]
@@ -371,36 +361,6 @@ export default function RentalCheckout({ states }: { states: string[] }) {
           />
         </div>
 
-        <fieldset className="mt-6">
-          <legend className="field-label">3. Rent to pay upfront</legend>
-          <p className="-mt-1 mb-2.5 text-xs text-muted">Every option includes the {rupees(RENTAL_DEPOSIT)} refundable deposit, except the no-deposit option for {RENTAL_ADVANCE_MIN_QTY}+ machines.</p>
-          <div className={`grid gap-2 ${allowed.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-            {allowed.map((o) => (
-              <label
-                key={o.id}
-                className={`cursor-pointer rounded-2xl border px-4 py-3 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-500 ${
-                  chosenUpfront === o.id ? "border-primary-500 bg-brand-soft" : "border-line hover:border-line-strong"
-                }`}
-              >
-                <input type="radio" name="upfront" value={o.id} checked={chosenUpfront === o.id} onChange={() => setUpfront(o.id)} className="sr-only" />
-                <span className="block whitespace-nowrap text-sm font-semibold text-ink">{o.short.replace(/^./, (c) => c.toUpperCase())}</span>
-                <span className="mt-1 block whitespace-nowrap font-display text-xl font-semibold text-ink tabular">{rupees(signingCharge(rent, qty, o.id).total)}</span>
-                <span className="block text-[11.5px] leading-snug text-muted">
-                  {o.deposit ? "incl. deposit & GST" : "incl. GST"}
-                </span>
-                <span className={`mt-1.5 block text-[11.5px] font-bold ${o.discountPct ? "text-emerald-700 dark:text-emerald-300" : "text-muted"}`}>
-                  {o.discountPct ? `Save ${o.discountPct}% on rent` : "Standard rent"}
-                </span>
-              </label>
-            ))}
-          </div>
-          {qty < RENTAL_ADVANCE_MIN_QTY && (
-            <p className="mt-2 text-[11.5px] text-muted">
-              Booking {RENTAL_ADVANCE_MIN_QTY} or more machines? You can pay {RENTAL_ADVANCE_MONTHS} months&apos; rent in advance instead of the deposit.
-            </p>
-          )}
-        </fieldset>
-
         <dl className="mt-6 space-y-2 rounded-2xl border border-line p-4 text-sm">
           <div className="flex justify-between text-body">
             <dt>Monthly rent</dt>
@@ -423,15 +383,14 @@ export default function RentalCheckout({ states }: { states: string[] }) {
             <dd className="font-display text-2xl font-semibold text-ink tabular">{rupees(payNow)}</dd>
           </div>
           <p className="text-xs text-muted">
-            {`Rent starts from month 1. This covers ${charge.months === 1 ? "month 1" : `months 1 to ${charge.months}`}; from month ${charge.months + 1}, recharge monthly, quarterly or yearly.`}
-            {upfrontOption.deposit ? " The deposit is refunded at the end of the agreement." : ""}
+            {`At signing you pay only a refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent per machine, whatever the quantity. It is refunded at the end of the agreement. Rent is paid separately from installation: recharge monthly, quarterly or yearly.`}
           </p>
         </dl>
       </div>
 
       {/* ── Installation site + payment ── */}
       <div className="grid content-start gap-4 sm:grid-cols-2">
-        <p className="font-display text-lg font-semibold text-ink sm:col-span-2">4. Installation site and contact</p>
+        <p className="font-display text-lg font-semibold text-ink sm:col-span-2">3. Installation site and contact</p>
         <div>
           <label htmlFor="rent-name" className="field-label">Full name *</label>
           <input id="rent-name" name="name" autoComplete="name" className="field" {...inv("name")} />
@@ -506,7 +465,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
               <span>{CONSENT_TEXT}</span>
             </label>
             <p className="mt-2 pl-7 text-xs text-muted">
-              Key terms: {RENTAL_MIN_YEARS}-year minimum term; rent from month 1, plus 18% GST; napkins bought from Lyra; {EARLY_TERMINATION_MONTHS} months&apos; rent to
+              Key terms: {RENTAL_MIN_YEARS}-year minimum term; refundable advance of {RENTAL_ADVANCE_MONTHS} months&apos; rent at signing; rent from installation, plus 18% GST; napkins bought from Lyra; {EARLY_TERMINATION_MONTHS} months&apos; rent to
               exit early; damage beyond normal wear payable up to the machine&apos;s list price.{" "}
               <button type="button" onClick={() => setShowAgreement(true)} className="font-semibold text-brand hover:underline">
                 Read the full agreement
