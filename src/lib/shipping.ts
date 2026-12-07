@@ -14,7 +14,7 @@ import type { ShippingOption } from "@/lib/shipping-types";
 
 export const PICKUP_PINCODE = (process.env.SHIPROCKET_PICKUP_PINCODE ?? "").trim() || "600053";
 
-/** A pack of 100 napkins weighs about 0.9 kg. */
+/** 100 napkins weigh about 0.9 kg including packing, so napkin weight scales linearly with quantity. */
 export const NAPKIN_KG_PER_100 = 0.9;
 /** Couriers bill the higher of actual and volumetric weight: L × B × H (cm) ÷ 5000. */
 const VOLUMETRIC_DIVISOR = 5000;
@@ -32,7 +32,7 @@ function dimsCm(slug: string): [number, number, number] | null {
 
 /**
  * Chargeable weight of the whole order in kg, rounded up to 0.1 kg. Per machine / incinerator: the higher of
- * (catalogue weight + packaging) and volumetric weight. Napkins: 0.9 kg per 100.
+ * (catalogue weight + packaging) and volumetric weight. Napkins: 0.9 kg per 100, packing included.
  */
 export function shipmentWeightKg(lines: Line[]): number {
   let kg = 0;

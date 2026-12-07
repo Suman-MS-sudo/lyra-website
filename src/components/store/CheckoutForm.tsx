@@ -35,8 +35,8 @@ type Fields = {
 type Done = { ref: string; email: string; summary: string; amount: number; paymentId: string; status: "verifying" | "verified" | "unverified"; shipped: boolean };
 
 /** Delivery choices for the entered pincode. live: Shiprocket rates; quote: no instant rate, delivery is quoted after the order. */
-type Rates = { status: "idle" } | { status: "loading" } | { status: "quote" } | { status: "live"; options: ShippingOption[] } | { status: "error"; message: string };
-type Quote = { live?: boolean; options?: ShippingOption[]; error?: string };
+type Rates = { status: "idle" } | { status: "loading" } | { status: "quote" } | { status: "live"; options: ShippingOption[]; weightKg: number } | { status: "error"; message: string };
+type Quote = { live?: boolean; options?: ShippingOption[]; weightKg?: number; error?: string };
 
 const DRAFT_KEY = "lyra_checkout_details_v1";
 
@@ -110,7 +110,7 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
       setRates({ status: "quote" });
       return;
     }
-    setRates({ status: "live", options });
+    setRates({ status: "live", options, weightKg: q.weightKg ?? 0 });
     // Keep the buyer's choice if it is still offered, otherwise default to the cheapest.
     setShipId((prev) => (options.some((o) => o.id === prev) ? prev : options[0].id));
   };
@@ -405,7 +405,7 @@ export default function CheckoutForm({ states, initialSlug }: { states: string[]
 
           <fieldset className="rounded-[24px] border border-line bg-surface p-5 sm:p-7">
             <legend className="float-left mb-1 w-full font-display text-lg font-semibold text-ink">Delivery option</legend>
-            <p className="clear-both mb-5 text-sm text-muted">Shipped from our factory in Chennai to your pincode. Rates are live courier prices.</p>
+            <p className="clear-both mb-5 text-sm text-muted">Shipped from our factory in Chennai to your pincode. Rates are live courier prices for the shipping weight, packaging included.</p>
             <DeliveryOptions rates={rates} pincode={pincode} shipId={shipId} onChoose={setShipId} />
           </fieldset>
 
@@ -586,6 +586,8 @@ function DeliveryChargeNotice({ orderRef }: { orderRef: string }) {
   );
 }
 
+const kg = (n: number) => n.toLocaleString("en-IN", { maximumFractionDigits: 1 });
+
 /** The delivery choices for the entered pincode, as radio cards. */
 function DeliveryOptions({ rates, pincode, shipId, onChoose }: { rates: Rates; pincode: string; shipId: string; onChoose: (id: string) => void }) {
   if (rates.status === "idle") return <p className="text-sm text-body">Enter your 6-digit pincode above to see delivery options and charges.</p>;
@@ -632,7 +634,10 @@ function DeliveryOptions({ rates, pincode, shipId, onChoose }: { rates: Rates; p
                 {eta ? ` · ${eta}` : ""}
               </span>
             </span>
-            <span className="flex-none font-display text-base font-semibold text-ink tabular">{inr(o.amount)}</span>
+            <span className="flex-none text-right">
+              <span className="block font-display text-base font-semibold text-ink tabular">{inr(o.amount)}</span>
+              {rates.weightKg > 0 && <span className="block text-xs text-muted tabular">{kg(rates.weightKg)} kg</span>}
+            </span>
           </label>
         );
       })}
