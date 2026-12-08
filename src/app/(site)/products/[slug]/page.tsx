@@ -654,8 +654,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-400">Combo Offer</span>
                     <span className="mt-1 block text-[15px] font-semibold">
                       {product.slug === "push-button-vending-machine"
-                        ? "Get this + a Lyra Micro Incinerator together — see the ₹19,999 combo offer"
-                        : "Get this + a Push Button Vending Machine together — see the ₹19,999 combo offer"}
+                        ? "Get this + a Lyra Micro Incinerator together — see the ₹25,000 combo offer"
+                        : "Get this + a Push Button Vending Machine together — see the ₹25,000 combo offer"}
                     </span>
                   </span>
                   <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white text-night transition-transform group-hover:translate-x-1">

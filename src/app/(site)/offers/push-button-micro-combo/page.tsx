@@ -10,36 +10,36 @@ import ExitPopup from "@/components/ExitPopup";
 import StickyBar from "./StickyBar";
 import Reveal from "./Reveal";
 
-const PRICE = 19999;
+const PRICE = 25000;
 const PAGE_URL = `${SITE.url}/offers/push-button-micro-combo`;
 const WA_MESSAGE =
-  "Hi! I'm interested in the Push Button Vending Machine + Lyra Micro Incinerator combo offer at ₹19,999 + GST, plus delivery charged by location. Please share more details.";
+  "Hi! I'm interested in the Push Button Vending Machine + Lyra Micro Incinerator combo offer at ₹25,000 + GST, plus delivery charged by location. Please share more details.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Push Button + Micro Incinerator Combo — ₹19,999 | Lyra" },
+  title: { absolute: "Push Button + Micro Incinerator Combo — ₹25,000 | Lyra" },
   description:
-    "Combo: Push Button napkin vending machine + Lyra Micro Incinerator for ₹19,999 + GST, delivery extra. SWM Rules 2016 compliance in one order. Pan-India.",
+    "Combo: Push Button napkin vending machine + Lyra Micro Incinerator for ₹25,000 + GST, delivery extra. SWM Rules 2016 compliance in one order. Pan-India.",
   keywords: [
     "vending machine incinerator combo offer",
     "sanitary napkin vending machine incinerator price",
     "push button vending machine micro incinerator combo",
     "sanitary napkin machine combo offer india",
-    "vending machine incinerator 19999",
+    "vending machine incinerator 25000",
     "school hostel hygiene combo offer",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Push Button + Micro Incinerator Combo Offer ₹19,999 | Lyra Enterprises",
+    title: "Push Button + Micro Incinerator Combo Offer ₹25,000 | Lyra Enterprises",
     description:
-      "Complete menstrual hygiene compliance in one order — Push Button Vending Machine + Lyra Micro Incinerator for ₹19,999 + GST, plus delivery charged by location.",
+      "Complete menstrual hygiene compliance in one order — Push Button Vending Machine + Lyra Micro Incinerator for ₹25,000 + GST, plus delivery charged by location.",
     url: PAGE_URL,
     images: [{ url: `${SITE.url}/images/og-image.jpg`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Push Button + Micro Incinerator Combo Offer ₹19,999 | Lyra Enterprises",
+    title: "Push Button + Micro Incinerator Combo Offer ₹25,000 | Lyra Enterprises",
     description:
-      "Complete menstrual hygiene compliance in one order — Push Button Vending Machine + Lyra Micro Incinerator for ₹19,999 + GST, plus delivery charged by location.",
+      "Complete menstrual hygiene compliance in one order — Push Button Vending Machine + Lyra Micro Incinerator for ₹25,000 + GST, plus delivery charged by location.",
     images: [`${SITE.url}/images/og-image.jpg`],
   },
 };
@@ -78,8 +78,8 @@ const breadcrumbSchema = {
 
 const faqs = [
   {
-    q: "What's included in the ₹19,999 combo offer?",
-    a: "One Push Button Sanitary Napkin Vending Machine and one Lyra Micro Incinerator. Price is ₹19,999 plus applicable GST, plus delivery charged based on your location.",
+    q: "What's included in the ₹25,000 combo offer?",
+    a: "One Push Button Sanitary Napkin Vending Machine and one Lyra Micro Incinerator. Price is ₹25,000 plus applicable GST, plus delivery charged based on your location.",
   },
   {
     q: "Does this combo meet compliance requirements?",
@@ -122,7 +122,7 @@ export default function ComboOfferPage() {
       <ExitPopup
         storageKey="lyra_combo_popup_dismissed"
         source="combo-offer-popup"
-        title="Get a callback about the ₹19,999 combo"
+        title="Get a callback about the ₹25,000 combo"
         body="Leave your number and we'll call you back with full details on the Push Button + Micro Incinerator offer."
       />
       <StickyBar price={PRICE} />

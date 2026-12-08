@@ -110,7 +110,7 @@ const faqs = [
   },
   {
     q: "Is there a combo price for a vending machine and incinerator?",
-    a: `Yes. The Push Button vending machine plus Lyra Micro incinerator combo is ₹19,999 + GST, plus delivery charged by location (${formatINR(priceInclGst(19999))} including 18% GST), which covers both dispensing and SWM Rules 2016-compliant disposal in one order.`,
+    a: `Yes. The Push Button vending machine plus Lyra Micro incinerator combo is ₹25,000 + GST, plus delivery charged by location (${formatINR(priceInclGst(25000))} including 18% GST), which covers both dispensing and SWM Rules 2016-compliant disposal in one order.`,
   },
   // The next three answer follow-up questions that show up verbatim in Search
   // Console ("with gst price", "how many years does it last", "how to use").
@@ -348,7 +348,7 @@ export default function PricePage() {
           <div className="mt-8">
             <Callout
               title="Combo: vending machine + incinerator"
-              body="Push Button vending machine with Lyra Micro incinerator for ₹19,999 + GST, plus delivery charged by location."
+              body="Push Button vending machine with Lyra Micro incinerator for ₹25,000 + GST, plus delivery charged by location."
               href="/offers/push-button-micro-combo"
               label="See the combo offer →"
             />

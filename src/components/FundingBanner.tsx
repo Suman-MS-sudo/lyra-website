@@ -24,7 +24,7 @@ export default function FundingBanner() {
             <p className="mt-2 text-sm text-white/65">Full SWM Rules 2016 compliance in one order.</p>
           </div>
           <p className="relative z-10 flex max-w-[64%] flex-wrap items-center gap-3">
-            <span className="font-display text-3xl font-semibold tracking-tight">₹19,999</span>
+            <span className="font-display text-3xl font-semibold tracking-tight">₹25,000</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff] px-4 py-2 text-sm font-semibold text-night transition-transform group-hover:translate-x-1">
               View offer <IconArrowRight className="h-4 w-4" />
             </span>

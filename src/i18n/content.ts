@@ -20,7 +20,7 @@ export function getContent(code: TranslatedLocale): Content {
   return CONTENT[code];
 }
 
-const COMBO_PRICE = 19999; // Push Button + Lyra Micro combo (see /offers/push-button-micro-combo).
+const COMBO_PRICE = 25000; // Push Button + Lyra Micro combo (see /offers/push-button-micro-combo).
 const min = (xs: number[]) => Math.min(...xs);
 const max = (xs: number[]) => Math.max(...xs);
 

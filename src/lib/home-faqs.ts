@@ -37,7 +37,7 @@ export const homeFaqs: { q: string; a: string }[] = [
   },
   {
     q: "What does a sanitary napkin incinerator cost?",
-    a: "Lyra incinerators cost ₹13,000 for the Micro (1–5 napkins/cycle), ₹16,000 for the Mini (5–15 napkins/cycle) and ₹40,000 for the Maxi (25–50 napkins/cycle), plus GST, plus delivery charged by location.",
+    a: "Lyra incinerators cost ₹13,500 for the Micro (1–5 napkins/cycle), ₹18,000 for the Mini (5–15 napkins/cycle) and ₹40,000 for the Maxi (25–50 napkins/cycle), plus GST, plus delivery charged by location.",
   },
   {
     q: "Where can I buy a sanitary napkin vending machine in India?",

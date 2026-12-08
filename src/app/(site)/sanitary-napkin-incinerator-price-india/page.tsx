@@ -216,7 +216,7 @@ export default function IncineratorPricePage() {
           <div className="mt-8">
             <Callout
               title="Combo: vending machine + incinerator"
-              body="Push Button vending machine with Lyra Micro incinerator for ₹19,999 + GST, plus delivery charged by location."
+              body="Push Button vending machine with Lyra Micro incinerator for ₹25,000 + GST, plus delivery charged by location."
               href="/offers/push-button-micro-combo"
               label="See the combo offer →"
             />

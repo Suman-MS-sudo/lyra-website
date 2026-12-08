@@ -61,9 +61,9 @@ const sectors = [
 ];
 
 const quickPick = [
-  { sector: "Government & budget schools", vm: "Push Button (₹12,000)", inc: "Lyra Micro (₹13,000)", why: "Free issue, offline, lowest cost" },
+  { sector: "Government & budget schools", vm: "Push Button (₹12,000)", inc: "Lyra Micro (₹13,500)", why: "Free issue, offline, lowest cost" },
   { sector: "Private schools & colleges", vm: "Solo Coin (₹13,500) or Solo Multi-Coin (₹15,500)", inc: "Lyra Micro or Mini", why: "Coin fee makes the programme self-funding" },
-  { sector: "Women's hostels", vm: "Solo RFID (₹16,000)", inc: "Lyra Mini (₹16,000)", why: "Links dispensing to resident ID cards" },
+  { sector: "Women's hostels", vm: "Solo RFID (₹16,000)", inc: "Lyra Mini (₹18,000)", why: "Links dispensing to resident ID cards" },
   { sector: "Welfare & free-issue schemes", vm: "Solo Wave (₹23,000)", inc: "Lyra Mini", why: "Touchless, stainless steel, up to 35 napkins" },
   { sector: "Offices & IT parks", vm: "Solo WiFi (₹24,500)", inc: "Lyra Micro or Mini", why: "UPI + coin, cloud dashboard for facility teams" },
   { sector: "Hospitals", vm: "Solo WiFi (₹24,500); Solo Ethernet (₹26,500) where WiFi is restricted", inc: "Lyra Maxi (₹40,000)", why: "UPI + coin with remote monitoring; high-capacity disposal" },

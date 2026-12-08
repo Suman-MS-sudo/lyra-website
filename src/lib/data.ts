@@ -718,8 +718,8 @@ export const products: Product[] = [
     fullName: "Lyra Micro Sanitary Napkin Incinerator",
     code: "Lyra/SND/Micro",
     category: "incinerator",
-    price: 13000,
-    discountedPrice: 13000,
+    price: 13500,
+    discountedPrice: 13500,
     badge: "Compact",
     tagline: "Compact, safe disposal for small facilities",
     description:
@@ -779,9 +779,9 @@ export const products: Product[] = [
       "GeM napkin incinerator india",
       "napkin incinerator for clinics india",
     ],
-    metaTitle: "Compact Sanitary Napkin Incinerator ₹13,000 | Lyra",
+    metaTitle: "Compact Sanitary Napkin Incinerator ₹13,500 | Lyra",
     metaDescription:
-      "Lyra Micro sanitary napkin incinerator, ₹13,000 + GST. 1–5 pads per cycle, digital temperature control, CPCB-compliant. Chennai manufacturer.",
+      "Lyra Micro sanitary napkin incinerator, ₹13,500 + GST. 1–5 pads per cycle, digital temperature control, CPCB-compliant. Chennai manufacturer.",
   },
   {
     slug: "lyra-mini-incinerator",
@@ -789,8 +789,8 @@ export const products: Product[] = [
     fullName: "Lyra Mini Sanitary Napkin Incinerator",
     code: "Lyra/SND/Mini",
     category: "incinerator",
-    price: 16000,
-    discountedPrice: 16000,
+    price: 18000,
+    discountedPrice: 18000,
     badge: "Standard",
     tagline: "Mid-capacity disposal for colleges and offices",
     description:
@@ -852,9 +852,9 @@ export const products: Product[] = [
       "napkin incinerator for hotels india",
       "best napkin incinerator india",
     ],
-    metaTitle: "Sanitary Napkin Incinerator Machine ₹16,000 | Lyra Mini",
+    metaTitle: "Sanitary Napkin Incinerator Machine ₹18,000 | Lyra Mini",
     metaDescription:
-      "Lyra Mini sanitary napkin incinerator, ₹16,000 + GST. 5–15 pads per cycle, digital display, SWM Rules 2016 compliant. Chennai manufacturer.",
+      "Lyra Mini sanitary napkin incinerator, ₹18,000 + GST. 5–15 pads per cycle, digital display, SWM Rules 2016 compliant. Chennai manufacturer.",
   },
   {
     slug: "lyra-maxi-incinerator",
