@@ -67,7 +67,8 @@ const articleSchema = {
   image: [`${SITE.url}${coin.sizes[2].image}`, `${SITE.url}/images/og-image.jpg`],
   mainEntityOfPage: { "@type": "WebPage", "@id": URL },
   url: URL,
-  about: coin.sizes.map((p) => ({ "@type": "Product", name: p.fullName, url: `${SITE.url}/products/${p.slug}` })),
+  // References to the product pages' own Product schema (full offers live there), not new Products.
+  about: coin.sizes.map((p) => ({ "@id": `${SITE.url}/products/${p.slug}#product` })),
 };
 
 const breadcrumbSchema = {

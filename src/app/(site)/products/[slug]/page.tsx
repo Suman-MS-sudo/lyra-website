@@ -293,6 +293,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
+    // Same @id as the category page's ItemList entry and the blog's "about" references.
+    "@id": `${SITE.url}/products/${product.slug}#product`,
     name: product.fullName,
     description: product.description,
     sku: product.code,
