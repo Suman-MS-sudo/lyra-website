@@ -8,13 +8,14 @@ import PageHero from "@/components/page/PageHero";
 import Section from "@/components/page/Section";
 import { CtaBand } from "@/components/page/Blocks";
 import { IconCheck } from "@/components/store/icons";
-import { SITE, vendingMachines, formatINR, priceInclGst } from "@/lib/data";
+import { SITE, vendingMachines, allVendingMachines, capacityOptions, cabinetOf, formatINR, priceInclGst } from "@/lib/data";
+import CabinetPriceTable from "@/components/page/CabinetPriceTable";
 import AddToCartButton from "@/components/AddToCartButton";
 
 const URL = `${SITE.url}/compare-sanitary-napkin-vending-machines`;
-const TITLE = "Compare Sanitary Napkin Vending Machines (8 Models)";
+const TITLE = `Compare Sanitary Napkin Vending Machines (${allVendingMachines.length} Models)`;
 const DESC =
-  "Compare all 8 Lyra sanitary napkin vending machines side by side: payment, connectivity, IoT reports, capacity and price. Push button, coin, RFID, UPI QR, WiFi.";
+  "Compare Lyra sanitary napkin vending machines side by side: payment, connectivity, IoT reports and price, in Solo, Duo and Quad cabinets (25, 50, 100 napkins).";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -41,6 +42,8 @@ export const metadata: Metadata = {
 };
 
 function capacity(p: (typeof vendingMachines)[number]): string {
+  const sizes = capacityOptions(p);
+  if (sizes.length > 1) return sizes.map((s) => `${cabinetOf(s)?.name} ${s.capacity}`).join(" · ") + " napkins";
   const spec = p.specs.find((s) => /capacity/i.test(s.label));
   return spec ? spec.value : "—";
 }
@@ -102,7 +105,7 @@ export default function ComparePage() {
           title={<>Compare Sanitary Napkin <span className="text-gradient">Vending Machines</span></>}
           lead={
             <p>
-              All 8 Lyra models side by side. Choose by how users pay, how the machine connects, and whether you need
+              All 8 Lyra designs side by side, then every Solo, Duo and Quad cabinet price. Choose by how users pay, how the machine connects, and whether you need
               usage reporting. Prices are ex-GST; see the{" "}
               <Link href="/sanitary-napkin-vending-machine-price-india" className="font-semibold text-brand hover:underline">full price list</Link>.
             </p>
@@ -196,13 +199,21 @@ export default function ComparePage() {
           </div>
         </section>
 
+        <Section id="cabinet-sizes" kicker="Cabinet sizes" title="Solo, Duo and Quad prices" action={{ href: "/blog/solo-vs-duo-vs-quad-napkin-vending-machine", label: "Which size do I need?" }}>
+          <p className="max-w-3xl text-[15px] leading-relaxed text-body">
+            Solo holds 25 napkins with 1 dispensing motor, Duo holds 50 with 2 motors, and Quad holds 100 with 4 motors. Payment and connectivity are the same in every size.
+          </p>
+          <CabinetPriceTable className="mt-6" />
+        </Section>
+
         <Section tone="subtle" kicker="Guide" title="How to choose">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               ["Lowest cost, no connectivity", "Push Button, Solo Coin or Solo Multi."],
               ["Cashless payment", "Solo QR for UPI only over WiFi, or Solo WiFi and Solo Ethernet for UPI plus coin with cloud reports."],
               ["Hostels and controlled access", "Solo RFID card access."],
               ["Free-issue, touch-free dispensing", "Solo Wave."],
+              ["Busy washrooms, fewer refills", "A Duo (50 napkins) or Quad (100 napkins) cabinet of Push Button, Coin, Multi, RFID, WiFi or Ethernet."],
             ].map(([t, b]) => (
               <div key={t} className="rounded-[20px] border border-line bg-surface p-6">
                 <h3 className="font-display text-base font-semibold text-ink">{t}:</h3>

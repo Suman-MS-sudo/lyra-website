@@ -5,7 +5,8 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import AddToCartButton from "@/components/AddToCartButton";
 import type { CatalogItem } from "@/lib/catalog-types";
-import { CATEGORY_LABEL } from "@/lib/catalog-types";
+import { CABINET_NOTE, CATEGORY_LABEL } from "@/lib/catalog-types";
+import { useCatalog } from "@/components/store/StoreProvider";
 import { inr, stepFor } from "@/lib/pricing";
 
 type Props = {
@@ -69,6 +70,7 @@ export default function ProductCard({ product: p, index = 0, priority = false, h
           </Link>
         </Heading>
         <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-muted max-md:hidden">{p.tagline}</p>
+        <SizeChips product={p} />
 
         <div className="mt-auto pt-4 max-md:pt-2">
           <p className="flex items-baseline gap-1.5">
@@ -82,5 +84,42 @@ export default function ProductCard({ product: p, index = 0, priority = false, h
         </div>
       </div>
     </motion.article>
+  );
+}
+
+/**
+ * Solo / Duo / Quad switch on a card: each size links to its own page, the card's own size is marked.
+ * Sits above the full-card link (z-10) so each chip is clickable on its own.
+ */
+function SizeChips({ product: p }: { product: CatalogItem }) {
+  const { all } = useCatalog();
+  if (!p.family) return null;
+  const sizes = all.filter((x) => x.family === p.family);
+  if (sizes.length < 2) return null;
+  return (
+    <div className="relative z-10 mt-2.5">
+      <p className="sr-only">Cabinet sizes</p>
+      <ul className="flex flex-wrap gap-1">
+        {sizes.map((s) => {
+          const current = s.slug === p.slug;
+          return (
+            <li key={s.slug}>
+              <Link
+                href={`/products/${s.slug}`}
+                aria-current={current ? "page" : undefined}
+                aria-label={`${s.cabinet}: ${s.capacity} napkins, ${inr(s.price)} plus GST`}
+                title={`${s.cabinet} · ${s.cabinet ? CABINET_NOTE[s.cabinet] : ""} · ${inr(s.price)}`}
+                className={`inline-flex h-7 items-center gap-1 rounded-full border px-2 text-[11px] font-semibold tabular transition-colors max-[359px]:px-1.5 ${
+                  current ? "border-brand bg-brand/10 text-brand" : "border-line text-body hover:border-brand hover:text-brand"
+                }`}
+              >
+                {s.cabinet}
+                <span className="font-medium opacity-70">{s.capacity}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

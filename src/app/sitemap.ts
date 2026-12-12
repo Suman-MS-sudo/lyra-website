@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { blogPosts, cities, products } from "@/lib/data";
+import { allProducts, blogPosts, cities } from "@/lib/data";
 import { LOCALES, LOCALIZED_PATHS, languageAlternates, localizedPath, type LocalizedPage } from "@/i18n/locales";
 
 const SITE_URL = "https://lyraenterprise.co.in";
@@ -10,7 +10,7 @@ const SITE_URL = "https://lyraenterprise.co.in";
  * Update the matching date below when you change a page's content.
  */
 const TRANSLATIONS_UPDATED = "2026-12-05"; // Hindi, Tamil, Bengali, Telugu and Kannada versions.
-const PRODUCTS_UPDATED = "2026-12-05"; // Galleries, specs, prices and delivery terms in lib/data.ts.
+const PRODUCTS_UPDATED = "2026-12-12"; // 50/100-napkin models, galleries, specs, prices and delivery terms in lib/data.ts.
 const STATES_UPDATED = "2026-10-28"; // State-specific facts and FAQs.
 
 type Entry = [path: string, lastModified: string, changeFrequency: "weekly" | "monthly" | "yearly", priority: number];
@@ -53,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: Entry[] = [
     ...PAGES,
     // Lists below come from lib/data.ts, so a new product, state or post is included automatically.
-    ...products.map((p): Entry => [`/products/${p.slug}`, PRODUCTS_UPDATED, "monthly", 0.8]),
+    ...allProducts.map((p): Entry => [`/products/${p.slug}`, PRODUCTS_UPDATED, "monthly", 0.8]),
     ...cities.map((c): Entry => [`/${c.slug}`, STATES_UPDATED, "monthly", 0.7]),
     ["/blog", latestPost, "weekly", 0.7],
     ...blogPosts.map((p): Entry => [`/blog/${p.slug}`, p.modified, "monthly", 0.7]),

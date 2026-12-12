@@ -114,7 +114,7 @@ const faqs = [
   },
   {
     q: "What is the rent for a sanitary napkin vending machine?",
-    a: `It depends on the machine type and capacity. The Solo RFID rents for ${rupees(p25.prices.rfid)} per month (25 napkins), ${rupees(p50.prices.rfid)} (50 napkins) or ${rupees(p100.prices.rfid)} (100 napkins). The IoT Solo WiFi and Solo Ethernet rent for ${rupees(p25.prices.iot)}, ${rupees(p50.prices.iot)} or ${rupees(p100.prices.iot)} per month. GST at 18% is added, so the monthly totals are ${tierPrices("rfid", rentWithGst)} for RFID and ${tierPrices("iot", rentWithGst)} for IoT.`,
+    a: `It depends on the machine type and capacity. The RFID machine rents for ${rupees(p25.prices.rfid)} per month as a Solo (25 napkins), ${rupees(p50.prices.rfid)} as a Duo (50 napkins) or ${rupees(p100.prices.rfid)} as a Quad (100 napkins). The IoT Solo WiFi and Solo Ethernet rent for ${rupees(p25.prices.iot)}, ${rupees(p50.prices.iot)} or ${rupees(p100.prices.iot)} per month. GST at 18% is added, so the monthly totals are ${tierPrices("rfid", rentWithGst)} for RFID and ${tierPrices("iot", rentWithGst)} for IoT.`,
   },
   {
     q: "Which vending machines are available on rent?",
@@ -151,7 +151,7 @@ const faqs = [
   {
     q: "Is it better to rent or buy a sanitary napkin vending machine?",
     a: wifi
-      ? `Rent if you want installation, servicing, parts and monitoring handled by Lyra for a fixed monthly cost, or need 50 or 100-napkin capacity. Buy if you prefer to own the machine outright: the Solo WiFi costs ${formatINR(wifi.price)} + GST with a 1-year warranty, while renting it on the ${rupees(p25.prices.iot)} plan totals ${rupees(p25.prices.iot * 12 * RENTAL_MIN_YEARS)} + GST over the ${RENTAL_MIN_YEARS}-year minimum term with service and parts included throughout.`
+      ? `Rent if you want installation, servicing, parts and monitoring handled by Lyra for a fixed monthly cost. Buy if you prefer to own the machine outright: the Solo WiFi costs ${formatINR(wifi.price)} + GST with a 1-year warranty, while renting it on the ${rupees(p25.prices.iot)} plan totals ${rupees(p25.prices.iot * 12 * RENTAL_MIN_YEARS)} + GST over the ${RENTAL_MIN_YEARS}-year minimum term with service and parts included throughout.`
       : "Rent if you want servicing, parts and monitoring handled by Lyra for a fixed monthly cost; buy if you prefer to own the machine outright.",
   },
   {

@@ -12,7 +12,7 @@ import StoreProvider from "@/components/store/StoreProvider";
 import CartDrawer from "@/components/store/CartDrawer";
 import PointerSpotlight from "@/components/store/PointerSpotlight";
 import { themeInitScript } from "@/lib/theme";
-import { getCatalog } from "@/lib/catalog";
+import { getCatalog, getVariantCatalog } from "@/lib/catalog";
 
 // Self-hosted (Latin subset, variable weight) so builds never depend on fetching Google Fonts:
 // a bad Google response once failed the Vercel build inside next/font/google.
@@ -237,7 +237,7 @@ export function RootShell({
       <body
         className={`${inter.variable} ${sora.variable} font-sans antialiased bg-canvas text-body overflow-x-clip`}
       >
-        <StoreProvider catalog={getCatalog()}>
+        <StoreProvider catalog={getCatalog()} variants={getVariantCatalog()}>
           {children}
           <CartDrawer />
           <MobileTabBar />

@@ -1,4 +1,4 @@
-import { products, vendingMachines, incinerators, formatINR, priceInclGst, SITE } from "@/lib/data";
+import { products, vendingMachines, allVendingMachines, incinerators, formatINR, priceInclGst, SITE } from "@/lib/data";
 import { RENTAL_ADVANCE_MONTHS, RENTAL_MIN_YEARS, RENTAL_PLANS } from "@/lib/rental";
 import type { TranslatedLocale } from "@/i18n/locales";
 import hi from "./content/hi.json";
@@ -26,12 +26,13 @@ const max = (xs: number[]) => Math.max(...xs);
 
 const VALUES: Record<string, string> = {
   lowest: formatINR(min(vendingMachines.map((p) => p.price))),
-  highest: formatINR(max(vendingMachines.map((p) => p.price))),
+  highest: formatINR(max(allVendingMachines.map((p) => p.price))),
   lowestGst: formatINR(priceInclGst(min(vendingMachines.map((p) => p.price)))),
-  highestGst: formatINR(priceInclGst(max(vendingMachines.map((p) => p.price)))),
+  highestGst: formatINR(priceInclGst(max(allVendingMachines.map((p) => p.price)))),
   incLow: formatINR(min(incinerators.map((p) => p.price))),
   incHigh: formatINR(max(incinerators.map((p) => p.price))),
-  count: String(vendingMachines.length),
+  // Every model in every cabinet size: Solo (25), Duo (50) and Quad (100 napkins).
+  count: String(allVendingMachines.length),
   cheapest: [...vendingMachines].sort((a, b) => a.price - b.price)[0].name,
   phone: SITE.phoneDisplay,
   email: "sales@lyraenterprise.co.in",

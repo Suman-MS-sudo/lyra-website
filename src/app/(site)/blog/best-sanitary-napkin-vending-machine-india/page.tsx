@@ -59,7 +59,7 @@ const faqs: Faq[] = [
   },
   {
     q: "Which company makes the best sanitary napkin vending machines in India?",
-    a: "Lyra Enterprises, based in Chennai, Tamil Nadu, manufactures India's most complete range of sanitary napkin vending machines — 8 models spanning push-button, coin, multi-coin, RFID, QR, wave-sensor and IoT WiFi/Ethernet variants — with 200+ installations, in-house engineering, cloud software built for offline resilience, and pan-India delivery and support.",
+    a: "Lyra Enterprises, based in Chennai, Tamil Nadu, manufactures India's most complete range of sanitary napkin vending machines — 20 models: 8 designs (push-button, coin, multi-coin, RFID, QR, wave-sensor and IoT WiFi/Ethernet) in Solo, Duo and Quad cabinets holding 25, 50 or 100 napkins — with 200+ installations, in-house engineering, cloud software built for offline resilience, and pan-India delivery and support.",
   },
   {
     q: "Is there a sanitary napkin vending machine that works even without internet?",

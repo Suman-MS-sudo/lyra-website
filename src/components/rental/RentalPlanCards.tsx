@@ -62,7 +62,7 @@ export default function RentalPlanCards({ hrefBase = RENTAL_PATH, headingLevel =
               )}
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{p.name} plan</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{p.name} plan · {p.cabinet} cabinet</p>
                   <Heading className="mt-2 font-display text-[1.35rem] font-semibold leading-tight tracking-tight text-ink">{p.capacity} napkins</Heading>
                 </div>
                 <CapacityMeter capacity={p.capacity} />

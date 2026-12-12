@@ -19,11 +19,11 @@ const QUICK_LINKS: [string, string][] = [
   ["Government schemes & funding", "/government-schemes-menstrual-hygiene"],
   ["Vending + incinerator bundle", "/products/vending-incinerator-bundle"],
 ];
-const SUGGESTIONS = ["Rent", "UPI", "Coin", "IoT", "RFID", "Incinerator"];
+const SUGGESTIONS = ["Rent", "UPI", "Coin", "Duo", "Quad", "IoT", "Incinerator"];
 
 /** Full-screen product search (opened from the header or with Ctrl/⌘ + K). */
 export default function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { catalog } = useCatalog();
+  const { catalog, all } = useCatalog();
   const router = useRouter();
   const [q, setQ] = useState("");
   const [scope, setScope] = useState<Scope>("all");
@@ -32,15 +32,16 @@ export default function SearchDialog({ open, onClose }: { open: boolean; onClose
 
   const results = useMemo(() => {
     const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return catalog
+    // Empty box: one card per model. Typing searches every cabinet size too (Duo 50, Quad 100).
+    return (terms.length ? all : catalog)
       .filter((p) => scope === "all" || p.category === scope)
       .filter((p) => {
         if (!terms.length) return true;
-        const hay = `${p.fullName} ${p.badge} ${p.tagline} ${p.payment ?? ""} ${p.connectivity ?? ""} ${p.code}`.toLowerCase();
+        const hay = `${p.fullName} ${p.badge} ${p.tagline} ${p.payment ?? ""} ${p.connectivity ?? ""} ${p.code} ${p.cabinet ?? ""} ${p.capacity ? `${p.capacity} napkins ${p.capacity}` : ""}`.toLowerCase();
         return terms.every((t) => hay.includes(t));
       })
       .slice(0, q ? 8 : 4);
-  }, [catalog, q, scope]);
+  }, [catalog, all, q, scope]);
 
   useEffect(() => setActive(0), [q, scope]);
   useEffect(() => {

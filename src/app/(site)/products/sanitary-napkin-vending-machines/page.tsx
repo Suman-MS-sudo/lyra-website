@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { RentalBand } from "@/components/rental/RentalCallout";
 import Link from "next/link";
 import PageNavbar from "@/components/PageNavbar";
@@ -6,17 +6,18 @@ import PageFooter from "@/components/PageFooter";
 import PageHero from "@/components/page/PageHero";
 import Section from "@/components/page/Section";
 import CategoryProductCard from "@/components/page/CategoryProductCard";
+import CabinetPriceTable from "@/components/page/CabinetPriceTable";
 import { CtaBand } from "@/components/page/Blocks";
 import { IconCheck } from "@/components/store/icons";
-import { vendingMachines, SITE, formatINR } from "@/lib/data";
+import { vendingMachines, allVendingMachines, cabinetFamilies, SITE, formatINR } from "@/lib/data";
 import { offerPolicies } from "@/lib/offer-schema";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { pageAlternates } from "@/i18n/locales";
 
 export const metadata: Metadata = {
-  title: { absolute: "Napkin (Pad) Vending Machines — 8 Models & Prices | Lyra" },
+  title: { absolute: `Napkin (Pad) Vending Machines: ${allVendingMachines.length} Models & Prices | Lyra` },
   description:
-    "Buy sanitary napkin vending machines in India. 8 models from ₹12,000: push-button, coin, RFID, UPI QR, wave, WiFi, Ethernet. 1-year warranty.",
+    `${allVendingMachines.length} sanitary napkin vending machines from ₹12,000 in Solo, Duo and Quad cabinets (25, 50, 100 napkins): push-button, coin, RFID, UPI, IoT.`,
   keywords: [
     "sanitary napkin vending machine india",
     "napkin vending machine price india",
@@ -30,18 +31,21 @@ export const metadata: Metadata = {
     "best napkin vending machine india",
     "sanitary pad vending machine price india",
     "pad vending machine for schools india",
+    "50 napkin vending machine",
+    "100 napkin vending machine",
+    "large capacity sanitary napkin vending machine",
   ],
   alternates: pageAlternates("category", "en"),
   openGraph: {
     title: "Sanitary Napkin Vending Machines — All Models India | Lyra Enterprises",
-    description: "Compare all 8 models: push-button, coin, multi-coin, RFID, QR/UPI, wave sensor, WiFi and Ethernet. Prices from ₹12,000. Pan-India delivery.",
+    description: `Compare ${allVendingMachines.length} models in Solo, Duo and Quad cabinets (25, 50 or 100 napkins): push-button, coin, RFID, UPI QR, WiFi, Ethernet. From ₹12,000.`,
     url: `${SITE.url}/products/sanitary-napkin-vending-machines`,
     images: [{ url: `${SITE.url}/images/og-image.jpg`, width: 1200, height: 630, alt: "Lyra Enterprises" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Sanitary Napkin Vending Machines — All Models India | Lyra Enterprises",
-    description: "Compare all 8 models: push-button, coin, multi-coin, RFID, QR/UPI, wave sensor, WiFi and Ethernet. Prices from ₹12,000. Pan-India delivery.",
+    description: `Compare ${allVendingMachines.length} models in Solo, Duo and Quad cabinets (25, 50 or 100 napkins): push-button, coin, RFID, UPI QR, WiFi, Ethernet. From ₹12,000.`,
     images: [`${SITE.url}/images/og-image.jpg`],
   },
 };
@@ -54,8 +58,8 @@ const schema = {
   "@type": "ItemList",
   name: "Sanitary Napkin Vending Machines — Lyra Enterprises",
   url: PAGE_URL,
-  numberOfItems: vendingMachines.length,
-  itemListElement: vendingMachines.map((p, i) => ({
+  numberOfItems: allVendingMachines.length,
+  itemListElement: allVendingMachines.map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,
     item: {
@@ -66,6 +70,7 @@ const schema = {
       mpn: p.code,
       description: p.description,
       image: [`${SITE.url}${p.image}`],
+      ...(p.capacity ? { size: `${p.capacity} napkins`, inProductGroupWithID: p.family } : {}),
       url: `${SITE.url}/products/${p.slug}`,
       brand: { "@type": "Brand", name: "Lyra Enterprises" },
       manufacturer: { "@type": "Organization", name: "Lyra Enterprises", url: SITE.url },
@@ -120,13 +125,13 @@ export default function VendingMachinesPage() {
           title={<>Sanitary Napkin <span className="text-gradient">Vending Machines</span></>}
           lead={
             <p>
-              8 models to match every budget and facility — from ₹12,000 push-button dispensers to touchless wave-sensor units and IoT-enabled smart machines with UPI payments and cloud analytics. Manufactured in Chennai, delivered across India. Prices exclude 18% GST; delivery is charged extra by location.
+              {allVendingMachines.length} models in three cabinet sizes: Solo (25 napkins), Duo (50) and Quad (100). Choose from ₹12,000 push-button dispensers to touchless wave-sensor units and IoT-enabled smart machines with UPI payments and cloud analytics. Manufactured in Chennai, delivered across India. Prices exclude 18% GST; delivery is charged extra by location.
             </p>
           }
           points={["1-Year Warranty", "Pan-India Delivery", "Free Installation Support"]}
           actions={
             <>
-              <Link href="#models" className="btn btn-primary h-12 px-6">Browse 8 models</Link>
+              <Link href="#models" className="btn btn-primary h-12 px-6">Browse {allVendingMachines.length} models</Link>
               <Link href="/compare-sanitary-napkin-vending-machines" className="btn btn-secondary h-12 px-6">Compare side by side</Link>
             </>
           }
@@ -140,6 +145,21 @@ export default function VendingMachinesPage() {
             ))}
           </div>
         </section>
+
+        <Section
+          id="cabinet-sizes"
+          tone="subtle"
+          kicker="Cabinet sizes"
+          title="Solo, Duo and Quad: 25, 50 or 100 napkins per fill"
+          action={{ href: "/blog/solo-vs-duo-vs-quad-napkin-vending-machine", label: "Which size do I need?" }}
+        >
+          <p className="max-w-3xl text-[15px] leading-relaxed text-body">
+            Every model above is the <strong>Solo</strong> cabinet: 1 dispensing motor, 25 napkins per fill. {cabinetFamilies.length} of them are also built as a{" "}
+            <strong>Duo</strong> (2 motors, 50 napkins) and a <strong>Quad</strong> (4 motors, 100 napkins), with the same payment options and a taller cabinet. Bigger
+            cabinets mean fewer refills in busy washrooms: a Quad runs about four times as long between refills as a Solo.
+          </p>
+          <CabinetPriceTable className="mt-6" />
+        </Section>
 
         <Section tone="subtle" kicker="Compare" title="Quick Comparison" action={{ href: "/compare-sanitary-napkin-vending-machines", label: "Full comparison" }}>
           <p className="table-hint">Swipe sideways to compare every model →</p>
@@ -201,8 +221,8 @@ export default function VendingMachinesPage() {
               </p>
               <h3 className="font-display text-lg font-semibold text-ink">நாப்கின் வெண்டிங் மெஷின் விலை எவ்வளவு?</h3>
               <p>
-                Lyra Enterprises சென்னையில் 8 மாடல்களைத் தயாரிக்கிறது. விலை {formatINR(Math.min(...vendingMachines.map((p) => p.price)))} முதல்{" "}
-                {formatINR(Math.max(...vendingMachines.map((p) => p.price)))} வரை (18% GST தனி). இந்தியா முழுவதும் டெலிவரி உண்டு; டெலிவரி கட்டணம் இடத்தைப் பொறுத்து தனியாகச் செலுத்த வேண்டும். ஒவ்வொரு மெஷினுக்கும் 1 ஆண்டு
+                Lyra Enterprises சென்னையில் Solo (25 நாப்கின்), Duo (50) மற்றும் Quad (100) என மூன்று அளவுகளில் {allVendingMachines.length} மாடல்களைத் தயாரிக்கிறது. விலை{" "}
+                {formatINR(Math.min(...allVendingMachines.map((p) => p.price)))} முதல் {formatINR(Math.max(...allVendingMachines.map((p) => p.price)))} வரை (18% GST தனி). இந்தியா முழுவதும் டெலிவரி உண்டு; டெலிவரி கட்டணம் இடத்தைப் பொறுத்து தனியாகச் செலுத்த வேண்டும். ஒவ்வொரு மெஷினுக்கும் 1 ஆண்டு
                 வாரண்டி உண்டு.
               </p>
               <p>

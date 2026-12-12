@@ -12,6 +12,7 @@ import {
   rupees,
   signingCharge,
   type RentalPlan,
+  rentalModelName,
 } from "@/lib/rental";
 import { sendEvent, trackLead } from "@/lib/analytics";
 import { loadRazorpay, type RazorpayResponse } from "@/lib/razorpay-client";
@@ -61,11 +62,11 @@ export default function RentalCheckout({ states }: { states: string[] }) {
   const charge = signingCharge(rent, qty);
   const upfrontText = `refundable advance of ${RENTAL_ADVANCE_MONTHS} months' rent`;
   const payNow = charge.total;
-  const summary = `${qty} × Lyra ${machine.name}, ${chosen.capacity}-napkin plan (${rupees(rent)}/month + GST)`;
+  const summary = `${qty} × Lyra ${rentalModelName(machine.name, chosen)}, ${chosen.capacity}-napkin ${chosen.cabinet} plan (${rupees(rent)}/month + GST)`;
   const selection = { plan, model, qty };
 
   const whatsapp = `https://wa.me/918122378860?text=${encodeURIComponent(
-    `Hi! I'd like to rent ${qty} Lyra ${machine.name} vending machine${qty > 1 ? "s" : ""} on the ${chosen.capacity}-napkin plan (${rupees(rent)}/month + GST).`
+    `Hi! I'd like to rent ${qty} Lyra ${rentalModelName(machine.name, chosen)} vending machine${qty > 1 ? "s" : ""} on the ${chosen.capacity}-napkin ${chosen.cabinet} plan (${rupees(rent)}/month + GST).`
   )}`;
 
   function readForm() {
@@ -333,7 +334,7 @@ export default function RentalCheckout({ states }: { states: string[] }) {
                 <span className="flex items-center gap-3">
                   <input type="radio" name="plan" value={p.id} checked={plan === p.id} onChange={() => setPlan(p.id)} className="h-4 w-4 accent-primary-600" />
                   <span>
-                    <span className="block text-sm font-semibold text-ink">{p.capacity}-napkin capacity</span>
+                    <span className="block text-sm font-semibold text-ink">{p.cabinet}: {p.capacity}-napkin capacity</span>
                     <span className="block text-xs text-muted">{p.name} plan</span>
                   </span>
                 </span>

@@ -94,7 +94,7 @@ export default function AboutPage() {
         <h2>Company at a glance</h2>
         <ul>
           <li><strong>Founded:</strong> 2018, Chennai, Tamil Nadu</li>
-          <li><strong>What we make:</strong> 8 sanitary napkin vending machine models and 3 sanitary napkin incinerator models</li>
+          <li><strong>What we make:</strong> 20 sanitary napkin vending machine models (8 designs in Solo, Duo and Quad cabinets for 25, 50 or 100 napkins) and 3 sanitary napkin incinerator models</li>
           <li><strong>Installations:</strong> 200+ machines in schools, colleges, hospitals, offices and public institutions</li>
           <li><strong>Team:</strong> around 20 people across design, manufacturing, installation and support</li>
           <li><strong>Head office:</strong> Ambattur, Chennai &middot; <strong>North India office:</strong> Hooghly, West Bengal &middot; <strong>Factory:</strong> Somangalam, Chennai</li>

@@ -1,6 +1,6 @@
 import { HANDLING_DAYS } from "@/lib/delivery";
 import { FEED_KINDS } from "@/lib/gallery";
-import { products, SITE, type Product } from "@/lib/data";
+import { allProducts, SITE, type Product } from "@/lib/data";
 
 /**
  * Google Merchant Center product feed (RSS 2.0 + g: namespace).
@@ -103,7 +103,9 @@ ${extraImages}` : ""}
       <g:price>${priceExGst}.00 INR</g:price>
       <g:brand>Lyra Enterprises</g:brand>
       <g:mpn>${esc(p.code)}</g:mpn>
-      <g:identifier_exists>no</g:identifier_exists>
+      <g:identifier_exists>no</g:identifier_exists>${p.family && p.capacity ? `
+      <g:item_group_id>${esc(p.family)}</g:item_group_id>
+      <g:size>${p.capacity} napkins</g:size>` : ""}
       <g:google_product_category>${esc(googleCategory(p))}</g:google_product_category>
       <g:product_type>${esc(productType(p))}</g:product_type>
 ${extraAttributes(p)}${
@@ -121,7 +123,7 @@ export function GET(): Response {
     <link>${SITE.url}</link>
     <description>Manufacturer product feed for Google Merchant Center. Prices exclude GST (18% on machines and incinerators; sanitary napkins are GST-exempt). Delivery is charged by location, calculated at checkout from the buyer's pincode.</description>
     <lastBuildDate>${now}</lastBuildDate>
-${products.map(item).join("\n")}
+${allProducts.map(item).join("\n")}
   </channel>
 </rss>
 `;

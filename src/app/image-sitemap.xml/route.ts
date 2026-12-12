@@ -1,4 +1,4 @@
-import { products, SITE } from "@/lib/data";
+import { allProducts, products, SITE } from "@/lib/data";
 import { RENTAL_MODELS, RENTAL_PATH } from "@/lib/rental";
 
 /**
@@ -45,7 +45,7 @@ export async function GET() {
       .join("")}
   </url>`
     ),
-    ...products.map(
+    ...allProducts.map(
       (p) => `  <url>
     <loc>${esc(`${SITE.url}/products/${p.slug}`)}</loc>
     <image:image>

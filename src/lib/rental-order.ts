@@ -17,6 +17,7 @@ import {
   signingCharge,
   type RentalPlan,
   type SigningCharge,
+  rentalModelName,
 } from "@/lib/rental";
 
 /**
@@ -53,12 +54,12 @@ export function rentalCharge(s: RentalSelection): RentalCharge {
 }
 
 export function rentalSummary(s: RentalSelection): string {
-  return `${s.qty} × Lyra ${s.model.name} on the ${s.plan.capacity}-napkin plan (${rupees(rentFor(s.plan, s.model))}/month + GST)`;
+  return `${s.qty} × Lyra ${rentalModelName(s.model.name, s.plan)} on the ${s.plan.capacity}-napkin ${s.plan.cabinet} plan (${rupees(rentFor(s.plan, s.model))}/month + GST)`;
 }
 
 /** Fits Razorpay's 256-character note limit; also read by the webhook backup email. */
 export function rentalNote(s: RentalSelection): string {
-  return `RENTAL ${s.qty}x ${s.model.name} ${s.plan.capacity}-napkin ${rupees(rentFor(s.plan, s.model))}/mo, paid ${RENTAL_ADVANCE_MONTHS}mo refundable advance`;
+  return `RENTAL ${s.qty}x ${rentalModelName(s.model.name, s.plan)} ${s.plan.capacity}-napkin ${rupees(rentFor(s.plan, s.model))}/mo, paid ${RENTAL_ADVANCE_MONTHS}mo refundable advance`;
 }
 
 function chargeTableHtml(s: RentalSelection, c: RentalCharge): string {
@@ -66,8 +67,8 @@ function chargeTableHtml(s: RentalSelection, c: RentalCharge): string {
   const r = (k: string, v: string, strong = false) =>
     `<tr><td style="padding:7px 6px;border-bottom:1px solid #e5e7eb;color:#374151;">${k}</td><td align="right" style="padding:7px 6px;border-bottom:1px solid #e5e7eb;${strong ? "font-weight:800;color:#111827;" : ""}">${v}</td></tr>`;
   return `<table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;border-collapse:collapse;">
-    ${r("Machine", `${s.qty} × Lyra ${esc(s.model.name)} (${esc(s.model.tech)})`)}
-    ${r("Plan", `${s.plan.capacity}-napkin capacity · ${rupees(rentFor(s.plan, s.model))}/month + GST per machine`)}
+    ${r("Machine", `${s.qty} × Lyra ${esc(rentalModelName(s.model.name, s.plan))} (${esc(s.model.tech)})`)}
+    ${r("Plan", `${s.plan.cabinet} cabinet, ${s.plan.capacity}-napkin capacity · ${rupees(rentFor(s.plan, s.model))}/month + GST per machine`)}
     ${r("Monthly rent", `${rupees(monthly)} + GST`)}
     ${c.lines.map((l) => r(esc(l.label), l.amount < 0 ? `−${rupees(-l.amount)}` : rupees(l.amount))).join("")}
     ${r("GST 18%", rupees(c.gst))}

@@ -82,6 +82,10 @@ export type Product = {
   weightKg?: number;
   /** Comparison-table row — vending machines only */
   compare?: CompareRow;
+  /** Napkins held per fill, for models sold in more than one cabinet size (25 / 50 / 100). */
+  capacity?: number;
+  /** Slug of the 25-napkin model this product is a capacity choice of (itself for the 25-napkin model). */
+  family?: string;
 };
 
 /** Genuine, attributed Google-review testimonials — used on the homepage and product pages. */
@@ -1060,8 +1064,179 @@ export const napkins = products.filter(
   (p) => p.category === "napkin"
 );
 
+/* ─── Cabinet sizes: Solo, Duo and Quad (pricelist Nov 2025) ──────────────────
+ * The six Push Button / Solo machines in `products` are the Solo cabinets: 1 motor, 25 napkins.
+ * Each also comes as a Duo (2 motors, 50 napkins) and a Quad (4 motors, 100 napkins) with its own
+ * price, size, weight and photo. A Duo or Quad is a full Product with its own slug, so its page,
+ * cart line, order, invoice, shipping weight, sitemap entry and Merchant feed item are all right.
+ * `products` stays the Solo list used by listings and comparison tables.
+ */
+export type CabinetName = "Solo" | "Duo" | "Quad";
+
+/** Cabinet name and motor count by napkin capacity. The one place these names are defined. */
+export const CABINETS: Record<25 | 50 | 100, { name: CabinetName; motors: number }> = {
+  25: { name: "Solo", motors: 1 },
+  50: { name: "Duo", motors: 2 },
+  100: { name: "Quad", motors: 4 },
+};
+
+/** Solo / Duo / Quad details for a product sold in more than one cabinet size. */
+export function cabinetOf(p: Pick<Product, "capacity">): { name: CabinetName; motors: number } | undefined {
+  return p.capacity ? CABINETS[p.capacity as 25 | 50 | 100] : undefined;
+}
+
+type CapacitySpec = { capacity: 50 | 100; price: number; weightKg: number; dims: string };
+
+/** Solo cabinet: what the 25-napkin product data says, so its text can be rewritten for Duo / Quad. */
+const BASE_CAPACITY = 25;
+const BASE_DIMS = /700\s*[×x]\s*160\s*[×x]\s*160(\s*mm)?/g;
+
+const D50 = "700 × 340 × 160 mm";
+const D100 = "700 × 460 × 170 mm";
+
+const CAPACITY_SPECS: Record<string, CapacitySpec[]> = {
+  "push-button-vending-machine": [
+    { capacity: 50, price: 17500, weightKg: 15, dims: D50 },
+    { capacity: 100, price: 24000, weightKg: 20, dims: D100 },
+  ],
+  "solo-coin-vending-machine": [
+    { capacity: 50, price: 18500, weightKg: 15, dims: D50 },
+    { capacity: 100, price: 26000, weightKg: 20, dims: D100 },
+  ],
+  "solo-multi-coin-vending-machine": [
+    { capacity: 50, price: 19500, weightKg: 15, dims: D50 },
+    { capacity: 100, price: 27000, weightKg: 20, dims: D100 },
+  ],
+  "solo-rfid-vending-machine": [
+    { capacity: 50, price: 24000, weightKg: 15, dims: D50 },
+    { capacity: 100, price: 32000, weightKg: 20, dims: D100 },
+  ],
+  "solo-wifi-vending-machine": [
+    // Pricelist gives the Duo WiFi cabinet as 320 mm wide (the other Duo cabinets are 340 mm).
+    { capacity: 50, price: 32500, weightKg: 15, dims: "700 × 320 × 160 mm" },
+    { capacity: 100, price: 38000, weightKg: 20, dims: D100 },
+  ],
+  "solo-ethernet-vending-machine": [
+    { capacity: 50, price: 34500, weightKg: 15, dims: D50 },
+    { capacity: 100, price: 39000, weightKg: 20, dims: D100 },
+  ],
+};
+
+/** "Solo Coin" → "Duo Coin", "Push Button" → "Duo Push Button": renames every Solo-cabinet model in a text. */
+function renameForCabinet(text: string, cab: CabinetName): string {
+  return text
+    .replace(/\bSolo(?= (?:Coin|Multi|RFID|WiFi|Ethernet)\b)/g, cab)
+    .replace(/(?<!(?:Duo|Quad) )\bPush Button\b/g, `${cab} Push Button`);
+}
+
+/** Rewrites a Solo product's copy for a Duo / Quad: model names, capacity, price, size and weight. */
+export function retextForCapacity(text: string, base: Product, v: Pick<Product, "price" | "weightKg" | "capacity"> & { dims?: string }): string {
+  const cab = cabinetOf(v);
+  if (!cab || v.capacity === BASE_CAPACITY) return text;
+  const cap = String(v.capacity);
+  let out = renameForCabinet(text, cab.name)
+    // "25 napkins", "25-pad", "25 sanitary napkins", "holds 25 pads"
+    .replace(/\b25(?=[\s-](?:sanitary\s+)?(?:napkins?|pads?)\b)/gi, cap)
+    .replace(/\b10\s?kg\b/gi, `${v.weightKg} kg`)
+    .replace(new RegExp(`₹\\s?${formatINR(base.price).slice(1).replace(",", ",?")}\\b`, "g"), formatINR(v.price));
+  if (v.dims) out = out.replace(BASE_DIMS, (_m, mm: string | undefined) => (mm ? v.dims! : v.dims!.replace(/\s*mm$/, "")));
+  return out;
+}
+
+/** Adds a "Motors" row after Capacity: 1 (Solo), 2 (Duo) or 4 (Quad). */
+function withMotors(specs: Product["specs"], capacity: 25 | 50 | 100): Product["specs"] {
+  const c = CABINETS[capacity];
+  const row = { label: "Motors", value: `${c.motors} dispensing motor${c.motors > 1 ? "s" : ""} (${c.name} cabinet)` };
+  const out = specs.filter((sp) => sp.label !== "Motors");
+  const at = out.findIndex((sp) => sp.label === "Capacity");
+  out.splice(at < 0 ? out.length : at + 1, 0, row);
+  return out;
+}
+
+function makeCapacityVariant(base: Product, s: CapacitySpec): Product {
+  const cab = CABINETS[s.capacity];
+  const v = { price: s.price, weightKg: s.weightKg, capacity: s.capacity, dims: s.dims };
+  const rt = (t: string) => retextForCapacity(t, base, v);
+  const name = renameForCabinet(base.name, cab.name); // "Duo Coin", "Quad Push Button"
+  const renamedFull = rt(base.fullName);
+  // "Duo Coin Operated Sanitary Napkin Vending Machine (50 Napkins)"; RFID's fullName has no model name, so build one.
+  const fullName = `${renamedFull.includes(name) ? renamedFull : `${name} Sanitary Napkin Vending Machine`} (${s.capacity} Napkins)`;
+  // duo-coin-vending-machine, quad-push-button-vending-machine, duo-multi-coin-vending-machine
+  const slug = `${cab.name.toLowerCase()}-${base.slug.replace(/^solo-/, "")}`;
+  return {
+    ...base,
+    slug,
+    family: base.slug,
+    capacity: s.capacity,
+    name,
+    fullName,
+    h1: base.h1 ? `${rt(base.h1)} (${s.capacity} Napkins)` : undefined,
+    // Unique code per cabinet: the feed id, order notes and invoices must tell them apart.
+    code: `${base.code}-${s.capacity}`,
+    price: s.price,
+    discountedPrice: s.price,
+    popular: false,
+    tagline: `${cab.name} cabinet: ${cab.motors} motors, ${s.capacity} napkins per fill, ${s.capacity === 100 ? "our largest" : "twice the Solo"}`,
+    description: rt(base.description).replace(/\.?$/, `. ${cab.name} cabinet: ${cab.motors} motors, ${s.capacity} napkins per fill.`),
+    longDescription: rt(base.longDescription),
+    // The Solo merchant copy argues about its own price band, so build a plain one instead.
+    merchantDescription: `${rt(base.description)} The ${name} is the ${cab.name} cabinet: ${cab.motors} dispensing motors holding ${s.capacity} sanitary napkins per fill (count varies with pad thickness), ${s.dims}, ${s.weightKg} kg. ${rt(base.longDescription)}`,
+    features: base.features.map(rt),
+    specs: withMotors(
+      base.specs.map((sp) =>
+        sp.label === "Dimensions" ? { ...sp, value: s.dims }
+          : sp.label === "Weight" ? { ...sp, value: `${s.weightKg} kg` }
+          : sp.label === "Model Code" ? { ...sp, value: `${base.code}-${s.capacity}` }
+          : { ...sp, value: rt(sp.value) },
+      ),
+      s.capacity,
+    ),
+    image: `/images/products/${slug.replace(/-vending-machine$/, "")}.png`,
+    // Posters drawn for this cabinet: studio shot, to-scale size guide, features, how it works, specs.
+    gallery: ([["3", "photo"], ["4", "size"], ["5", "callouts"], ["6", "steps"], ["7", "specs"]] as const).map(([n, kind]) => ({
+      src: `/images/products/gallery/${slug}-${n}.webp`,
+      width: 1200,
+      height: 1200,
+      kind,
+    })),
+    booklet: undefined,
+    differentiators: undefined,
+    weightKg: s.weightKg,
+    keywords: [
+      `${name.toLowerCase()} vending machine`,
+      `${cab.motors} motor sanitary napkin vending machine`,
+      `${s.capacity} napkin sanitary napkin vending machine`,
+      s.capacity === 100 ? "high capacity sanitary napkin vending machine india" : "large capacity sanitary napkin vending machine india",
+      ...base.keywords,
+    ],
+    metaTitle: `${name} Napkin Vending Machine, ${s.capacity} Napkins ${formatINR(s.price)}`,
+    metaDescription: rt(base.metaDescription),
+  };
+}
+
+for (const p of products) {
+  if (!CAPACITY_SPECS[p.slug]) continue;
+  p.capacity = BASE_CAPACITY;
+  p.family = p.slug;
+  p.specs = withMotors(p.specs, BASE_CAPACITY);
+}
+
+/** The Duo (50-napkin) and Quad (100-napkin) models. Not in `products`, so listings show one card per model. */
+export const capacityVariants: Product[] = products.flatMap((p) => (CAPACITY_SPECS[p.slug] ?? []).map((s) => makeCapacityVariant(p, s)));
+
+/** Every purchasable product page: the listed models plus their capacity variants. */
+export const allProducts: Product[] = [...products, ...capacityVariants];
+
+const bySlug = new Map(allProducts.map((p) => [p.slug, p]));
+
 export function getProductBySlug(slug: string): Product | undefined {
-  return products.find((p) => p.slug === slug);
+  return bySlug.get(slug);
+}
+
+/** The cabinet choices for a product's family (Solo / Duo / Quad), smallest first; empty if it has none. */
+export function capacityOptions(p: Product): Product[] {
+  if (!p.family) return [];
+  return allProducts.filter((x) => x.family === p.family).sort((a, b) => (a.capacity ?? 0) - (b.capacity ?? 0));
 }
 
 export type IndiaRegion =
@@ -2208,7 +2383,35 @@ export const blogPosts = [
       "napkin vending machine rental with maintenance",
     ],
   },
+  {
+    slug: "solo-vs-duo-vs-quad-napkin-vending-machine",
+    title: "Solo vs Duo vs Quad: Which Napkin Vending Machine Size Do You Need?",
+    excerpt:
+      "Lyra vending machines come in three cabinet sizes: Solo (25 napkins), Duo (50) and Quad (100). How to choose by daily use and refill effort, with prices for every model.",
+    date: "2026-12-12",
+    // Last change to the article's copy or facts (sitemap, RSS and Article schema).
+    modified: "2026-12-12",
+    readTime: "5 min read",
+    category: "Buying Guide",
+    metaTitle: "Solo vs Duo vs Quad Napkin Vending Machine: 25, 50 or 100?",
+    metaDescription:
+      "Choose a sanitary napkin vending machine size: Solo holds 25 napkins, Duo 50 and Quad 100. Refill math, prices from ₹12,000 to ₹39,000 and rental by size.",
+    keywords: [
+      "50 napkin vending machine",
+      "100 napkin vending machine",
+      "sanitary napkin vending machine capacity",
+      "large capacity sanitary pad vending machine",
+    ],
+  },
 ];
 
 /** Date an article's content last changed, for its Article schema. */
 export const postModified = (slug: string): string => blogPosts.find((p) => p.slug === slug)!.modified;
+
+/** Every vending machine in every cabinet size, each Duo / Quad straight after its Solo model. */
+export const allVendingMachines: Product[] = vendingMachines.flatMap((p) => (p.family ? capacityOptions(p) : [p]));
+
+/** Models built in Duo and Quad cabinets, with the Solo / Duo / Quad product of each (for price-by-size tables). */
+export const cabinetFamilies: { base: Product; sizes: Product[] }[] = vendingMachines
+  .filter((p) => capacityOptions(p).length > 1)
+  .map((p) => ({ base: p, sizes: capacityOptions(p) }));

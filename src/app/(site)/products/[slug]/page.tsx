@@ -16,17 +16,17 @@ import { CtaBand } from "@/components/page/Blocks";
 import ProductCard from "@/components/store/ProductCard";
 import { toCatalogItem } from "@/lib/catalog";
 import { relatedPosts } from "@/lib/related-posts";
-import { products, vendingMachines, getProductBySlug, SITE, GST_RATE, priceInclGst, formatINR } from "@/lib/data";
+import { products, allProducts, vendingMachines, getProductBySlug, capacityOptions, cabinetOf, retextForCapacity, SITE, GST_RATE, priceInclGst, formatINR, type Product } from "@/lib/data";
 import { offerPolicies } from "@/lib/offer-schema";
 import { galleryLabel } from "@/lib/gallery";
 import NapkinQuality from "@/components/NapkinQuality";
 import { NAPKIN_QUALITY_ANSWER } from "@/lib/napkin-quality";
-import { RENTAL_MODELS, RENTAL_PATH, RENTAL_PLANS, RENTAL_TERMS_TEXT, rentFor, rupees } from "@/lib/rental";
+import { RENTAL_MODELS, RENTAL_PATH, RENTAL_PLANS, RENTAL_TERMS_TEXT, rentFor, rentalModelName, rupees } from "@/lib/rental";
 import { IconArrowRight, IconCheck, IconDownload, IconHeadset, IconLock, IconPhone, IconReceipt, IconShield, IconStar, IconTruck, IconWhatsApp } from "@/components/store/icons";
 
 /* ─── Static params for all product pages ─────────────────── */
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return allProducts.map((p) => ({ slug: p.slug }));
 }
 
 /* ─── Per-product dynamic metadata ────────────────────────── */
@@ -180,6 +180,45 @@ function UpiHowItWorks() {
   );
 }
 
+/* ─── Cabinet picker: Solo / Duo / Quad ───────────────────── */
+// Each cabinet is its own page (own price, photo, specs, schema and cart line), so the
+// picker is plain links: no client JS, every choice is crawlable, and Next prefetches them.
+function CapacityPicker({ current, options }: { current: Product; options: Product[] }) {
+  const cur = cabinetOf(current);
+  return (
+    <fieldset className="mt-6">
+      <legend className="text-sm font-semibold text-ink">
+        Cabinet: <span className="font-normal text-body">{cur?.name}, {cur?.motors} motor{cur && cur.motors > 1 ? "s" : ""}, {current.capacity} napkins per fill</span>
+      </legend>
+      <div className="mt-2.5 grid grid-cols-3 gap-2.5">
+        {options.map((o) => {
+          const active = o.slug === current.slug;
+          const c = cabinetOf(o);
+          return (
+            <Link
+              key={o.slug}
+              href={`/products/${o.slug}`}
+              scroll={false}
+              replace
+              aria-current={active ? "page" : undefined}
+              aria-label={`${c?.name}: ${o.capacity} napkins, ${formatINR(o.price)} plus GST`}
+              className={`flex flex-col items-center justify-center rounded-xl border px-2 py-3 text-center transition-colors ${
+                active
+                  ? "border-primary-600 bg-primary-50 ring-1 ring-primary-600"
+                  : "border-line bg-surface hover:border-line-strong"
+              }`}
+            >
+              <span className={`font-display text-[15px] font-semibold ${active ? "text-primary-700" : "text-ink"}`}>{c?.name}</span>
+              <span className="mt-0.5 text-xs text-body tabular">{o.capacity} napkins</span>
+              <span className="mt-0.5 text-xs font-medium text-muted tabular">{formatINR(o.price)}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
 /* ─── Page component ───────────────────────────────────────── */
 export default function ProductPage({ params }: { params: { slug: string } }) {
   const product = getProductBySlug(params.slug);
@@ -199,27 +238,35 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       : "/products/sanitary-napkin-incinerators";
 
   const canonical = `${SITE.url}/products/${product.slug}`;
+  // 50/100-napkin pages share the 25-napkin model's FAQs, articles, rental plan and comparison column.
+  const familySlug = product.family ?? product.slug;
+  const base = getProductBySlug(familySlug) ?? product;
+  const capacities = capacityOptions(product);
+  const forCapacity = (t: string) => (product === base ? t : retextForCapacity(t, base, product));
   // Take the siblings that follow this product (wrapping around) rather than always the
   // first few in the catalogue, so every model gets linked from some product page and
   // later models (WiFi, Ethernet, Maxi) aren't starved of internal links.
   const siblings = products.filter((p) => p.category === product.category);
-  const at = siblings.findIndex((p) => p.slug === product.slug);
+  const at = siblings.findIndex((p) => p.slug === familySlug);
   const nextSiblings = [...siblings.slice(at + 1), ...siblings.slice(0, at)];
   const others = products.filter((p) => p.category !== product.category && p.category !== "napkin");
   const related = [...nextSiblings.slice(0, 3), ...others.slice(0, 1), ...nextSiblings.slice(3), ...others.slice(1)].slice(0, 4);
-  const rentModel = RENTAL_MODELS.find((m) => m.slug === product.slug);
+  const rentModel = RENTAL_MODELS.find((m) => m.slug === familySlug);
   const isRentable = !!rentModel;
+  // Rental plan matching this cabinet size (r25 / r50 / r100), else the entry plan.
+  const rentPlan = RENTAL_PLANS.find((p) => p.capacity === product.capacity) ?? RENTAL_PLANS[0];
+  const familyFaqs = getFaqs(familySlug).map((f) => ({ q: forCapacity(f.q), a: forCapacity(f.a) }));
   const faqs = isRentable
     ? [
         {
           q: `Can I rent the ${product.fullName}?`,
-          a: `Yes. The ${product.name} is available on Lyra's monthly rental plans: ${rupees(rentFor(RENTAL_PLANS[0], rentModel))} per month for 25-napkin capacity, ${rupees(rentFor(RENTAL_PLANS[1], rentModel))} for 50 napkins and ${rupees(rentFor(RENTAL_PLANS[2], rentModel))} for 100 napkins, plus 18% GST. ${RENTAL_TERMS_TEXT} See ${SITE.url}${RENTAL_PATH} for details.`,
+          a: `Yes. The ${product.name} is available on Lyra's monthly rental plans, plus 18% GST: ${RENTAL_PLANS.map((p) => `${rentalModelName(base.name, p)} (${p.capacity} napkins) ${rupees(rentFor(p, rentModel))} per month`).join(", ")}. ${RENTAL_TERMS_TEXT} See ${SITE.url}${RENTAL_PATH} for details.`,
         },
-        ...getFaqs(product.slug),
+        ...familyFaqs,
       ]
     : product.category === "napkin"
-      ? [{ q: `Is the ${product.fullName} certified and tested?`, a: NAPKIN_QUALITY_ANSWER }, ...getFaqs(product.slug)]
-      : getFaqs(product.slug);
+      ? [{ q: `Is the ${product.fullName} certified and tested?`, a: NAPKIN_QUALITY_ANSWER }, ...familyFaqs]
+      : familyFaqs;
   const isNapkin = product.category === "napkin";
 
   /* Pricing — pricelist MRP is ex-GST; GST 18% extra, delivery charged by location */
@@ -281,6 +328,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
       ? { weight: { "@type": "QuantitativeValue", value: product.weightKg, unitCode: "KGM" } }
       : {}),
     category: categorySchemaName,
+    // The 25 / 50 / 100-napkin cabinets are one product group that varies by size.
+    ...(capacities.length > 1 ? { size: `${product.capacity} napkins`, inProductGroupWithID: familySlug } : {}),
     url: canonical,
     keywords: product.keywords.join(", "),
     additionalProperty: product.features.map((feat) => ({
@@ -390,6 +439,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 <span className="rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted">Model {product.code}</span>
               </div>
 
+              {capacities.length > 1 && <CapacityPicker current={product} options={capacities} />}
+
               {/* Price + buy box */}
               <div className="mt-6 rounded-[22px] border border-line bg-subtle p-5 max-md:rounded-[28px] max-md:border-transparent max-md:bg-surface sm:p-6">
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -453,16 +504,18 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
               {isRentable && (
                 <Link
-                  href={`${RENTAL_PATH}?plan=r25&model=${product.slug}#enquire`}
+                  href={`${RENTAL_PATH}?plan=${rentPlan.id}&model=${familySlug}#enquire`}
                   className="theme-light group mt-3 flex items-center justify-between gap-4 rounded-[18px] bg-night px-5 py-4 text-white"
                 >
                   <span>
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-300">New · Or rent it</span>
                     <span className="mt-0.5 block font-display text-[15px] font-semibold">
-                      Rent the {product.name} from {rupees(rentFor(RENTAL_PLANS[0], rentModel!))}/month + GST
+                      {product === base
+                        ? `Rent the ${product.name} from ${rupees(rentFor(RENTAL_PLANS[0], rentModel!))}/month + GST`
+                        : `Rent the ${product.name} for ${rupees(rentFor(rentPlan, rentModel!))}/month + GST`}
                     </span>
                     <span className="block text-xs text-white/60">
-                      {RENTAL_PLANS.map((p) => `${p.capacity} napkins ${rupees(rentFor(p, rentModel!))}`).join(" · ")}
+                      {RENTAL_PLANS.map((p) => `${p.cabinet} (${p.capacity}) ${rupees(rentFor(p, rentModel!))}`).join(" · ")}
                     </span>
                     <span className="block text-xs text-white/60">All-inclusive: Lyra installs, services and monitors it; you only refill napkins</span>
                   </span>
@@ -694,8 +747,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                     <tr>
                       <th className="px-5 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Feature</th>
                       {vendingMachines.map((p) => (
-                        <th key={p.slug} className={`px-4 py-4 text-center font-display text-[13px] font-semibold ${p.slug === product.slug ? "bg-primary-50 text-primary-700" : "text-ink"}`}>
-                          {p.slug === product.slug ? (
+                        <th key={p.slug} className={`px-4 py-4 text-center font-display text-[13px] font-semibold ${p.slug === familySlug ? "bg-primary-50 text-primary-700" : "text-ink"}`}>
+                          {p.slug === familySlug ? (
                             <>
                               {p.name}
                               <span className="block text-[11px] font-bold uppercase tracking-widest text-brand">This model</span>
@@ -715,7 +768,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                         <td className="px-5 py-3.5 font-medium text-ink">{row.label}</td>
                         {vendingMachines.map((p) => {
                           const val = p.compare ? p.compare[row.key] : "—";
-                          const isActive = p.slug === product.slug;
+                          const isActive = p.slug === familySlug;
                           return (
                             <td key={p.slug} className={`px-4 py-3.5 text-center ${isActive ? "bg-primary-50/60 font-medium text-primary-800" : "text-body"}`}>
                               {val === "Yes" ? (
@@ -764,7 +817,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
           <div className="lyra-container">
             <h2 id="related-articles" className="font-display text-xl font-semibold text-ink">Related articles</h2>
             <ul className="mt-6 grid gap-4 md:grid-cols-3">
-              {relatedPosts(product.slug).map((post) => (
+              {relatedPosts(familySlug).map((post) => (
                 <li key={post.slug}>
                   <Link href={`/blog/${post.slug}`} className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand">
                     <span className="text-xs font-semibold uppercase tracking-wide text-muted">{post.category} · {post.readTime}</span>

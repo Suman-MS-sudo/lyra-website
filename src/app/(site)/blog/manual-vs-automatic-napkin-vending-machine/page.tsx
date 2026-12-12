@@ -89,7 +89,7 @@ const comparisonRows = [
 const faqs: Faq[] = [
   {
     q: "What is a push-button (free-vend) sanitary napkin vending machine?",
-    a: "It dispenses one napkin per press with no payment. The Lyra Push Button costs ₹12,000 ex-GST, holds 25 napkins, runs on 230V mains and logs every dispense offline, with a CSV usage report downloadable over the machine's own WiFi hotspot.",
+    a: "It dispenses one napkin per press with no payment. The Lyra Push Button costs ₹12,000 ex-GST and holds 25 napkins (the Duo Push Button holds 50 and the Quad 100), runs on 230V mains and logs every dispense offline, with a CSV usage report downloadable over the machine's own WiFi hotspot.",
   },
   {
     q: "Does a push-button napkin vending machine need electricity?",

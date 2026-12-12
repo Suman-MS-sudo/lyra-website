@@ -9,9 +9,10 @@ import FaqList from "@/components/page/FaqList";
 import { Callout, CtaBand } from "@/components/page/Blocks";
 import AddToCartButton from "@/components/AddToCartButton";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
-import { SITE, vendingMachines, incinerators, formatINR, priceInclGst, type Product } from "@/lib/data";
+import { SITE, vendingMachines, allVendingMachines, incinerators, formatINR, priceInclGst, type Product } from "@/lib/data";
 import { RENTAL_PATH } from "@/lib/rental";
 import { fill, getContent } from "@/i18n/content";
+import CabinetPriceTable from "@/components/page/CabinetPriceTable";
 import { localizedPath, pageAlternates, LOCALES, type TranslatedLocale } from "@/i18n/locales";
 
 const PAGE = "price" as const;
@@ -58,7 +59,7 @@ export default function LocalizedPricePage({ code }: { code: TranslatedLocale })
       },
       {
         "@type": "ItemList",
-        itemListElement: [...vendingMachines, ...incinerators].map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.fullName, url: `${SITE.url}/products/${p.slug}` })),
+        itemListElement: [...allVendingMachines, ...incinerators].map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.fullName, url: `${SITE.url}/products/${p.slug}` })),
       },
       {
         "@type": "BreadcrumbList",
@@ -137,6 +138,10 @@ export default function LocalizedPricePage({ code }: { code: TranslatedLocale })
         />
 
         <Section title={c.tableH2}>{table(vendingMachines, "vm")}</Section>
+
+        <Section id="cabinet-sizes" tone="subtle" title="Solo (25) · Duo (50) · Quad (100)">
+          <CabinetPriceTable />
+        </Section>
 
         <Section id="pad-vending-machine-price" tone="subtle" title={c.padH2}>
           <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">

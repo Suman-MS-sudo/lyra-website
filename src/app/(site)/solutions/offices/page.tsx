@@ -61,7 +61,7 @@ const faqSchema = {
       name: "Can an office rent a sanitary napkin vending machine instead of buying one?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Offices, IT parks and factories can rent a Lyra Solo WiFi, Solo Ethernet or Solo RFID (works with employee ID cards) on Lyra's all-inclusive plan. Monthly rent plus 18% GST: RFID machines ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Lyra installs, services, repairs, replaces parts, monitors the machine online and supplies the napkins; staff only refill it. See lyraenterprise.co.in/sanitary-napkin-vending-machine-on-rent.",
+        text: "Yes. Offices, IT parks and factories can rent a Lyra Solo WiFi, Solo Ethernet or Solo RFID (works with employee ID cards) on Lyra's all-inclusive plan. Monthly rent plus 18% GST: RFID machines ₹999 (Solo, 25 napkins), ₹1,499 (Duo, 50 napkins) or ₹1,999 (Quad, 100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Lyra installs, services, repairs, replaces parts, monitors the machine online and supplies the napkins; staff only refill it. See lyraenterprise.co.in/sanitary-napkin-vending-machine-on-rent.",
       },
     },
     {

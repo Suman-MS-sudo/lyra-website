@@ -102,9 +102,10 @@ function Tile({
 
 export default function CategoryRail() {
   const reduce = useReducedMotion();
-  const { catalog, bySlug } = useCatalog();
+  const { catalog, all, bySlug } = useCatalog();
   const from = (cat: string) => Math.min(...catalog.filter((p) => p.category === cat).map((p) => p.price));
-  const count = (cat: string) => catalog.filter((p) => p.category === cat).length;
+  // Counts every cabinet size (Solo 25, Duo 50, Quad 100), so "20 models" matches the shop.
+  const count = (cat: string) => all.filter((p) => p.category === cat).length;
   const img = (slug: string) => bySlug.get(slug)?.image ?? "";
 
   const reveal = (k: number) => ({

@@ -7,7 +7,7 @@ import PageHero from "@/components/page/PageHero";
 import Section from "@/components/page/Section";
 import FaqList from "@/components/page/FaqList";
 import { Callout, CtaBand, StatRow } from "@/components/page/Blocks";
-import { SITE, vendingMachines, incinerators, formatINR, priceInclGst, type Product } from "@/lib/data";
+import { SITE, vendingMachines, allVendingMachines, incinerators, capacityOptions, CABINETS, formatINR, priceInclGst, type Product } from "@/lib/data";
 import AddToCartButton from "@/components/AddToCartButton";
 import RentalPlanCards from "@/components/rental/RentalPlanCards";
 import { RENTAL_PATH } from "@/lib/rental";
@@ -19,11 +19,11 @@ const URL = `${SITE.url}/sanitary-napkin-vending-machine-price-india`;
 // Searchers type "sanitary vending machine price" / "napkin vending machine price";
 // a concrete starting price in the title is what wins the click at positions 6–10.
 const lowestVending = Math.min(...vendingMachines.map((p) => p.price));
-const highestVending = Math.max(...vendingMachines.map((p) => p.price));
+const highestVending = Math.max(...allVendingMachines.map((p) => p.price));
 const lowestIncinerator = Math.min(...incinerators.map((p) => p.price));
 const TITLE = `Sanitary Napkin Vending Machine Price in India 2026 | ${formatINR(lowestVending)}–${formatINR(highestVending)}`;
 // Listed prices are ex-GST; the table also shows each GST-inclusive total.
-const DESC = `Pad vending machine price 2026: 8 sanitary napkin vending machines from ${formatINR(lowestVending)} to ${formatINR(highestVending)} + 18% GST, delivery extra by location. Incinerators from ${formatINR(lowestIncinerator)}.`;
+const DESC = `Pad vending machine price 2026: ${allVendingMachines.length} models (Solo 25, Duo 50, Quad 100 napkins) from ${formatINR(lowestVending)} to ${formatINR(highestVending)} + 18% GST, delivery extra by location. Incinerators from ${formatINR(lowestIncinerator)}.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
 };
 
 const lowest = Math.min(...vendingMachines.map((p) => p.price));
-const highest = Math.max(...vendingMachines.map((p) => p.price));
+const highest = Math.max(...allVendingMachines.map((p) => p.price));
 const cheapest = vendingMachines.find((p) => p.price === lowest)!;
 const bySlug = (slug: string) => vendingMachines.find((p) => p.slug === slug)!;
 
@@ -82,7 +82,7 @@ const faqs = [
   },
   {
     q: "What is the monthly rent for a sanitary napkin vending machine?",
-    a: "Lyra's all-inclusive rental, available across India, is charged per machine per month plus 18% GST: RFID machines ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Installation, servicing, repairs, parts, online monitoring and napkin supply are handled by Lyra; the customer only refills napkins. A 3-year minimum agreement applies, with a refundable advance of 6 months' rent per machine (plus GST) paid at signing, whatever the quantity; rent is then paid from installation.",
+    a: "Lyra's all-inclusive rental, available across India, is charged per machine per month plus 18% GST: RFID machines ₹999 (Solo, 25 napkins), ₹1,499 (Duo, 50 napkins) or ₹1,999 (Quad, 100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Installation, servicing, repairs, parts, online monitoring and napkin supply are handled by Lyra; the customer only refills napkins. A 3-year minimum agreement applies, with a refundable advance of 6 months' rent per machine (plus GST) paid at signing, whatever the quantity; rent is then paid from installation.",
   },
   {
     q: "Are these prices inclusive of GST?",
@@ -141,12 +141,12 @@ const schema = {
       isPartOf: { "@id": `${SITE.url}/#website` },
       publisher: { "@id": `${SITE.url}/#organization` },
       datePublished: "2026-09-25",
-      dateModified: "2026-12-05",
+      dateModified: "2026-12-12",
     },
     {
       "@type": "ItemList",
       name: "Lyra Enterprises price list",
-      itemListElement: [...vendingMachines, ...incinerators].map((p, i) => ({
+      itemListElement: [...allVendingMachines, ...incinerators].map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: p.fullName,
@@ -175,6 +175,12 @@ const schema = {
 // Mobile: label/value rows inside each card. Desktop: normal table cells.
 const cell =
   "flex items-center justify-between gap-4 border-t border-line py-2 text-body before:text-xs before:font-medium before:text-muted before:content-[attr(data-label)] md:table-cell md:border-0 md:px-5 md:py-4 md:before:content-none";
+
+/** 25 / 50 / 100-napkin prices for each model sold in more than one cabinet size. */
+const CAPACITIES = [25, 50, 100] as const;
+const capacityRows = vendingMachines
+  .map((base) => ({ base, options: capacityOptions(base) }))
+  .filter((r) => r.options.length > 1);
 
 function PriceTable({ items, withSpecs }: { items: Product[]; withSpecs?: boolean }) {
   return (
@@ -234,7 +240,7 @@ export default function PricePage() {
               <div className="mb-6 rounded-[20px] border border-line bg-surface p-5 text-[16px] leading-relaxed text-ink" role="note" aria-label="Quick answer">
                 <p>
                   The cheapest sanitary napkin vending machine is the <Link href={`/products/${cheapest.slug}`} className="font-semibold text-brand hover:underline">{cheapest.name}</Link> at{" "}
-                  <strong>{formatINR(lowest)}</strong>. All 8 models cost <strong>{formatINR(lowest)} to {formatINR(highest)}</strong>.
+                  <strong>{formatINR(lowest)}</strong>. All {allVendingMachines.length} models, across Solo, Duo and Quad cabinets, cost <strong>{formatINR(lowest)} to {formatINR(highest)}</strong>.
                 </p>
                 <p className="mt-2 text-body">
                   GST is not included: add 18%, which makes {formatINR(priceInclGst(lowest))} to {formatINR(priceInclGst(highest))}. Delivery is charged extra based on location.
@@ -269,6 +275,47 @@ export default function PricePage() {
           <PriceTable items={vendingMachines} withSpecs />
         </Section>
 
+        <Section id="price-by-capacity" kicker="By capacity" title="Solo, Duo and Quad prices: 25, 50 and 100 napkins">
+          <p className="mb-6 max-w-3xl text-[16px] leading-relaxed text-body">
+            Every model below comes in three cabinet sizes. The <strong className="text-ink">Solo</strong> has 1 motor and holds 25 napkins; the{" "}
+            <strong className="text-ink">Duo</strong> has 2 motors and holds 50 (700 × 340 × 160 mm, 15 kg); the <strong className="text-ink">Quad</strong> has 4 motors and
+            holds 100 (700 × 460 × 170 mm, 20 kg). A bigger cabinet means fewer refills in busy washrooms. Prices are ex-GST; tap a price to see that model.
+          </p>
+          <p className="table-hint">Swipe sideways to see every capacity →</p>
+          <div className="table-scroll overflow-x-auto rounded-[22px] border border-line bg-surface">
+            <table className="w-full min-w-[560px] text-sm">
+              <thead className="bg-subtle">
+                <tr>
+                  <th className="px-5 py-4 text-left text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Model</th>
+                  {CAPACITIES.map((c) => (
+                    <th key={c} className="px-5 py-4 text-right text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                      {CABINETS[c].name}
+                      <span className="block font-normal normal-case tracking-normal">{c} napkins · {CABINETS[c].motors} motor{CABINETS[c].motors > 1 ? "s" : ""}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {capacityRows.map(({ base, options }) => (
+                  <tr key={base.slug}>
+                    <th scope="row" className="px-5 py-3.5 text-left font-display font-semibold text-ink">{base.name.replace(/^Solo /, "")}</th>
+                    {CAPACITIES.map((c) => {
+                      const o = options.find((x) => x.capacity === c);
+                      return (
+                        <td key={c} className="px-5 py-3.5 text-right tabular">
+                          {o ? (
+                            <Link href={`/products/${o.slug}`} aria-label={`${o.name}: ${formatINR(o.price)}`} className="font-semibold text-ink hover:text-brand hover:underline">{formatINR(o.price)}</Link>
+                          ) : "—"}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+
         <Section id="pad-vending-machine-price" tone="subtle" kicker="Pad vending machines" title="Pad vending machine price">
           <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
             <div className="space-y-4 text-[16px] leading-relaxed text-body">
@@ -277,7 +324,11 @@ export default function PricePage() {
                 <strong className="text-ink">{formatINR(lowest)} to {formatINR(highest)}</strong> before GST. The price depends mainly on how users pay
                 (button, coin, UPI, RFID card or hand wave) and whether the machine reports stock and sales online.
               </p>
-              <p>Every model holds 25 pads per fill, except the Solo Wave, which holds up to 35. All carry a 1-year warranty.</p>
+              <p>
+                The standard Solo cabinet holds 25 pads per fill (the Solo Wave holds up to 35). The Push Button, Coin, Multi, RFID, WiFi and Ethernet models also come as a{" "}
+                <a href="#price-by-capacity" className="font-semibold text-brand hover:underline">Duo (2 motors, 50 pads) or Quad (4 motors, 100 pads)</a>.
+                All carry a 1-year warranty.
+              </p>
             </div>
             <ul className="grid gap-2 sm:grid-cols-2">
               {vendingMachines.map((p) => (
@@ -371,8 +422,8 @@ export default function PricePage() {
             ))}
           </div>
           <p className="mt-8 max-w-4xl text-[15px] leading-relaxed text-body">
-            Not sure which model fits? <Link href="/compare-sanitary-napkin-vending-machines" className="font-medium text-brand hover:underline">Compare all 8 models side by side</Link>, see refills ({" "}<Link href="/products/xl-sanitary-napkin" className="font-medium text-brand hover:underline">XL 280 mm</Link>,{" "}<Link href="/products/xxl-sanitary-napkin" className="font-medium text-brand hover:underline">XXL 320 mm</Link>{" "}), or read our{" "}
-            <Link href="/blog/best-sanitary-napkin-vending-machine-india" className="font-medium text-brand hover:underline">comparison of all 8 models</Link>,{" "}
+            Not sure which model fits? <Link href="/compare-sanitary-napkin-vending-machines" className="font-medium text-brand hover:underline">Compare every model side by side</Link>, see refills ({" "}<Link href="/products/xl-sanitary-napkin" className="font-medium text-brand hover:underline">XL 280 mm</Link>,{" "}<Link href="/products/xxl-sanitary-napkin" className="font-medium text-brand hover:underline">XXL 320 mm</Link>{" "}), or read our{" "}
+            <Link href="/blog/best-sanitary-napkin-vending-machine-india" className="font-medium text-brand hover:underline">comparison of every model</Link>,{" "}
             <Link href="/blog/upi-vs-coin-vending-machine" className="font-medium text-brand hover:underline">UPI vs coin</Link>, or check{" "}
             <Link href="/government-schemes-menstrual-hygiene" className="font-medium text-brand hover:underline">government schemes and CSR funding</Link>{" "}
             that can pay for the purchase.

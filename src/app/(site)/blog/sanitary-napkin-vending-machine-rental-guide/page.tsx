@@ -63,7 +63,7 @@ const threeYearYearly = rechargeCharge(p25.prices.iot, "yearly").base * RENTAL_M
 const faqs: Faq[] = [
   {
     q: "How much does it cost to rent a sanitary napkin vending machine in India?",
-    a: `At Lyra Enterprises it depends on the machine type. An RFID machine (Solo RFID) rents for ${rupees(p25.prices.rfid)} per month for 25-napkin capacity, ${rupees(p50.prices.rfid)} for 50 napkins and ${rupees(p100.prices.rfid)} for 100 napkins; an IoT machine (Solo WiFi or Solo Ethernet) for ${rupees(p25.prices.iot)}, ${rupees(p50.prices.iot)} or ${rupees(p100.prices.iot)}. 18% GST is added (for example ${rupees(rentWithGst(p25.prices.rfid))} or ${rupees(rentWithGst(p25.prices.iot))} a month on the 25-napkin plan). The rent includes installation, servicing, repairs, parts and online monitoring.`,
+    a: `At Lyra Enterprises it depends on the machine type. An RFID machine rents for ${rupees(p25.prices.rfid)} per month as a Solo (25 napkins), ${rupees(p50.prices.rfid)} as a Duo (50 napkins) and ${rupees(p100.prices.rfid)} as a Quad (100 napkins); an IoT machine (WiFi or Ethernet) for ${rupees(p25.prices.iot)}, ${rupees(p50.prices.iot)} or ${rupees(p100.prices.iot)}. 18% GST is added (for example ${rupees(rentWithGst(p25.prices.rfid))} or ${rupees(rentWithGst(p25.prices.iot))} a month on the 25-napkin plan). The rent includes installation, servicing, repairs, parts and online monitoring.`,
   },
   {
     q: "What is included in an all-inclusive vending machine rental?",
@@ -76,7 +76,7 @@ const faqs: Faq[] = [
   {
     q: "Is it cheaper to rent or buy a sanitary napkin vending machine?",
     a: wifi
-      ? `Buying costs less over three years if you will handle maintenance yourself: a Lyra Solo WiFi is ${formatINR(wifi.price)} + GST with a 1-year warranty. Renting costs more in total (${rupees(threeYearYearly)} + GST over three years on the 25-napkin IoT plan with yearly recharges) but needs no purchase budget and includes installation, servicing, repairs, parts, monitoring and napkin supply for the whole term, plus 50 and 100-napkin capacities that are only available on rent.`
+      ? `Buying costs less over three years if you will handle maintenance yourself: a Lyra Solo WiFi is ${formatINR(wifi.price)} + GST with a 1-year warranty. Renting costs more in total (${rupees(threeYearYearly)} + GST over three years on the 25-napkin IoT plan with yearly recharges) but needs no purchase budget and includes installation, servicing, repairs, parts, monitoring and napkin supply for the whole term. Both routes offer the same Solo (25-napkin), Duo (50) and Quad (100) cabinet sizes.`
       : "Buying costs less over three years if you handle maintenance yourself; renting needs no purchase budget and includes all servicing, repairs and monitoring.",
   },
   {
@@ -229,7 +229,7 @@ export default function RentalGuidePost() {
                     are yours to arrange. Renting the 25-napkin version costs {rupees(threeYearMonthly)} + GST over {months} months paid monthly, or{" "}
                     {rupees(threeYearYearly)} + GST with yearly recharges, and covers installation, servicing, repairs, parts, monitoring and napkin supply for the
                     whole period. Buy if you have a one-time budget (for example a grant or CSR fund) and an in-house team to maintain it. Rent if you want a fixed
-                    monthly cost with nothing to manage, or need 50 or 100-napkin capacity, which is only offered on rent.
+                    monthly cost with nothing to manage. The Duo (50-napkin) and Quad (100-napkin) cabinets are available both to buy and to rent.
                   </p>
                 )}
 

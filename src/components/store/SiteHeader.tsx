@@ -9,6 +9,7 @@ import { openCart, useCart } from "@/lib/cart";
 import { inr } from "@/lib/pricing";
 import { RENTAL_PATH } from "@/lib/rental";
 import { useCatalog } from "@/components/store/StoreProvider";
+import { CABINET_NOTE, CABINET_ORDER, type Cabinet } from "@/lib/catalog-types";
 import ThemeToggle from "@/components/store/ThemeToggle";
 import SearchDialog from "@/components/store/SearchDialog";
 import {
@@ -302,15 +303,46 @@ function CartButton() {
   );
 }
 
+/** Solo / Duo / Quad switch for the vending-machine lists in the shop menus. */
+function CabinetTabs({ value, onChange }: { value: Cabinet; onChange: (c: Cabinet) => void }) {
+  return (
+    <div role="tablist" aria-label="Cabinet size" className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-subtle p-1">
+      {CABINET_ORDER.map((c) => (
+        <button
+          key={c}
+          type="button"
+          role="tab"
+          aria-selected={value === c}
+          onClick={() => onChange(c)}
+          className={`rounded-lg px-2 py-1.5 text-center text-xs font-semibold transition-colors ${value === c ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"}`}
+        >
+          {c}
+          <span className="block text-[10px] font-medium text-muted">{CABINET_NOTE[c].split(" · ")[0]}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Vending machines in one cabinet size: Solo shows every model, Duo / Quad the models built in that size. */
+function useMachines(cabinet: Cabinet) {
+  const { catalog, variants } = useCatalog();
+  return cabinet === "Solo"
+    ? catalog.filter((p) => p.category === "vending-machine")
+    : variants.filter((p) => p.category === "vending-machine" && p.cabinet === cabinet);
+}
+
 function ShopMenu() {
   const { catalog } = useCatalog();
-  const machines = catalog.filter((p) => p.category === "vending-machine");
+  const [cabinet, setCabinet] = useState<Cabinet>("Solo");
+  const machines = useMachines(cabinet);
   const incinerators = catalog.filter((p) => p.category === "incinerator");
   const napkins = catalog.filter((p) => p.category === "napkin");
   return (
     <div className="grid grid-cols-[1.35fr_1fr_17rem]">
       <div className="p-6">
         <MenuHeading href="/products/sanitary-napkin-vending-machines">Vending machines</MenuHeading>
+        <CabinetTabs value={cabinet} onChange={setCabinet} />
         <ul className="mt-3 grid grid-cols-2 gap-1">
           {machines.map((p) => (
             <MenuProduct key={p.slug} slug={p.slug} name={p.name} image={p.image} meta={inr(p.price)} />
@@ -440,10 +472,12 @@ function ResourcesMenu() {
 function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () => void; onSearch: () => void }) {
   const { catalog } = useCatalog();
   const [section, setSection] = useState<string | null>("machines");
+  const [cabinet, setCabinet] = useState<Cabinet>("Solo");
+  const machines = useMachines(cabinet);
   // Phones open it from the hamburger on the right, tablets from the left.
   const edge = typeof window !== "undefined" && window.innerWidth < 768 ? "100%" : "-100%";
   const groups = [
-    { key: "machines", label: "Vending machines", items: catalog.filter((p) => p.category === "vending-machine") },
+    { key: "machines", label: "Vending machines", items: machines },
     { key: "incinerators", label: "Incinerators", items: catalog.filter((p) => p.category === "incinerator") },
     { key: "napkins", label: "Refill napkins", items: catalog.filter((p) => p.category === "napkin") },
   ];
@@ -524,6 +558,11 @@ function MobileMenu({ open, onClose, onSearch }: { open: boolean; onClose: () =>
                         transition={{ duration: 0.22 }}
                         className="overflow-hidden"
                       >
+                        {g.key === "machines" && (
+                          <li className="pb-2">
+                            <CabinetTabs value={cabinet} onChange={setCabinet} />
+                          </li>
+                        )}
                         {g.items.map((p) => (
                           <li key={p.slug}>
                             <Link href={`/products/${p.slug}`} onClick={onClose} className="flex min-h-[48px] items-center gap-3 rounded-xl px-1 py-1.5 hover:bg-subtle">

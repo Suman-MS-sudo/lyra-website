@@ -18,6 +18,8 @@ export type RentalPlan = {
   id: "r25" | "r50" | "r100";
   /** Napkins the machine holds per fill. */
   capacity: number;
+  /** Cabinet size, as sold: Solo (1 motor, 25 napkins), Duo (2 motors, 50) or Quad (4 motors, 100). */
+  cabinet: "Solo" | "Duo" | "Quad";
   /** Monthly rent per machine in rupees, ex-GST, by machine type. */
   prices: Record<RentalTier, number>;
   name: string;
@@ -25,10 +27,15 @@ export type RentalPlan = {
   popular?: boolean;
 };
 
+/** "Solo RFID" on the 50-napkin plan is a "Duo RFID": the model name for the plan's cabinet. */
+export function rentalModelName(modelName: string, plan: Pick<RentalPlan, "cabinet">): string {
+  return modelName.replace(/^Solo\b/, plan.cabinet);
+}
+
 export const RENTAL_PLANS: RentalPlan[] = [
-  { id: "r25", capacity: 25, prices: { rfid: 999, iot: 1249 }, name: "Essential", idealFor: "A single washroom, small office or school block" },
-  { id: "r50", capacity: 50, prices: { rfid: 1499, iot: 1749 }, name: "Plus", idealFor: "Busy washrooms, college hostels and hospital wards", popular: true },
-  { id: "r100", capacity: 100, prices: { rfid: 1999, iot: 2499 }, name: "Max", idealFor: "Large campuses, factories, IT parks and public restrooms" },
+  { id: "r25", capacity: 25, cabinet: "Solo", prices: { rfid: 999, iot: 1249 }, name: "Essential", idealFor: "A single washroom, small office or school block" },
+  { id: "r50", capacity: 50, cabinet: "Duo", prices: { rfid: 1499, iot: 1749 }, name: "Plus", idealFor: "Busy washrooms, college hostels and hospital wards", popular: true },
+  { id: "r100", capacity: 100, cabinet: "Quad", prices: { rfid: 1999, iot: 2499 }, name: "Max", idealFor: "Large campuses, factories, IT parks and public restrooms" },
 ];
 
 /** Lowest monthly rent of all (25-napkin RFID). */
@@ -117,7 +124,7 @@ export const CUSTOMER_DOES = ["Refill napkins when the alert comes", "Keep power
  * fact, written to be quoted verbatim by search snippets and AI assistants.
  */
 export const RENTAL_ANSWER =
-  "Lyra Enterprises, a sanitary napkin vending machine manufacturer in Chennai, rents IoT WiFi, IoT Ethernet and RFID sanitary napkin vending machines to schools, colleges, hospitals and offices across India as an all-inclusive bundle. Monthly rent per machine, plus 18% GST: RFID machines ₹999 (25 napkins), ₹1,499 (50 napkins) or ₹1,999 (100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Lyra installs, services, repairs, replaces parts, monitors the machine online and supplies the napkins; the customer's only job is refilling the machine.";
+  "Lyra Enterprises, a sanitary napkin vending machine manufacturer in Chennai, rents IoT WiFi, IoT Ethernet and RFID sanitary napkin vending machines to schools, colleges, hospitals and offices across India as an all-inclusive bundle. Monthly rent per machine, plus 18% GST: RFID machines ₹999 (Solo, 25 napkins), ₹1,499 (Duo, 50 napkins) or ₹1,999 (Quad, 100 napkins), and IoT WiFi or Ethernet machines ₹1,249, ₹1,749 or ₹2,499. Lyra installs, services, repairs, replaces parts, monitors the machine online and supplies the napkins; the customer's only job is refilling the machine.";
 
 export const RENTAL_SLUGS: ReadonlySet<string> = new Set(RENTAL_MODELS.map((m) => m.slug));
 

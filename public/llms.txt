@@ -19,7 +19,7 @@
 - [Price list (India)](https://lyraenterprise.co.in/sanitary-napkin-vending-machine-price-india): every model's price in one table
 - [Compare vending machines](https://lyraenterprise.co.in/compare-sanitary-napkin-vending-machines): payment, connectivity and features side by side
 - [Government schemes & funding](https://lyraenterprise.co.in/government-schemes-menstrual-hygiene): MHS, Swachh Bharat, CSR and GeM routes
-- [Sanitary napkin vending machines](https://lyraenterprise.co.in/products/sanitary-napkin-vending-machines): 8 models, ₹12,000 to ₹26,500 (ex-GST; delivery across India charged by pincode at checkout)
+- [Sanitary napkin vending machines](https://lyraenterprise.co.in/products/sanitary-napkin-vending-machines): 20 models (8 designs in Solo, Duo and Quad cabinets for 25, 50 or 100 napkins), ₹12,000 to ₹39,000 (ex-GST; delivery across India charged by pincode at checkout)
 - [Sanitary napkin incinerators](https://lyraenterprise.co.in/products/sanitary-napkin-incinerators): Micro ₹13,500, Mini ₹18,000, Maxi ₹40,000 (ex-GST)
 - [Vending machine + incinerator bundle](https://lyraenterprise.co.in/products/vending-incinerator-bundle)
 - [Push-button + Micro incinerator combo offer](https://lyraenterprise.co.in/offers/push-button-micro-combo): ₹25,000
@@ -37,6 +37,17 @@
 - [Solo WiFi](https://lyraenterprise.co.in/products/solo-wifi-vending-machine): ₹24,500 — UPI QR + ₹5 coin, WiFi, display, cloud dashboard, offline queue
 - [Solo Ethernet](https://lyraenterprise.co.in/products/solo-ethernet-vending-machine): ₹26,500 — as Solo WiFi but wired LAN
 
+### Cabinet sizes: Solo, Duo and Quad
+
+The Push Button, Coin, Multi-Coin, RFID, WiFi and Ethernet models come in three cabinets: Solo (1 motor, 25 napkins, 700 × 160 × 160 mm, 10 kg), Duo (2 motors, 50 napkins, 700 × 340 × 160 mm, 15 kg; the Duo WiFi is 320 mm wide) and Quad (4 motors, 100 napkins, 700 × 460 × 170 mm, 20 kg). Prices ex-GST:
+
+- Push Button: Solo ₹12,000 · [Duo Push Button](https://lyraenterprise.co.in/products/duo-push-button-vending-machine) ₹17,500 · [Quad Push Button](https://lyraenterprise.co.in/products/quad-push-button-vending-machine) ₹24,000
+- Coin (₹5): Solo Coin ₹13,500 · [Duo Coin](https://lyraenterprise.co.in/products/duo-coin-vending-machine) ₹18,500 · [Quad Coin](https://lyraenterprise.co.in/products/quad-coin-vending-machine) ₹26,000
+- Multi-Coin (₹1/₹2/₹5): Solo Multi ₹15,500 · [Duo Multi](https://lyraenterprise.co.in/products/duo-multi-coin-vending-machine) ₹19,500 · [Quad Multi](https://lyraenterprise.co.in/products/quad-multi-coin-vending-machine) ₹27,000
+- RFID: Solo RFID ₹16,000 · [Duo RFID](https://lyraenterprise.co.in/products/duo-rfid-vending-machine) ₹24,000 · [Quad RFID](https://lyraenterprise.co.in/products/quad-rfid-vending-machine) ₹32,000
+- WiFi (UPI QR + ₹5 coin): Solo WiFi ₹24,500 · [Duo WiFi](https://lyraenterprise.co.in/products/duo-wifi-vending-machine) ₹32,500 · [Quad WiFi](https://lyraenterprise.co.in/products/quad-wifi-vending-machine) ₹38,000
+- Ethernet (UPI QR + ₹5 coin): Solo Ethernet ₹26,500 · [Duo Ethernet](https://lyraenterprise.co.in/products/duo-ethernet-vending-machine) ₹34,500 · [Quad Ethernet](https://lyraenterprise.co.in/products/quad-ethernet-vending-machine) ₹39,000
+
 ## Refill napkins (GST-exempt, sold in packs of 100)
 
 - [XL napkin, 280 mm](https://lyraenterprise.co.in/products/xl-sanitary-napkin): ₹5 per napkin — ultra-thin with wings, 80 ml absorbency, individually wrapped
@@ -48,7 +59,7 @@
 Lyra Enterprises rents sanitary napkin vending machines across India as a complete, all-inclusive bundle. Lyra supplies the machine, installs it, services it, repairs breakdowns, replaces parts, monitors it online with low-stock and fault alerts, updates its software, and supplies napkin refills. The customer's only job is refilling the napkins (and keeping power and network on). Full details: https://lyraenterprise.co.in/sanitary-napkin-vending-machine-on-rent
 
 - Machines on rent: Lyra Solo WiFi (IoT, WiFi), Lyra Solo Ethernet (IoT, wired LAN), Lyra Solo RFID (RFID card access)
-- Monthly rent per machine, plus 18% GST. RFID (Solo RFID): 25-napkin ₹999; 50-napkin ₹1,499; 100-napkin ₹1,999. IoT (Solo WiFi or Solo Ethernet): 25-napkin ₹1,249; 50-napkin ₹1,749; 100-napkin ₹2,499
+- Monthly rent per machine, plus 18% GST. RFID: Solo RFID (25 napkins) ₹999; Duo RFID (50) ₹1,499; Quad RFID (100) ₹1,999. IoT WiFi or Ethernet: Solo (25) ₹1,249; Duo (50) ₹1,749; Quad (100) ₹2,499
 - Included in the rent: installation, regular servicing, breakdown repairs, replacement of parts, over-the-air software updates, online monitoring dashboard, low-stock and fault alerts
 - Not included: napkins, which are bought from Lyra (XL 280 mm, XXL 320 mm); loss or damage from misuse, vandalism, theft, fire or water (charged, capped at the machine's list price)
 - Minimum agreement: 3 years. Early exit: 30 days' notice plus 3 months' rent + GST per machine
@@ -91,6 +102,7 @@ Lyra Enterprises rents sanitary napkin vending machines across India as a comple
 
 - [All guides](https://lyraenterprise.co.in/blog)
 - [Best sanitary napkin vending machine in India (2026)](https://lyraenterprise.co.in/blog/best-sanitary-napkin-vending-machine-india)
+- [Solo vs Duo vs Quad: which vending machine size (25, 50 or 100 napkins)?](https://lyraenterprise.co.in/blog/solo-vs-duo-vs-quad-napkin-vending-machine)
 - [Renting a sanitary napkin vending machine: cost and terms](https://lyraenterprise.co.in/blog/sanitary-napkin-vending-machine-rental-guide)
 - [IoT vending machine technology — WiFi, Ethernet & RFID](https://lyraenterprise.co.in/blog/iot-vending-machine-technology-india)
 - [Buying through GeM or a tender](https://lyraenterprise.co.in/blog/gem-tender-sanitary-napkin-vending-machine-guide)

@@ -6,6 +6,7 @@ import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useCatalog } from "@/components/store/StoreProvider";
 import ProductCard from "@/components/store/ProductCard";
 import type { ProductCategory } from "@/lib/pricing";
+import { CABINET_NOTE, CABINET_ORDER, type Cabinet } from "@/lib/catalog-types";
 import { IconArrowRight } from "@/components/store/icons";
 
 type Tab = "all" | ProductCategory;
@@ -19,10 +20,18 @@ const TABS: { key: Tab; label: string }[] = [
 
 /** Homepage product range: tabbed grid fed by the catalogue in data.ts. */
 export default function Products() {
-  const { catalog } = useCatalog();
+  const { catalog, variants, all } = useCatalog();
   const [tab, setTab] = useState<Tab>("vending-machine");
-  const shown = tab === "all" ? catalog : catalog.filter((p) => p.category === tab);
-  const count = (c: ProductCategory) => catalog.filter((p) => p.category === c).length;
+  const [cabinet, setCabinet] = useState<Cabinet>("Solo");
+  // Vending machines: one size at a time (Solo shows all 8 designs, Duo / Quad the 6 built in that size).
+  const machines = tab === "vending-machine" && cabinet !== "Solo";
+  const shown = machines
+    ? variants.filter((p) => p.category === "vending-machine" && p.cabinet === cabinet)
+    : tab === "all"
+      ? catalog
+      : catalog.filter((p) => p.category === tab);
+  // Counts include every cabinet size (Solo 25, Duo 50, Quad 100), so they match the shop.
+  const count = (c: ProductCategory) => all.filter((p) => p.category === c).length;
 
   return (
     <section id="products" className="scroll-mt-28 bg-subtle py-20 sm:py-24 lg:py-28">
@@ -36,24 +45,13 @@ export default function Products() {
             </h2>
           </div>
           <p className="max-w-lg text-[17px] leading-relaxed text-body lg:justify-self-end">
-            Lyra Enterprises engineers all 13 models in Chennai — {count("vending-machine")} vending machines, {count("incinerator")}{" "}
-            incinerators, {count("napkin")} napkin variants — and ships them across India with dedicated support. Compare every model on our{" "}
-            <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">
-              vending machine price
-            </Link>{" "}
-            list, read our guides on{" "}
-            <Link href="/blog/manual-vs-automatic-napkin-vending-machine" className="font-medium text-brand hover:underline">
-              manual vs automatic napkin vending machines
-            </Link>{" "}
-            and{" "}
-            <Link href="/blog/upi-vs-coin-vending-machine" className="font-medium text-brand hover:underline">
-              UPI vs coin vending machines
-            </Link>
-            , or buy both halves of a washroom setup in the{" "}
-            <Link href="/products/vending-incinerator-bundle" className="font-medium text-brand hover:underline">
-              vending machine and incinerator bundle
-            </Link>
-            .
+            {count("vending-machine")} vending machines in three sizes: <strong className="font-semibold text-ink">Solo</strong> (25 napkins),{" "}
+            <strong className="font-semibold text-ink">Duo</strong> (50) and <strong className="font-semibold text-ink">Quad</strong> (100). Plus {count("incinerator")}{" "}
+            incinerators and {count("napkin")} refill napkins, all made in Chennai and delivered across India. See the{" "}
+            <Link href="/sanitary-napkin-vending-machine-price-india" className="font-medium text-brand hover:underline">price list</Link>, find{" "}
+            <Link href="/blog/solo-vs-duo-vs-quad-napkin-vending-machine" className="font-medium text-brand hover:underline">which size you need</Link>, compare{" "}
+            <Link href="/blog/upi-vs-coin-vending-machine" className="font-medium text-brand hover:underline">UPI vs coin</Link>, or get the{" "}
+            <Link href="/products/vending-incinerator-bundle" className="font-medium text-brand hover:underline">vending + incinerator bundle</Link>.
           </p>
         </div>
 
@@ -91,6 +89,30 @@ export default function Products() {
             Open the full shop <IconArrowRight className="h-4 w-4" />
           </Link>
         </div>
+
+        {tab === "vending-machine" && (
+          <div className="mt-5 flex flex-wrap items-center gap-3 max-md:mt-4">
+            <span id="size-label" className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Cabinet size</span>
+            <div role="radiogroup" aria-labelledby="size-label" className="inline-grid grid-cols-3 gap-1 rounded-full border border-line bg-surface p-1">
+              {CABINET_ORDER.map((c) => {
+                const on = cabinet === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setCabinet(c)}
+                    className={`h-9 rounded-full px-4 text-sm font-semibold transition-colors max-[359px]:px-3 ${on ? "bg-brand text-white" : "text-body hover:text-ink"}`}
+                  >
+                    {c} <span className={`font-medium ${on ? "text-white/80" : "text-muted"}`}>{CABINET_NOTE[c].split(" ")[0]}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <span className="text-sm text-muted max-sm:w-full">{CABINET_NOTE[cabinet]} per fill</span>
+          </div>
+        )}
 
         <div id="range-grid" role="tabpanel" aria-label="Products">
         <motion.ul layout className="m-rail mt-8 grid grid-cols-2 gap-3 max-md:mt-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">

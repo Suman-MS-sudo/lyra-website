@@ -10,7 +10,8 @@ import { CtaBand } from "@/components/page/Blocks";
 import AddToCartButton from "@/components/AddToCartButton";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { IconCheck } from "@/components/store/icons";
-import { SITE, vendingMachines, formatINR } from "@/lib/data";
+import { SITE, vendingMachines, allVendingMachines, formatINR } from "@/lib/data";
+import CabinetPriceTable from "@/components/page/CabinetPriceTable";
 import { fill, getContent } from "@/i18n/content";
 import { localizedPath, pageAlternates, LOCALES, type TranslatedLocale } from "@/i18n/locales";
 
@@ -52,8 +53,8 @@ export default function LocalizedCategoryPage({ code }: { code: TranslatedLocale
       },
       {
         "@type": "ItemList",
-        numberOfItems: vendingMachines.length,
-        itemListElement: vendingMachines.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.fullName, url: `${SITE.url}/products/${p.slug}` })),
+        numberOfItems: allVendingMachines.length,
+        itemListElement: allVendingMachines.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.fullName, url: `${SITE.url}/products/${p.slug}` })),
       },
       {
         "@type": "BreadcrumbList",
@@ -127,6 +128,8 @@ export default function LocalizedCategoryPage({ code }: { code: TranslatedLocale
               </li>
             ))}
           </ul>
+          <h3 id="cabinet-sizes" className="mt-12 font-display text-xl font-semibold text-ink">Solo (25) · Duo (50) · Quad (100)</h3>
+          <CabinetPriceTable className="mt-4" />
         </Section>
 
         <Section tone="subtle" title={c.compareH2}>

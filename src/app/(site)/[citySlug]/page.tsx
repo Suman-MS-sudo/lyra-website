@@ -77,7 +77,7 @@ function getStateFaqs(city: StateLocation) {
     },
     {
       q: `What is the price of a sanitary napkin vending machine in ${city.state}?`,
-      a: `Pricing is the same nationwide: from ₹12,000 (+18% GST) for the Push Button model up to ₹26,500 for the Solo Ethernet IoT machine. Incinerators range ₹13,500–₹40,000. Delivery to ${city.state} is free.`,
+      a: `Pricing is the same nationwide: from ₹12,000 (+18% GST) for the Push Button (Solo, 25 napkins) up to ₹39,000 for the Quad Ethernet IoT machine (100 napkins). Incinerators range ₹13,500–₹40,000. Delivery to ${city.state} is charged by location at checkout.`,
     },
     {
       q: `Do you provide on-site installation and service in ${city.state}?`,

@@ -34,7 +34,7 @@ export default function RentalCallout({
           <ul className="grid grid-cols-3 gap-2">
             {RENTAL_PLANS.map((p) => (
               <li key={p.id} className={`rounded-2xl border px-3 py-3 text-center ${p.popular ? "border-primary-400/60 bg-primary-500/15" : "border-white/10 bg-white/[0.04]"}`}>
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">{p.capacity} napkins</span>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">{p.cabinet} · {p.capacity}</span>
                 <span className="mt-1 block font-display text-lg font-semibold text-white tabular">{rupees(p.prices.rfid)}</span>
                 <span className="block text-[11px] text-white/50">RFID /mo</span>
                 <span className="mt-1.5 block border-t border-white/10 pt-1.5 font-display text-sm font-semibold text-white/85 tabular">{rupees(p.prices.iot)}</span>

@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useCatalog } from "@/components/store/StoreProvider";
 import ProductCard from "@/components/store/ProductCard";
 import type { CatalogItem } from "@/lib/catalog-types";
-import { CATEGORY_LABEL } from "@/lib/catalog-types";
+import { CABINET_NOTE, CABINET_ORDER, CATEGORY_LABEL, type Cabinet } from "@/lib/catalog-types";
 import { inr, type ProductCategory } from "@/lib/pricing";
 import { IconX } from "@/components/store/icons";
 
@@ -38,8 +38,10 @@ const GROUPS: { key: ProductCategory; id: string; title: string; href?: string }
 const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
 
 export default function ShopGrid() {
-  const { catalog } = useCatalog();
+  // Every cabinet size gets its own card: Solo (25), Duo (50) and Quad (100 napkins).
+  const { all: catalog } = useCatalog();
   const [cats, setCats] = useState<ProductCategory[]>([]);
+  const [cabs, setCabs] = useState<Cabinet[]>([]);
   const [pays, setPays] = useState<Pay[]>([]);
   const [bands, setBands] = useState<Band[]>([]);
   const [sort, setSort] = useState<Sort>("featured");
@@ -52,24 +54,28 @@ export default function ShopGrid() {
     const cat = q.get("cat") as ProductCategory | null;
     if (pay && PAY.some((p) => p.key === pay)) setPays([pay]);
     if (cat && cat in CATEGORY_LABEL) setCats([cat]);
+    const cab = CABINET_ORDER.find((c) => c.toLowerCase() === q.get("cab")?.toLowerCase());
+    if (cab) setCabs([cab]);
   }, []);
 
   const filtered = useMemo(() => {
     let list = catalog.filter(
       (p) =>
         (!cats.length || cats.includes(p.category)) &&
+        (!cabs.length || (p.category === "vending-machine" && cabs.includes(p.cabinet ?? "Solo"))) &&
         (!pays.length || pays.some((k) => PAY.find((x) => x.key === k)!.test(p))) &&
         (!bands.length || (p.category !== "napkin" && bands.some((k) => BANDS.find((x) => x.key === k)!.test(p.price)))),
     );
     if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
     if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
     return list;
-  }, [catalog, cats, pays, bands, sort]);
+  }, [catalog, cats, cabs, pays, bands, sort]);
 
-  const active = cats.length + pays.length + bands.length;
+  const active = cats.length + cabs.length + pays.length + bands.length;
   const grouped = active === 0 && sort === "featured";
   const clear = () => {
     setCats([]);
+    setCabs([]);
     setPays([]);
     setBands([]);
   };
@@ -81,6 +87,17 @@ export default function ShopGrid() {
       <FilterGroup title="Category">
         {(Object.keys(CATEGORY_LABEL) as ProductCategory[]).map((c) => (
           <Check key={c} checked={cats.includes(c)} onChange={() => setCats(toggle(cats, c))} label={CATEGORY_LABEL[c]} count={count((p) => p.category === c)} />
+        ))}
+      </FilterGroup>
+      <FilterGroup title="Cabinet size">
+        {CABINET_ORDER.map((c) => (
+          <Check
+            key={c}
+            checked={cabs.includes(c)}
+            onChange={() => setCabs(toggle(cabs, c))}
+            label={`${c} · ${CABINET_NOTE[c].split(" · ")[0]}`}
+            count={count((p) => p.category === "vending-machine" && (p.cabinet ?? "Solo") === c)}
+          />
         ))}
       </FilterGroup>
       <FilterGroup title="Payment & access">
@@ -151,6 +168,9 @@ export default function ShopGrid() {
             {cats.map((c) => (
               <Chip key={c} label={CATEGORY_LABEL[c]} onRemove={() => setCats(toggle(cats, c))} />
             ))}
+            {cabs.map((c) => (
+              <Chip key={c} label={`${c} cabinet`} onRemove={() => setCabs(toggle(cabs, c))} />
+            ))}
             {pays.map((k) => (
               <Chip key={k} label={PAY.find((p) => p.key === k)!.label} onRemove={() => setPays(toggle(pays, k))} />
             ))}
@@ -184,13 +204,38 @@ export default function ShopGrid() {
                       </Link>
                     )}
                   </div>
-                  <ul className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
-                    {list.map((p, k) => (
-                      <li key={p.slug}>
-                        <ProductCard product={p} index={k} priority={g.key === "vending-machine" && k === 0} />
-                      </li>
-                    ))}
-                  </ul>
+                  {g.key === "vending-machine" ? (
+                    <div className="space-y-10">
+                      {CABINET_ORDER.map((c) => {
+                        const sized = list.filter((p) => (p.cabinet ?? "Solo") === c);
+                        return (
+                          <div key={c} id={`${c.toLowerCase()}-cabinet`} className="scroll-mt-40">
+                            <h3 className="mb-4 flex flex-wrap items-baseline gap-x-3 font-display text-lg font-semibold text-ink">
+                              {c} cabinet
+                              <span className="text-sm font-medium text-muted">
+                                {CABINET_NOTE[c]} · {sized.length} models from {inr(Math.min(...sized.map((p) => p.price)))}
+                              </span>
+                            </h3>
+                            <ul className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
+                              {sized.map((p, k) => (
+                                <li key={p.slug}>
+                                  <ProductCard product={p} index={k} priority={c === "Solo" && k === 0} />
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <ul className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
+                      {list.map((p, k) => (
+                        <li key={p.slug}>
+                          <ProductCard product={p} index={k} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </section>
               );
             })}
