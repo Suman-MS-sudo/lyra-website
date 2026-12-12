@@ -43,8 +43,8 @@ import {
 import { IconArrowRight, IconBarChart, IconCard, IconCheck, IconDownload, IconLock, IconReceipt, IconWifi } from "@/components/store/icons";
 
 const URL = `${SITE.url}${RENTAL_PATH}`;
-const TITLE = `Sanitary Napkin Vending Machine on Rent: All-Inclusive from ₹${RENTAL_FROM}/mo`;
-const DESC = `All-inclusive napkin vending machine rental: RFID from ${rupees(RENTAL_FROM)}, IoT WiFi/Ethernet from ${rupees(RENTAL_IOT_FROM)} a month + GST. Lyra installs, services and monitors it; you only refill.`;
+const TITLE = `Napkin Vending Machine on Rent: All-Inclusive from ₹${RENTAL_FROM}/mo`;
+const DESC = `All-inclusive napkin vending machine rental: RFID from ${rupees(RENTAL_FROM)}, IoT from ${rupees(RENTAL_IOT_FROM)} a month + GST. Lyra installs, services and monitors it; you only refill.`;
 const PUBLISHED = "2026-10-26";
 const UPDATED = "2026-11-26";
 

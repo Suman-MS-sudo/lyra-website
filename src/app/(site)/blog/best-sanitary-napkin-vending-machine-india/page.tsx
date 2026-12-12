@@ -8,7 +8,7 @@ import BlogFaq, { type Faq } from "@/components/BlogFaq";
 import { SITE, postModified } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "Best Sanitary Napkin Vending Machine in India (2026): 8 Models" },
+  title: { absolute: "Best Sanitary Napkin Vending Machine in India (2026)" },
   description:
     "Compare all 8 Lyra napkin vending machines: Push Button, Coin, Multi-Coin, RFID, QR, Wave, WiFi, Ethernet. Prices, features and best fit for your site.",
   keywords: [

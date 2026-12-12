@@ -11,9 +11,10 @@ import { CtaBand } from "@/components/page/Blocks";
 import AddBundleButton from "@/components/store/AddBundleButton";
 import { IconCheck } from "@/components/store/icons";
 import { SITE, getProductBySlug, formatINR } from "@/lib/data";
+import { offerPolicies, priceValidUntil } from "@/lib/offer-schema";
 
 export const metadata: Metadata = {
-  title: { absolute: "Vending Machine + Incinerator Bundle — Schools & Hostels | Lyra" },
+  title: { absolute: "Vending Machine + Incinerator Bundle for Schools | Lyra" },
   description:
     "Buy a napkin vending machine and incinerator combo from Lyra Enterprises. Bundled pricing, full SWM Rules 2016 compliance in one order. Pan-India delivery.",
   keywords: [
@@ -45,6 +46,41 @@ export const metadata: Metadata = {
   },
 };
 
+const bundles = [
+  {
+    title: "School Bundle",
+    tag: "Most Popular",
+    badge: "bg-primary-100 text-primary-700",
+    vending: { name: "Push Button", price: 12000, slug: "push-button-vending-machine" },
+    incinerator: { name: "Lyra Micro", price: 13500, slug: "lyra-micro-incinerator" },
+    bestFor: "Government schools, private schools, hostels",
+    highlights: ["Push-button vending — no coins needed", "Micro incinerator handles 1–5 napkins/cycle", "CPCB & SWM Rules 2016 compliant", "Wall-mount both units side by side"],
+  },
+  {
+    title: "College & Hospital Bundle",
+    tag: "Best Value",
+    badge: "bg-amber-100 text-amber-700",
+    vending: { name: "Solo Coin", price: 13500, slug: "solo-coin-vending-machine" },
+    incinerator: { name: "Lyra Mini", price: 18000, slug: "lyra-mini-incinerator" },
+    bestFor: "Colleges, community hospitals, NGOs, offices",
+    highlights: ["Coin-operated — self-funding over time", "Mini incinerator handles 5–15 napkins/cycle", "SWM Rules 2016 compliant", "Ideal for 50–200 women daily"],
+  },
+  {
+    title: "Enterprise Bundle",
+    tag: "Full Compliance",
+    badge: "bg-blue-100 text-blue-700",
+    vending: { name: "Solo WiFi (UPI)", price: 24500, slug: "solo-wifi-vending-machine" },
+    incinerator: { name: "Lyra Maxi", price: 40000, slug: "lyra-maxi-incinerator" },
+    bestFor: "Large hospitals, IT campuses, industrial facilities",
+    highlights: ["UPI cashless vending with remote monitoring", "Maxi incinerator: 25–50 napkins/cycle", "Biomedical Waste Rules 2016 compliant", "Remote temperature logging for audit trails"],
+  },
+];
+
+/** Price of a bundle as shown on its card and charged by "Add bundle": the two products bought together, ex-GST. */
+const bundlePrice = (b: (typeof bundles)[number]) =>
+  (getProductBySlug(b.vending.slug)?.price ?? 0) + (getProductBySlug(b.incinerator.slug)?.price ?? 0);
+const bundlePrices = bundles.map(bundlePrice);
+
 const schemaLD = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -53,10 +89,21 @@ const schemaLD = {
     "Complete menstrual hygiene solution — Lyra vending machine paired with incinerator for full SWM Rules 2016 and CPCB compliance. Ideal for schools, hostels, hospitals and offices.",
   image: [`${SITE.url}/images/products/push-button-vm.png`, `${SITE.url}/images/products/lyra-micro.png`],
   brand: { "@type": "Brand", name: "Lyra Enterprises" },
+  sku: "Lyra/BUNDLE/VM-INC",
+  mpn: "Lyra/BUNDLE/VM-INC",
+  // One offer per bundle card; the range matches the "individually ₹X + GST" price shown on each card.
   offers: {
-    "@type": "Offer",
+    "@type": "AggregateOffer",
+    url: `${SITE.url}/products/vending-incinerator-bundle`,
+    priceCurrency: "INR",
+    lowPrice: Math.min(...bundlePrices),
+    highPrice: Math.max(...bundlePrices),
+    offerCount: bundles.length,
+    priceValidUntil,
     availability: "https://schema.org/InStock",
-    seller: { "@type": "Organization", name: "Lyra Enterprises" },
+    itemCondition: "https://schema.org/NewCondition",
+    seller: { "@type": "Organization", name: "Lyra Enterprises", url: SITE.url },
+    ...offerPolicies,
   },
   url: `${SITE.url}/products/vending-incinerator-bundle`,
 };
@@ -110,41 +157,6 @@ const faqSchema = {
   ],
 };
 
-const bundles = [
-  {
-    title: "School Bundle",
-    tag: "Most Popular",
-    badge: "bg-primary-100 text-primary-700",
-    vending: { name: "Push Button", price: 12000, slug: "push-button-vending-machine" },
-    incinerator: { name: "Lyra Micro", price: 13500, slug: "lyra-micro-incinerator" },
-    total: 24000,
-    savings: 1500,
-    bestFor: "Government schools, private schools, hostels",
-    highlights: ["Push-button vending — no coins needed", "Micro incinerator handles 1–5 napkins/cycle", "CPCB & SWM Rules 2016 compliant", "Wall-mount both units side by side"],
-  },
-  {
-    title: "College & Hospital Bundle",
-    tag: "Best Value",
-    badge: "bg-amber-100 text-amber-700",
-    vending: { name: "Solo Coin", price: 13500, slug: "solo-coin-vending-machine" },
-    incinerator: { name: "Lyra Mini", price: 18000, slug: "lyra-mini-incinerator" },
-    total: 29000,
-    savings: 2500,
-    bestFor: "Colleges, community hospitals, NGOs, offices",
-    highlights: ["Coin-operated — self-funding over time", "Mini incinerator handles 5–15 napkins/cycle", "SWM Rules 2016 compliant", "Ideal for 50–200 women daily"],
-  },
-  {
-    title: "Enterprise Bundle",
-    tag: "Full Compliance",
-    badge: "bg-blue-100 text-blue-700",
-    vending: { name: "Solo WiFi (UPI)", price: 24500, slug: "solo-wifi-vending-machine" },
-    incinerator: { name: "Lyra Maxi", price: 40000, slug: "lyra-maxi-incinerator" },
-    total: 59000,
-    savings: 5500,
-    bestFor: "Large hospitals, IT campuses, industrial facilities",
-    highlights: ["UPI cashless vending with remote monitoring", "Maxi incinerator: 25–50 napkins/cycle", "Biomedical Waste Rules 2016 compliant", "Remote temperature logging for audit trails"],
-  },
-];
 
 export default function BundlePage() {
   return (
@@ -197,7 +209,7 @@ export default function BundlePage() {
             {bundles.map((b, k) => {
               const vm = getProductBySlug(b.vending.slug);
               const inc = getProductBySlug(b.incinerator.slug);
-              const separate = (vm?.price ?? 0) + (inc?.price ?? 0);
+              const separate = bundlePrice(b);
               return (
                 <article
                   key={b.title}

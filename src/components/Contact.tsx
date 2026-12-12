@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion } from "motion/react";
 import Image from "next/image";
@@ -72,8 +72,8 @@ const contactInfo = [
   {
     label: "Follow Us",
     value: "Social Media",
-    href: "https://www.instagram.com/lyraenterprises_/",
-    sub: "Instagram • Facebook • LinkedIn",
+    href: "https://www.youtube.com/@LyraEnterprises1",
+    sub: "YouTube • Instagram • Facebook • LinkedIn",
     image: "/images/stock/contact-social.jpg",
     isExternal: true,
   },

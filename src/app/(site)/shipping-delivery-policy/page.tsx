@@ -7,7 +7,7 @@ import { SITE } from "@/lib/data";
 const PAGE_URL = `${SITE.url}/shipping-delivery-policy`;
 const PAGE_TITLE = "Shipping and Delivery Policy | Lyra Enterprises";
 const PAGE_DESCRIPTION =
-  "Lyra Enterprises shipping policy: delivery across India, charged by courier rate for your pincode and shown at checkout; dispatch within 1 to 2 business days and 3 to 7 business days in transit.";
+  "Lyra Enterprises ships across India. Delivery is charged at the courier rate for your pincode, shown at checkout; dispatch in 1–2 days, 3–7 days in transit.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

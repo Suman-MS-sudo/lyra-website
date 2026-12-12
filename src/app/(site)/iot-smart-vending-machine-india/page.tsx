@@ -23,8 +23,8 @@ const MODELS = [wifi, ethernet, rfid, qr];
 const lowest = Math.min(...MODELS.map((p) => p.price));
 const highest = Math.max(...MODELS.map((p) => p.price));
 
-const TITLE = "IoT Vending Machine India: Smart Sanitary Pad Vending Machines";
-const DESC = `Smart sanitary pad vending machines with IoT: WiFi, Ethernet, RFID and UPI models from ${formatINR(lowest)} + GST. Cashless payments, remote stock monitoring and wired or wireless connectivity.`;
+const TITLE = "IoT Sanitary Pad Vending Machines India: WiFi, UPI, RFID";
+const DESC = `Smart IoT sanitary pad vending machines: WiFi, Ethernet, RFID and UPI models from ${formatINR(lowest)} + GST, with cashless payment and remote stock monitoring.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

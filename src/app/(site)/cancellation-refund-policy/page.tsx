@@ -4,7 +4,7 @@ import ObfuscatedEmail from "@/components/ObfuscatedEmail";
 import { SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "Cancellation, Return, Refund & Warranty Policy | Lyra Enterprises" },
+  title: { absolute: "Cancellation, Refund & Warranty Policy | Lyra Enterprises" },
   description:
     "Cancellation, return, refund and 1-year warranty policy for Lyra vending machine and incinerator orders: refund timelines and defect replacement.",
   alternates: { canonical: `${SITE.url}/cancellation-refund-policy` },

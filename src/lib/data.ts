@@ -12,17 +12,29 @@ export const SITE = {
   googleReviews: {
     rating: 5.0,
     count: 18,
-    url: "https://www.google.com/maps?q=13.122041492078642,80.14473080170454",
+    // Google Business Profile, where the reviews are.
+    url: "https://maps.app.goo.gl/C3LJ7F53BoemwBLS8",
   },
   whatsapp: "https://wa.me/918122378860?text=Hi%21%20I%27m%20interested%20in%20Lyra%20Enterprise%27s%20vending%20machines%20%2F%20incinerators.%20Please%20share%20details.",
   social: {
     instagram: "https://www.instagram.com/lyraenterprises_/",
     facebook: "https://www.facebook.com/profile.php?id=61578649496806",
-    linkedin: "https://www.linkedin.com/company/lyra-enterprises/",
+    linkedin: "https://www.linkedin.com/in/lyra-enterprises-159155371/",
+    youtube: "https://www.youtube.com/@LyraEnterprises1",
     indiamart: "https://www.indiamart.com/lyraenterprises-chennai/",
-    justdial: "https://www.justdial.com/Chennai/Lyra-Enterprises-Municipal-School-Ambattur/044PXX44-XX44-260521175245-A8M4_BZDET"
+    justdial: "https://www.justdial.com/DT-20PCAHSTVUB"
   }
 };
+
+/** Every official profile, in display order: footer, contact page, chatbot, llms.txt. Add new handles to SITE.social and here. */
+export const SOCIAL_PROFILES: { key: keyof typeof SITE.social; label: string; handle: string }[] = [
+  { key: "youtube", label: "YouTube", handle: "@LyraEnterprises1" },
+  { key: "instagram", label: "Instagram", handle: "@lyraenterprises_" },
+  { key: "facebook", label: "Facebook", handle: "Lyra Enterprises" },
+  { key: "linkedin", label: "LinkedIn", handle: "Lyra Enterprises" },
+  { key: "indiamart", label: "IndiaMART", handle: "lyraenterprises-chennai" },
+  { key: "justdial", label: "Justdial", handle: "Lyra Enterprises, Ambattur" },
+];
 
 import { GST_RATE } from "./pricing";
 import type { GalleryKind } from "./gallery";
@@ -489,7 +501,7 @@ export const products: Product[] = [
     metaTitle: "UPI Vending Machine India for Sanitary Pads ₹19,500 | Lyra",
     h1: "UPI Vending Machine India: Solo QR Sanitary Napkin Vending Machine",
     metaDescription:
-      "UPI vending machine for sanitary napkins, ₹19,500 + GST. Lyra Solo QR accepts GPay, PhonePe and all UPI apps over WiFi, no SIM, 25-pad capacity. Chennai manufacturer.",
+      "UPI vending machine for sanitary napkins, ₹19,500 + GST. Lyra Solo QR takes GPay, PhonePe and any UPI app over WiFi, no SIM, holds 25 pads.",
   },
   {
     slug: "solo-wave-vending-machine",
@@ -992,7 +1004,7 @@ export const products: Product[] = [
     ],
     metaTitle: "Bulk Sanitary Pads for Vending Machines 280mm | Lyra",
     metaDescription:
-      "Bulk Lyra XL sanitary napkins (280 mm) for vending machines: ultra-thin with wings, 80 ml absorbency, individually wrapped. Made by a WHO-GMP certified manufacturer.",
+      "Bulk Lyra XL sanitary napkins (280 mm) for vending machines: ultra-thin with wings, 80 ml absorbency, individually wrapped, from a WHO-GMP maker.",
   },
   {
     slug: "xxl-sanitary-napkin",
@@ -1279,14 +1291,17 @@ function stateMeta(state: string, c: string[]): Pick<StateLocation, "metaTitle" 
     withCity && `Sanitary Napkin Vending Machine ${city}, ${state} | Lyra`,
     withCity && `Napkin Vending Machine in ${city}, ${state} | Lyra`,
     `Napkin Vending Machine in ${state} | Lyra Enterprises`,
-  ].find((t): t is string => !!t && t.length <= 60) ?? `Napkin Vending Machine — ${state} | Lyra`;
+    `Napkin Vending Machine — ${state} | Lyra`,
+    `Pad Vending Machine, ${state}`,
+  ].find((t): t is string => !!t && t.length <= 60) ?? `Pad Vending Machine, ${state}`;
   const withCall = `Sanitary napkin vending machines & incinerators in ${state}. Chennai manufacturer; installs in ${c[0]}, ${c[1]}, ${c[2]}. From ₹12,000. Call +91-8122378860.`;
   return {
     metaTitle,
-    metaDescription:
-      withCall.length <= 160
-        ? withCall
-        : `Sanitary napkin vending machines & incinerators in ${state}. Chennai manufacturer; installs in ${c[0]}, ${c[1]}, ${c[2]}. Prices from ₹12,000.`,
+    metaDescription: [
+      withCall,
+      `Sanitary napkin vending machines & incinerators in ${state}. Chennai manufacturer; installs in ${c[0]}, ${c[1]}, ${c[2]}. Prices from ₹12,000.`,
+      `Sanitary napkin vending machines & incinerators in ${state}. Chennai manufacturer; installs in ${c[0]} and ${c[1]}. From ₹12,000.`,
+    ].find((d) => d.length <= 160) ?? `Sanitary napkin vending machines & incinerators in ${state}. Made in Chennai. From ₹12,000.`,
   };
 }
 
@@ -2376,7 +2391,7 @@ export const blogPosts = [
     category: "Rental",
     metaTitle: "Sanitary Napkin Vending Machine on Rent: 2026 Guide & Cost",
     metaDescription:
-      "Renting a sanitary napkin vending machine in India: monthly rent from ₹999 (RFID) or ₹1,249 (IoT) + GST, what an all-inclusive rental covers, signing costs, rent vs buy and contract terms.",
+      "Renting a sanitary napkin vending machine in India: rent from ₹999 (RFID) or ₹1,249 (IoT) a month + GST, what is included, signing costs, rent vs buy and terms.",
     keywords: [
       "sanitary napkin vending machine on rent",
       "sanitary napkin vending machine rental cost india",

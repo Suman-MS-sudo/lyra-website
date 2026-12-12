@@ -10,7 +10,7 @@ import { Callout, CtaBand } from "@/components/page/Blocks";
 import AddToCartButton from "@/components/AddToCartButton";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { SITE, vendingMachines, allVendingMachines, incinerators, formatINR, priceInclGst, type Product } from "@/lib/data";
-import { RENTAL_PATH } from "@/lib/rental";
+import { RENTAL_PATH, RENTAL_PLANS } from "@/lib/rental";
 import { fill, getContent } from "@/i18n/content";
 import CabinetPriceTable from "@/components/page/CabinetPriceTable";
 import { localizedPath, pageAlternates, LOCALES, type TranslatedLocale } from "@/i18n/locales";
@@ -139,11 +139,15 @@ export default function LocalizedPricePage({ code }: { code: TranslatedLocale })
 
         <Section title={c.tableH2}>{table(vendingMachines, "vm")}</Section>
 
-        <Section id="cabinet-sizes" tone="subtle" title="Solo (25) · Duo (50) · Quad (100)">
-          <CabinetPriceTable />
+        <Section id="cabinet-sizes" tone="subtle" title={t.cabinet.h2}>
+          <div className="max-w-3xl space-y-3 text-[16px] leading-relaxed text-body">
+            <p>{fill(t.cabinet.intro)}</p>
+            <p>{fill(t.cabinet.choose)}</p>
+          </div>
+          <CabinetPriceTable className="mt-6" labels={t.cabinet.table} />
         </Section>
 
-        <Section id="pad-vending-machine-price" tone="subtle" title={c.padH2}>
+        <Section id="pad-vending-machine-price" title={c.padH2}>
           <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
             <div className="space-y-4 text-[16px] leading-relaxed text-body">
               <p>{fill(c.padP1)}</p>
@@ -162,7 +166,7 @@ export default function LocalizedPricePage({ code }: { code: TranslatedLocale })
           </div>
         </Section>
 
-        <Section id="price-by-type" title={c.typesH2}>
+        <Section id="price-by-type" tone="subtle" title={c.typesH2}>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {c.types.map((ty) => {
               const items = ty.slugs.map(bySlug);
@@ -188,21 +192,35 @@ export default function LocalizedPricePage({ code }: { code: TranslatedLocale })
           </div>
         </Section>
 
-        <Section id="rental" tone="subtle" title={c.rentalH2}>
+        <Section id="rental" title={c.rentalH2}>
           <p className="max-w-3xl text-[16px] leading-relaxed text-body">{fill(c.rentalP)}</p>
+          <ul className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-3">
+            {RENTAL_PLANS.map((plan) => (
+              <li key={plan.id} className="rounded-[20px] border border-line bg-surface p-5">
+                <h3 className="font-display text-base font-semibold text-ink">
+                  {plan.cabinet} · {t.cabinet.table.napkins.replace("{n}", String(plan.capacity))}
+                </h3>
+                <p className="mt-2 text-sm text-body">
+                  RFID <strong className="font-semibold text-ink tabular">{formatINR(plan.prices.rfid)}</strong> · IoT{" "}
+                  <strong className="font-semibold text-ink tabular">{formatINR(plan.prices.iot)}</strong>
+                </p>
+                <p className="mt-1 text-xs text-muted">{t.cabinet.perMonth}</p>
+              </li>
+            ))}
+          </ul>
           <Link href={RENTAL_PATH} className="mt-4 inline-block text-sm font-semibold text-brand hover:underline">
             {c.rentalLink} {t.ui.inEnglish} →
           </Link>
         </Section>
 
-        <Section title={c.incH2}>
+        <Section tone="subtle" title={c.incH2}>
           {table(incinerators, "inc")}
           <div className="mt-8">
             <Callout title={c.comboTitle} body={fill(c.comboBody)} href="/offers/push-button-micro-combo" label={`${c.comboLink} →`} />
           </div>
         </Section>
 
-        <Section tone="subtle" title={c.costH2}>
+        <Section title={c.costH2}>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {c.costs.map(([h, b]) => (
               <div key={h} className="rounded-[20px] border border-line bg-surface p-6">
@@ -213,7 +231,7 @@ export default function LocalizedPricePage({ code }: { code: TranslatedLocale })
           </div>
         </Section>
 
-        <Section title={t.ui.faq} narrow>
+        <Section tone="subtle" title={t.ui.faq} narrow>
           <FaqList items={faqs} />
         </Section>
 

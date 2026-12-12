@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import PageNavbar from "@/components/PageNavbar";
 import PageFooter from "@/components/PageFooter";
@@ -9,7 +9,7 @@ import { IconArrowRight } from "@/components/store/icons";
 import { blogPosts, SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "Blog — Menstrual Hygiene & Vending Machines | Lyra Enterprises" },
+  title: { absolute: "Blog: Menstrual Hygiene & Vending Machines | Lyra" },
   description:
     "Expert articles on menstrual hygiene management, vending machine buying guides and incinerator comparisons. By Lyra Enterprises — India's #1 manufacturer.",
   keywords: [

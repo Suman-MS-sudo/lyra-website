@@ -9,7 +9,7 @@ import { orgReturnPolicy } from "@/lib/offer-schema";
 const URL = `${SITE.url}/return-policy`;
 const TITLE = "Return Policy";
 const DESC =
-  "Lyra Enterprises return policy for India: returns accepted for defective or damaged products only, within 10 days of delivery, with free return shipping. No exchanges.";
+  "Lyra Enterprises return policy for India: defective or damaged products only, within 10 days of delivery, with free return pickup. No exchanges.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Lyra Enterprises` },

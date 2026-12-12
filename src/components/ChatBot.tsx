@@ -207,7 +207,8 @@ Need help choosing the right capacity?`
 **Follow us on Social Media:**
 📘 Facebook: https://www.facebook.com/profile.php?id=61578649496806
 📸 Instagram: https://www.instagram.com/lyraenterprises_/
-💼 LinkedIn: https://www.linkedin.com/company/lyra-enterprises/
+💼 LinkedIn: https://www.linkedin.com/in/lyra-enterprises-159155371/
+▶️ YouTube: https://www.youtube.com/@LyraEnterprises1
 
 **Business Hours:**
 Monday to Saturday: 9:30 AM - 6:30 PM IST

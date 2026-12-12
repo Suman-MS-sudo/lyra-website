@@ -15,7 +15,7 @@ const TITLE = `Sanitary Napkin Vending Machine ${AGREEMENT_TITLE}`;
 export const metadata: Metadata = {
   title: `${AGREEMENT_TITLE} (${AGREEMENT_VERSION})`,
   description:
-    "Lyra Enterprises' Equipment Rental Agreement for sanitary napkin vending machines: term, rent, refundable advance, service, damage, termination and dispute resolution.",
+    "Lyra Enterprises' rental agreement for sanitary napkin vending machines: term, rent, refundable advance, service, damage, termination and disputes.",
   alternates: { canonical: URL },
   robots: { index: true, follow: true, "max-image-preview": "large" },
 };

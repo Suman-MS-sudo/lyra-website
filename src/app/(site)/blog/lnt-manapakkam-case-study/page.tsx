@@ -11,7 +11,7 @@ import { SITE, postModified } from "@/lib/data";
 const SLUG = "lnt-manapakkam-case-study";
 
 export const metadata: Metadata = {
-  title: { absolute: "25 IoT Vending Machines at L&T Manapakkam, Chennai — Case Study" },
+  title: { absolute: "25 IoT Vending Machines at L&T Manapakkam: Case Study" },
   description:
     "How Lyra Enterprises equipped L&T's Manapakkam, Chennai campus with 25 IoT-enabled sanitary napkin vending machines, backed by regular support visits.",
   keywords: [

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * JSON-LD Structured Data for Lyra Enterprises
  * Covers: Organization, LocalBusiness, ItemList (Products), FAQPage (from lib/home-faqs), WebSite.
  * Per-page BreadcrumbList schema lives on the individual route files.
@@ -8,7 +8,7 @@
 import { cities, products } from "@/lib/data";
 import { offerPolicies, orgReturnPolicy, PAYMENT_ACCEPTED } from "@/lib/offer-schema";
 import { homeFaqs } from "@/lib/home-faqs";
-import { EXTRA_SAME_AS } from "@/lib/same-as";
+import { SAME_AS } from "@/lib/same-as";
 import { RENTAL_ANSWER, RENTAL_PATH, RENTAL_PLANS, RENTAL_TIERS } from "@/lib/rental";
 
 const SITE_URL = "https://lyraenterprise.co.in";
@@ -112,14 +112,7 @@ const organizationSchema = {
     },
     hasMap: "https://www.google.com/maps?q=12.957928570733447,80.0332898772614",
   },
-  sameAs: [
-    "https://www.facebook.com/profile.php?id=61578649496806",
-    "https://www.instagram.com/lyraenterprises_/",
-    "https://www.linkedin.com/company/lyra-enterprises/",
-    "https://www.indiamart.com/lyraenterprises-chennai/",
-    "https://www.justdial.com/Chennai/Lyra-Enterprises-Municipal-School-Ambattur/044PXX44-XX44-260521175245-A8M4_BZDET",
-    ...EXTRA_SAME_AS,
-  ],
+  sameAs: SAME_AS,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Sanitary Napkin Vending Machines & Incinerators",

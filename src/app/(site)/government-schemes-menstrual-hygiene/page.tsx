@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   // GSC (Aug–Nov 2026): 1,284 impressions, 1.95% CTR. Searchers phrase it around
   // pads + schemes ("sanitary pad vending machine government scheme", "she pad
   // scheme", "free sanitary napkin scheme", "sanitary pad yojana").
-  title: { absolute: "Government Schemes for Sanitary Pads & Vending Machines (2026)" },
+  title: { absolute: "Government Schemes for Sanitary Pads & Vending Machines 2026" },
   description:
-    "Free sanitary napkin schemes (She-Pad, Shuchi, Udaan, Asmita) and the funds that pay for pad vending machines: Samagra Shiksha, NHM, Swachh Bharat, MPLADS and CSR.",
+    "Free sanitary napkin schemes (She-Pad, Shuchi, Udaan, Asmita) and funds for pad vending machines: Samagra Shiksha, NHM, Swachh Bharat, MPLADS and CSR.",
   keywords: [
     "government scheme sanitary napkin vending machine",
     "subsidy for napkin incinerator india",

@@ -1,4 +1,4 @@
-import { products, vendingMachines, allVendingMachines, incinerators, formatINR, priceInclGst, SITE } from "@/lib/data";
+import { products, vendingMachines, allVendingMachines, cabinetFamilies, incinerators, formatINR, priceInclGst, SITE } from "@/lib/data";
 import { RENTAL_ADVANCE_MONTHS, RENTAL_MIN_YEARS, RENTAL_PLANS } from "@/lib/rental";
 import type { TranslatedLocale } from "@/i18n/locales";
 import hi from "./content/hi.json";
@@ -34,6 +34,11 @@ const VALUES: Record<string, string> = {
   // Every model in every cabinet size: Solo (25), Duo (50) and Quad (100 napkins).
   count: String(allVendingMachines.length),
   cheapest: [...vendingMachines].sort((a, b) => a.price - b.price)[0].name,
+  // Most expensive model (the Quad Ethernet) and the Duo / Quad price ranges.
+  highestModel: [...allVendingMachines].sort((a, b) => b.price - a.price)[0].name,
+  duoFrom: formatINR(min(cabinetFamilies.map((f) => f.sizes[1].price))),
+  duoTo: formatINR(max(cabinetFamilies.map((f) => f.sizes[1].price))),
+  quadFrom: formatINR(min(cabinetFamilies.map((f) => f.sizes[2].price))),
   phone: SITE.phoneDisplay,
   email: "sales@lyraenterprise.co.in",
   rentRfid: formatINR(min(RENTAL_PLANS.map((p) => p.prices.rfid))),
@@ -43,6 +48,10 @@ const VALUES: Record<string, string> = {
   combo: formatINR(COMBO_PRICE),
   comboGst: formatINR(priceInclGst(COMBO_PRICE)),
 };
+for (const plan of RENTAL_PLANS) {
+  VALUES[`rentRfid:${plan.cabinet}`] = formatINR(plan.prices.rfid);
+  VALUES[`rentIot:${plan.cabinet}`] = formatINR(plan.prices.iot);
+}
 for (const p of products) {
   VALUES[`price:${p.slug}`] = formatINR(p.price);
   VALUES[`priceGst:${p.slug}`] = formatINR(priceInclGst(p.price));

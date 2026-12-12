@@ -28,7 +28,7 @@ const SLUG = "sanitary-napkin-vending-machine-rental-guide";
 const URL = `${SITE.url}/blog/${SLUG}`;
 const HEADLINE = "Sanitary Napkin Vending Machine on Rent in India: Cost, What's Included and How It Works (2026)";
 const DESC =
-  "Renting a sanitary napkin vending machine in India: monthly rent from ₹999 + GST, what an all-inclusive rental covers, signing costs, rent vs buy and contract terms.";
+  "Renting a sanitary napkin vending machine in India: rent from ₹999 a month + GST, what an all-inclusive rental covers, signing costs, rent vs buy and terms.";
 const PUBLISHED = "2026-10-27";
 
 export const metadata: Metadata = {

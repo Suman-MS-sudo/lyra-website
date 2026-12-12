@@ -9,7 +9,7 @@ import BlogFaq, { type Faq } from "@/components/BlogFaq";
 import { SITE, postModified } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "Manual vs Automatic Napkin Vending Machine — India Guide 2026" },
+  title: { absolute: "Manual vs Automatic Napkin Vending Machine: 2026 Guide" },
   description:
     "Push Button vs coin and UPI napkin vending machines: cost, features, maintenance and best use cases. A buying guide for India, 2026.",
   keywords: [

@@ -21,9 +21,9 @@ const URL = `${SITE.url}/sanitary-napkin-vending-machine-price-india`;
 const lowestVending = Math.min(...vendingMachines.map((p) => p.price));
 const highestVending = Math.max(...allVendingMachines.map((p) => p.price));
 const lowestIncinerator = Math.min(...incinerators.map((p) => p.price));
-const TITLE = `Sanitary Napkin Vending Machine Price in India 2026 | ${formatINR(lowestVending)}–${formatINR(highestVending)}`;
+const TITLE = `Sanitary Napkin Vending Machine Price India: ${formatINR(lowestVending)}–${formatINR(highestVending)}`;
 // Listed prices are ex-GST; the table also shows each GST-inclusive total.
-const DESC = `Pad vending machine price 2026: ${allVendingMachines.length} models (Solo 25, Duo 50, Quad 100 napkins) from ${formatINR(lowestVending)} to ${formatINR(highestVending)} + 18% GST, delivery extra by location. Incinerators from ${formatINR(lowestIncinerator)}.`;
+const DESC = `Pad vending machine price 2026: ${allVendingMachines.length} models in Solo, Duo and Quad sizes, ${formatINR(lowestVending)} to ${formatINR(highestVending)} + 18% GST; delivery extra. Incinerators from ${formatINR(lowestIncinerator)}.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

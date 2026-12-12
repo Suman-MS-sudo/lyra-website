@@ -4,7 +4,7 @@ import Image from "next/image";
 import PageNavbar from "@/components/PageNavbar";
 import PageFooter from "@/components/PageFooter";
 import { SITE } from "@/lib/data";
-import { offerPolicies } from "@/lib/offer-schema";
+import { offerPolicies, priceValidUntil } from "@/lib/offer-schema";
 import { WhatsAppCTA, CallCTA } from "./ComboCTA";
 import ExitPopup from "@/components/ExitPopup";
 import StickyBar from "./StickyBar";
@@ -50,6 +50,8 @@ const productSchema = {
   name: "Push Button Vending Machine + Lyra Micro Incinerator Combo",
   description:
     "Push Button Sanitary Napkin Vending Machine bundled with Lyra Micro Incinerator — complete menstrual hygiene compliance solution for schools, hostels and small institutions.",
+  sku: "Lyra/COMBO/PB-MICRO",
+  mpn: "Lyra/COMBO/PB-MICRO",
   brand: { "@type": "Brand", name: "Lyra Enterprises" },
   image: `${SITE.url}/images/products/push-button-vm.png`,
   url: PAGE_URL,
@@ -57,7 +59,7 @@ const productSchema = {
     "@type": "Offer",
     price: PRICE,
     priceCurrency: "INR",
-    priceValidUntil: "2026-12-31",
+    priceValidUntil,
     availability: "https://schema.org/InStock",
     url: PAGE_URL,
     seller: { "@type": "Organization", name: "Lyra Enterprises" },

@@ -2,6 +2,9 @@ import { SITE } from "@/lib/data";
 import { HANDLING_DAYS, TRANSIT_DAYS } from "@/lib/delivery";
 import { RETURN_COUNTRIES } from "@/lib/return-countries";
 
+/** Offer prices stay valid to the end of next year (rolled forward on every build). */
+export const priceValidUntil = `${new Date().getFullYear() + 1}-12-31`;
+
 /** How buyers can pay: online through Razorpay, or offline against a purchase order. */
 export const PAYMENT_ACCEPTED = ["UPI", "Credit Card", "Debit Card", "Net Banking", "Wallet", "Bank Transfer", "Cheque", "Cash"];
 

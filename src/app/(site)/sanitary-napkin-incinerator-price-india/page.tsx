@@ -25,7 +25,7 @@ const mini = bySlug("lyra-mini-incinerator");
 const maxi = bySlug("lyra-maxi-incinerator");
 
 const TITLE = `Sanitary Napkin Incinerator Price List 2026 | From ${formatINR(lowest)}`;
-const DESC = `Sanitary napkin incinerator price in India: Lyra Micro ${formatINR(micro.price)}, Mini ${formatINR(mini.price)} and Maxi ${formatINR(maxi.price)} + 18% GST, with capacity per cycle and delivery charged by location.`;
+const DESC = `Sanitary napkin incinerator price in India: Lyra Micro ${formatINR(micro.price)}, Mini ${formatINR(mini.price)} and Maxi ${formatINR(maxi.price)} + 18% GST, with capacity per cycle; delivery extra.`;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

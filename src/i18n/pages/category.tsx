@@ -117,6 +117,14 @@ export default function LocalizedCategoryPage({ code }: { code: TranslatedLocale
                     <Link href={`/products/${p.slug}`} className="hover:text-brand">{p.name}</Link>
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-body">{note(p.slug).note}</p>
+                  <ul className="mt-3 space-y-1.5">
+                    {note(p.slug).features.map((f) => (
+                      <li key={f} className="flex items-start gap-2 text-[13px] leading-snug text-body">
+                        <IconCheck className="mt-0.5 h-3.5 w-3.5 flex-none text-brand" strokeWidth={2.4} />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
                   <div className="mt-auto flex items-end justify-between gap-3 pt-5">
                     <p>
                       <span className="font-display text-xl font-semibold text-ink tabular">{formatINR(p.price)}</span>
@@ -128,11 +136,17 @@ export default function LocalizedCategoryPage({ code }: { code: TranslatedLocale
               </li>
             ))}
           </ul>
-          <h3 id="cabinet-sizes" className="mt-12 font-display text-xl font-semibold text-ink">Solo (25) · Duo (50) · Quad (100)</h3>
-          <CabinetPriceTable className="mt-4" />
         </Section>
 
-        <Section tone="subtle" title={c.compareH2}>
+        <Section id="cabinet-sizes" tone="subtle" title={t.cabinet.h2}>
+          <div className="max-w-3xl space-y-3 text-[16px] leading-relaxed text-body">
+            <p>{fill(t.cabinet.intro)}</p>
+            <p>{fill(t.cabinet.choose)}</p>
+          </div>
+          <CabinetPriceTable className="mt-6" labels={t.cabinet.table} />
+        </Section>
+
+        <Section title={c.compareH2}>
           <div className="table-scroll overflow-x-auto rounded-[20px] border border-line bg-surface">
             <table className="w-full min-w-[860px] text-sm">
               <thead className="bg-subtle">
@@ -156,6 +170,17 @@ export default function LocalizedCategoryPage({ code }: { code: TranslatedLocale
                 ))}
               </tbody>
             </table>
+          </div>
+        </Section>
+
+        <Section id="buying-guide" tone="subtle" title={c.guideH2}>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {c.guide.map(([h, b]) => (
+              <div key={h} className="rounded-[20px] border border-line bg-surface p-6">
+                <h3 className="font-display text-base font-semibold text-ink">{h}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-body">{fill(b)}</p>
+              </div>
+            ))}
           </div>
         </Section>
 

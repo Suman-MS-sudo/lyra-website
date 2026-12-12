@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EXTRA_SAME_AS } from "@/lib/same-as";
+import { SAME_AS } from "@/lib/same-as";
 import StaticInfoPage from "@/components/StaticInfoPage";
 import OurLocations from "@/components/OurLocations";
 import { SITE } from "@/lib/data";
@@ -62,13 +62,7 @@ const aboutPageSchema = {
       { "@type": "EducationalOccupationalCredential", credentialCategory: "certification", name: "ISO 9001:2015 Quality Management" },
       { "@type": "EducationalOccupationalCredential", credentialCategory: "certification", name: "ISO 14001:2015 Environmental Management" },
     ],
-    sameAs: [
-      SITE.social.linkedin,
-      SITE.social.indiamart,
-      "https://www.facebook.com/profile.php?id=61578649496806",
-      "https://www.instagram.com/lyraenterprises_/",
-      ...EXTRA_SAME_AS,
-    ],
+    sameAs: SAME_AS,
   },
 };
 

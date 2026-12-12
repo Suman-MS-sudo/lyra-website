@@ -4,7 +4,7 @@ import StaticInfoPage from "@/components/StaticInfoPage";
 import Contact from "@/components/Contact";
 import ObfuscatedEmail from "@/components/ObfuscatedEmail";
 import OurLocations from "@/components/OurLocations";
-import { SITE } from "@/lib/data";
+import { SITE, SOCIAL_PROFILES } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: { absolute: "Contact Us | Lyra Enterprises" },
@@ -95,6 +95,17 @@ export default function ContactPage() {
         <li><strong>Website:</strong> https://lyraenterprise.co.in</li>
         <li><strong>IndiaMART:</strong> <Link href={SITE.social.indiamart} target="_blank" rel="noopener noreferrer">lyraenterprises-chennai on IndiaMART</Link> (GST verified, TrustSEAL supplier)</li>
         <li><strong>Justdial:</strong> <Link href={SITE.social.justdial} target="_blank" rel="noopener noreferrer">Lyra Enterprises on Justdial</Link> (Ambattur, Chennai)</li>
+      </ul>
+
+      <h2>Follow Lyra Enterprises</h2>
+      <p>Product demos, installation videos and updates from our Chennai factory:</p>
+      <ul>
+        {SOCIAL_PROFILES.filter((s) => !["indiamart", "justdial"].includes(s.key)).map((s) => (
+          <li key={s.key}>
+            <strong>{s.label}:</strong>{" "}
+            <Link href={SITE.social[s.key]} target="_blank" rel="noopener noreferrer me">{s.handle}</Link>
+          </li>
+        ))}
       </ul>
 
       <h2>Our Locations</h2>

@@ -8,7 +8,7 @@ import BlogFaq, { type Faq } from "@/components/BlogFaq";
 import { SITE, postModified } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "SWM Rules 2016: Sanitary Waste Disposal Rules for Institutions" },
+  title: { absolute: "SWM Rules 2016: Sanitary Waste Disposal for Institutions" },
   description:
     "SWM Rules 2016 require separate collection and disposal of sanitary waste. See what schools, hospitals and offices must do, and the equipment needed.",
   keywords: [
